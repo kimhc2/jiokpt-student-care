@@ -1,2 +1,9 @@
-# jiokpt-student-care
-Company Google sign-in student care website. Public source contains no student records or API keys.
+# 지옥PT 학생 참고 사이트
+
+GitHub Pages에는 화면 코드만 배포합니다. 학생 정보와 Redash 키는 회사 계정만 접근할 수 있는 비공개 Google Sheet에 저장합니다. 로그인은 회사 Google 계정을 사용합니다.
+
+Google OAuth 웹 클라이언트의 승인된 JavaScript 원본에 사이트 원본을 등록하고, Sheets API를 사용 설정해야 합니다. 회사 도메인의 시트 공유 권한이 실제 데이터 접근을 제한합니다. 화면의 로그인 안내만으로 공개 파일을 보호하는 방식이 아닙니다.
+
+`site-config.js`에는 공개 식별자인 OAuth 클라이언트 ID와 시트 ID만 둡니다. API 키, OAuth 클라이언트 비밀값, 액세스 토큰, 학생 정보는 넣지 않습니다.
+
+자료는 로그인 후 한 번에 읽어 선생님·탭·정렬 전환에 재사용합니다. 최초 네트워크 요청과 로그인 시간을 0.5초 이내로 보장하지 않습니다.
