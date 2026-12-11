@@ -8,5 +8,126 @@ globalThis.PTBoard=(()=>{
  const compare=(a,b)=>typeof a==='number'&&typeof b==='number'?a-b:String(a??'').localeCompare(String(b??''),'ko',{numeric:true});
  function sorted(rows,key,direction='asc',value=(r,k)=>r[k]){return rows.map((r,i)=>({r,i})).sort((a,b)=>{const av=value(a.r,key),bv=value(b.r,key);const empty=x=>x===null||x===undefined||x==='';if(empty(av)||empty(bv))return empty(av)&&empty(bv)?a.i-b.i:empty(av)?1:-1;return compare(av,bv)*(direction==='desc'?-1:1)||a.i-b.i;}).map(x=>x.r);}
  function metrics(rows,captures=[]){const byTeacher=new Map();for(const row of rows){const m=byTeacher.get(row.teacher)||{teacher:row.teacher,students:0,total:0,done:0,missing:0};const total=kinds(row).length,left=missing(row,captures).length;m.students++;m.total+=total;m.done+=total-left;m.missing+=left;byTeacher.set(row.teacher,m);}return [...byTeacher.values()].map(m=>({...m,rate:m.total?Math.round(m.done/m.total*100):null}));}
- return {kinds,missing,risky,riskFor,sorted,metrics};
+ const rosterColumns=['밀당 아이디','학생 이름','담당 선생님','현재 학년','월 시작','화 시작','수 시작','목 시작','월 종료','화 종료','수 종료','목 종료'];
+ const clean=value=>String(value??'').trim();
+ const studentKey=row=>row.studentId?'id:'+clean(row.studentId):JSON.stringify([clean(row.teacher),clean(row.student)]);
+ const hellRoom=/지옥\s*방/;
+ function regularTimeParts(row){
+   if([row.classLabel,row.groupName,row.title,row.type].some(value=>hellRoom.test(clean(value))))return [];
+   return clean(row.time).split(/\s+\/\s+|[\r\n;]+/).map(clean).filter(time=>present(time)&&!hellRoom.test(time));
+ }
+ const rosterNoteKey=row=>row.studentId?'roster:'+clean(row.studentId):'';
+
+ function csvRecords(text){
+   const result=[];
+   let record=[],field='',quoted=false;
+   const source=text.replace(/^\uFEFF/,'');
+   for(let i=0;i<source.length;i++){
+     const char=source[i];
+     if(char==='"'){
+       if(quoted&&source[i+1]==='"'){field+='"';i++;}
+       else if(quoted||field==='')quoted=!quoted;
+       else throw Error('CSV의 따옴표 형식을 확인해 주세요.');
+     }else if(!quoted&&char===','){record.push(field);field='';}
+     else if(!quoted&&(char==='\n'||char==='\r')){
+       if(char==='\r'&&source[i+1]==='\n')i++;
+       result.push([...record,field]);
+       record=[];field='';
+     }else field+=char;
+   }
+   if(quoted)throw Error('CSV의 닫는 따옴표를 확인해 주세요.');
+   if(record.length||field)result.push([...record,field]);
+   return result.filter(row=>row.some(value=>clean(value)));
+ }
+
+ function readRosterCsv(text){
+   const [header=[],...rows]=csvRecords(text);
+   const columns=rosterColumns.map(name=>header.findIndex(value=>clean(value)===name));
+   if(columns.slice(0,3).includes(-1))throw Error('담당 선생님, 학생 이름, 밀당 아이디 열이 필요합니다.');
+   const students=rows.map(row=>columns.map(index=>clean(row[index])));
+   if(!students.length||students.some(row=>!row[0]||!row[1]||!row[2]))throw Error('학생 명단과 필수 열의 빈 값을 확인해 주세요.');
+   const keys=new Set(students.map(([id])=>id));
+   if(keys.size!==students.length)throw Error('학생 ID가 중복된 행을 정리한 뒤 다시 올려 주세요.');
+   return students;
+ }
+
+ function rosterEntries(board){
+   const entries=new Map();
+   if(board.roster?.students?.length){
+     for(const [studentId,student,teacher,grade,...times] of board.roster.students){
+       const row={studentId,student,teacher,grade,times};
+       entries.set(studentKey(row),row);
+     }
+     return [...entries.values()];
+   }
+   for(const row of [...(board.contracts||[]),...(board.activeRows||[])]){
+     if(!row.student||!row.teacher||!(row.active===true||row.active==='TRUE'||row.active==='true'||row.stage==='관리진행'))continue;
+     const key=studentKey(row);
+     if(!entries.has(key))entries.set(key,row);
+   }
+   if(!entries.size){
+     for(const row of board.rows||[])entries.set(studentKey(row),row);
+   }
+   return [...entries.values()];
+ }
+
+ function rosterForDate(board,date){
+   const entries=rosterEntries(board), byName=new Map(), byId=new Map();
+   for(const entry of entries){
+     const nameKey=JSON.stringify([entry.teacher,entry.student]);
+     byName.set(nameKey,byName.has(nameKey)?null:entry);
+     if(entry.studentId)byId.set(clean(entry.studentId),entry);
+   }
+   function matchingEntry(row){
+     return row.studentId?byId.get(clean(row.studentId)):byName.get(JSON.stringify([row.teacher,row.student]));
+   }
+   const feedbackByStudent=new Map(), riskByStudent=new Map(), lmsByStudent=new Map(), capturesByRecord=new Map();
+   for(const item of board.captures||[]){
+     const items=capturesByRecord.get(item.record)||[];
+     items.push(item);
+     capturesByRecord.set(item.record,items);
+   }
+   for(const item of board.rows||[]){
+     const entry=matchingEntry(item);
+     if(!entry||!item.date||item.date>date)continue;
+     const items=feedbackByStudent.get(entry)||[];
+     items.push(item);
+     feedbackByStudent.set(entry,items);
+   }
+   for(const item of board.risk||[]){
+     const entry=matchingEntry(item);
+     if(!entry||(item.date&&item.date>date))continue;
+     const previous=riskByStudent.get(entry);
+     if(!previous||(item.date||'')>(previous.date||'')||
+       ((item.date||'')===(previous.date||'')&&risky(item)))riskByStudent.set(entry,item);
+   }
+   for(const item of board.lmsRows||[]){
+     const entry=byId.get(clean(item.studentId));
+     if(!entry||item.date!==date||!present(item.time))continue;
+     const times=lmsByStudent.get(entry)||new Set();
+     for(const time of regularTimeParts(item))times.add(time);
+     lmsByStudent.set(entry,times);
+   }
+   const day=new Date(date+'T12:00:00Z').getUTCDay();
+   return entries.map(entry=>{
+     const records=(feedbackByStudent.get(entry)||[]).sort((a,b)=>b.date.localeCompare(a.date));
+     const latest=records[0], sameDay=records.find(row=>row.date===date);
+     const lms=lmsByStudent.get(entry), risk=riskByStudent.get(entry);
+     const weeklyDay=day>=1&&day<=4;
+     const start=weeklyDay?entry.times?.[day-1]:'';
+     const end=weeklyDay?entry.times?.[day+3]:'';
+     const weekly=/^\d{1,2}:\d{2}/.test(start||'')?(end?start+'–'+end:start):'';
+     const recorded=sameDay?regularTimeParts(sameDay).filter(time=>/^\d{1,2}:\d{2}/.test(time)).join(' / '):'';
+     const time=lms?[...lms].sort().join(' / '):recorded||weekly;
+     const timeSource=lms||recorded&&sameDay?.timeSource==='lms-redash'?'LMS 정규시간':recorded?'코다 정규시간':weekly?'정규 예정':'';
+     const captureMissing=missing(latest||{},capturesByRecord.get(latest?.id)||[]).length;
+     const noteKey=rosterNoteKey(entry);
+     const legacyRecord=records.find(record=>Object.hasOwn(board.notes||{},record.id));
+     return {...entry,key:studentKey(entry),noteKey,time,timeSource,onlyHellRoom:!!lms&&!time,risk,latest,captureMissing,
+       trait:records.find(record=>present(record.trait))?.trait||'',
+       request:records.find(record=>present(record.request))?.request||'',
+       legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
+   });
+ }
+ return {kinds,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts};
 })();
