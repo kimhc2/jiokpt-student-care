@@ -21,6 +21,27 @@ globalThis.PTBoard=(()=>{
    const recorded=clean(row.attendanceTime);
    return /^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(recorded)?recorded.slice(0,5):'';
  }
+ function startTime(value){
+   const match=/^([01]?\d|2[0-3]):([0-5]\d)(?!\d)/.exec(clean(value));
+   return match?match[1].padStart(2,'0')+':'+match[2]:'';
+ }
+ const timeSlot=start=>start.slice(0,3)+(Number(start.slice(3))<30?'00':'30');
+ function scheduleGroups(rows){
+   const groups=new Map();
+   for(const row of rows){
+     for(const start of row.scheduledStarts){
+       const slot=timeSlot(start);
+       const group=groups.get(slot)||new Map();
+       const previous=group.get(row.key);
+       if(!previous||start<previous.scheduledStart)group.set(row.key,{...row,scheduledStart:start});
+       groups.set(slot,group);
+     }
+   }
+   return [...groups].sort(([a],[b])=>a.localeCompare(b)).map(([slot,group])=>({
+     slot,
+     students:[...group.values()].sort((a,b)=>a.scheduledStart.localeCompare(b.scheduledStart)||compare(a.student,b.student))
+   }));
+ }
  const rosterNoteKey=row=>row.studentId?'roster:'+clean(row.studentId):'';
 
  function csvRecords(text){
@@ -128,14 +149,20 @@ globalThis.PTBoard=(()=>{
      const recorded=sameDay?regularTimeParts(sameDay).filter(time=>/^\d{1,2}:\d{2}/.test(time)).join(' / '):'';
      const time=lms?[...lms].sort().join(' / '):recorded||weekly;
      const timeSource=lms||recorded&&sameDay?.timeSource==='lms-redash'?'LMS 정규시간':recorded?'코다 정규시간':weekly?'정규 예정':'';
+     const datedStarts=[...new Set([...(lms||[])].map(startTime).filter(Boolean))].sort();
+     const weeklyStart=startTime(start);
+     const fallbackStarts=!entry.times&&sameDay?.timeSource!=='lms-redash'?
+       [...new Set((sameDay?regularTimeParts(sameDay):[]).map(startTime).filter(Boolean))].sort():[];
+     const scheduledStarts=datedStarts.length?datedStarts:weeklyStart?[weeklyStart]:fallbackStarts;
+     const scheduledSource=datedStarts.length?'LMS 예정':weeklyStart?'정규 시간표':fallbackStarts.length?'코다 정규시간':'';
      const captureMissing=missing(latest||{},capturesByRecord.get(latest?.id)||[]).length;
      const noteKey=rosterNoteKey(entry);
      const legacyRecord=records.find(record=>Object.hasOwn(board.notes||{},record.id));
-     return {...entry,key:studentKey(entry),noteKey,time,timeSource,attendanceTime:attendanceByStudent.get(entry)||'',onlyHellRoom:!!lms&&!time,risk,latest,captureMissing,
+     return {...entry,key:studentKey(entry),noteKey,time,timeSource,scheduledStarts,scheduledSource,attendanceTime:attendanceByStudent.get(entry)||'',onlyHellRoom:!!lms&&!time,risk,latest,captureMissing,
        trait:records.find(record=>present(record.trait))?.trait||'',
        request:records.find(record=>present(record.request))?.request||'',
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {kinds,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts};
+ return {kinds,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups};
 })();

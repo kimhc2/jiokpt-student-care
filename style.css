@@ -84,3 +84,12 @@
 .roster-text-button { width:100%; padding:0; border:0; border-radius:3px; text-align:left; background:transparent; color:inherit; }
 .roster-text-button:focus-visible { outline-offset:0; }
 .roster-full-text { position:fixed; z-index:12; width:max-content; max-width:min(420px,calc(100vw - 16px)); max-height:min(180px,55vh); overflow:auto; padding:9px 11px; border:1px solid #435d75; border-radius:6px; background:#152841; color:#fff; font-size:12px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; box-shadow:0 3px 13px #1528412e; }
+.schedule-slots { display:flex; flex-direction:row; flex-wrap:wrap; gap:6px; padding:10px 12px; border-bottom:1px solid #eaf0f5; }
+.schedule-slots button { display:inline-flex; justify-content:space-between; gap:6px; padding:6px 9px; background:#f7fafd; border:1px solid #dbe4ed; color:#173758; font-weight:650; font-variant-numeric:tabular-nums; }
+.schedule-slots button[aria-pressed="true"] { background:#173f67; border-color:#173f67; color:#fff; }
+.schedule-slots button span,.schedule-divider span { font-size:11px; margin-left:4px; color:inherit; background:transparent; padding:0; }
+#roster-table .schedule-divider th { position:static; border-right:0; padding:7px 9px; background:#dfeaf5; color:#173f67; font-size:13px; font-weight:750; }
+@media(max-width:760px) {
+  .schedule-slots { flex-wrap:nowrap; overflow:auto; }
+  .schedule-slots button { flex-shrink:0; }
+}
