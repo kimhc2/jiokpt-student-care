@@ -81,3 +81,6 @@
   .roster-actions { grid-column:2; }
   .roster-toolbar:has(#roster-import-open:not([hidden])) .roster-actions { grid-column:1/-1; }
 }
+.roster-text-button { width:100%; padding:0; border:0; border-radius:3px; text-align:left; background:transparent; color:inherit; }
+.roster-text-button:focus-visible { outline-offset:0; }
+.roster-full-text { position:fixed; z-index:12; width:max-content; max-width:min(420px,calc(100vw - 16px)); max-height:min(180px,55vh); overflow:auto; padding:9px 11px; border:1px solid #435d75; border-radius:6px; background:#152841; color:#fff; font-size:12px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; box-shadow:0 3px 13px #1528412e; }

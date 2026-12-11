@@ -16,6 +16,11 @@ globalThis.PTBoard=(()=>{
    if([row.classLabel,row.groupName,row.title,row.type].some(value=>hellRoom.test(clean(value))))return [];
    return clean(row.time).split(/\s+\/\s+|[\r\n;]+/).map(clean).filter(time=>present(time)&&!hellRoom.test(time));
  }
+ function regularAttendance(row){
+   if([row.classLabel,row.groupName,row.title,row.type].some(value=>hellRoom.test(clean(value))))return '';
+   const recorded=clean(row.attendanceTime);
+   return /^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(recorded)?recorded.slice(0,5):'';
+ }
  const rosterNoteKey=row=>row.studentId?'roster:'+clean(row.studentId):'';
 
  function csvRecords(text){
@@ -81,7 +86,7 @@ globalThis.PTBoard=(()=>{
    function matchingEntry(row){
      return row.studentId?byId.get(clean(row.studentId)):byName.get(JSON.stringify([row.teacher,row.student]));
    }
-   const feedbackByStudent=new Map(), riskByStudent=new Map(), lmsByStudent=new Map(), capturesByRecord=new Map();
+   const feedbackByStudent=new Map(), riskByStudent=new Map(), lmsByStudent=new Map(), attendanceByStudent=new Map(), capturesByRecord=new Map();
    for(const item of board.captures||[]){
      const items=capturesByRecord.get(item.record)||[];
      items.push(item);
@@ -103,7 +108,10 @@ globalThis.PTBoard=(()=>{
    }
    for(const item of board.lmsRows||[]){
      const entry=byId.get(clean(item.studentId));
-     if(!entry||item.date!==date||!present(item.time))continue;
+     if(!entry||item.date!==date)continue;
+     const actual=regularAttendance(item), previous=attendanceByStudent.get(entry);
+     if(actual&&(!previous||actual<previous))attendanceByStudent.set(entry,actual);
+     if(!present(item.time))continue;
      const times=lmsByStudent.get(entry)||new Set();
      for(const time of regularTimeParts(item))times.add(time);
      lmsByStudent.set(entry,times);
@@ -123,7 +131,7 @@ globalThis.PTBoard=(()=>{
      const captureMissing=missing(latest||{},capturesByRecord.get(latest?.id)||[]).length;
      const noteKey=rosterNoteKey(entry);
      const legacyRecord=records.find(record=>Object.hasOwn(board.notes||{},record.id));
-     return {...entry,key:studentKey(entry),noteKey,time,timeSource,onlyHellRoom:!!lms&&!time,risk,latest,captureMissing,
+     return {...entry,key:studentKey(entry),noteKey,time,timeSource,attendanceTime:attendanceByStudent.get(entry)||'',onlyHellRoom:!!lms&&!time,risk,latest,captureMissing,
        trait:records.find(record=>present(record.trait))?.trait||'',
        request:records.find(record=>present(record.request))?.request||'',
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
