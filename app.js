@@ -283,7 +283,7 @@ $('#capture-form').addEventListener('submit',async e=>{
   }
 });
 $('#logout').addEventListener('click',async()=>{try{for(const id of drafts.keys())await saveNote(id);for(const id of riskDrafts.keys())await saveResponse(id);await post('/api/logout',{});location.reload();}catch(e){toast(e.message);}});
-async function showLogin(){ $('#startup').hidden=true;$('#login').hidden=false;$('#app').hidden=true;if(globalThis.PTSheets){PTSheets.onLogin=start;PTSheets.onExpired=()=>{board={rows:[],dates:[],notes:{},captures:[],activeRows:[],risk:[]};$('#app').hidden=true;hideRosterFullText();clearCaptureSession();clearAdminCaptures();clearLessonConsole();lessonConsoleRoute='';$('#lesson-student-list').replaceChildren();$('#lesson-student-copy').replaceChildren();$('#lesson-other-list').replaceChildren();$('#admin-pending-list').replaceChildren();$('#admin-student-search').value='';$('#roster-full-text').textContent='';document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());$('#roster-rows').replaceChildren();$('#roster-detail-fields').replaceChildren();$('#roster-note').value='';$('#roster-response').value='';rosterSelection=[];rosterDetailEntry=null;showLogin();};PTSheets.showLogin();return;}if(!config.clientId){$('#login-message').textContent='회사 로그인 설정을 연결한 뒤 사용할 수 있습니다.';return;}const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=()=>{google.accounts.id.initialize({client_id:config.clientId,nonce:config.nonce,hd:config.domain,auto_select:false,callback:async response=>{try{await post('/api/login',{credential:response.credential});location.reload();}catch(e){$('#login-message').textContent=e.message;}}});google.accounts.id.renderButton($('#google-signin'),{type:'standard',theme:'outline',size:'large',text:'signin_with'});};script.onerror=()=>$('#login-message').textContent='Google 로그인 화면을 불러오지 못했습니다. 새로고침해 주세요.';document.head.append(script);}
+async function showLogin(){ $('#startup').hidden=true;$('#login').hidden=false;$('#app').hidden=true;if(globalThis.PTSheets){PTSheets.onLogin=start;PTSheets.onExpired=()=>{board={rows:[],dates:[],notes:{},captures:[],activeRows:[],risk:[]};$('#app').hidden=true;hideRosterFullText();clearCaptureSession();clearAdminCaptures();clearPresetFeeds();clearLessonConsole();lessonConsoleRoute='';$('#lesson-student-list').replaceChildren();$('#lesson-student-copy').replaceChildren();$('#lesson-other-list').replaceChildren();$('#admin-pending-list').replaceChildren();$('#admin-student-search').value='';$('#roster-full-text').textContent='';document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());$('#roster-rows').replaceChildren();$('#roster-detail-fields').replaceChildren();$('#roster-note').value='';$('#roster-response').value='';rosterSelection=[];rosterDetailEntry=null;showLogin();};PTSheets.showLogin();return;}if(!config.clientId){$('#login-message').textContent='회사 로그인 설정을 연결한 뒤 사용할 수 있습니다.';return;}const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=()=>{google.accounts.id.initialize({client_id:config.clientId,nonce:config.nonce,hd:config.domain,auto_select:false,callback:async response=>{try{await post('/api/login',{credential:response.credential});location.reload();}catch(e){$('#login-message').textContent=e.message;}}});google.accounts.id.renderButton($('#google-signin'),{type:'standard',theme:'outline',size:'large',text:'signin_with'});};script.onerror=()=>$('#login-message').textContent='Google 로그인 화면을 불러오지 못했습니다. 새로고침해 주세요.';document.head.append(script);}
 let integrationStatus={},selectedSource='payments';const refreshInFlight=new Set();let integrationPoll;
 const sourceNames={payments:'결제내역 Redash',lms:'LMS Redash'};
 const phaseNames={queued:'Google 스크립트 실행 대기 중',requesting:'실행 요청 중',running:'쿼리 실행 완료 대기 중',fetching:'결과 가져오는 중','retrying-user-key':'등록된 User 키로 재시도 중',importing:'학생 자료에 반영 중',done:'반영 완료',failed:'실패 · 기존 자료 유지'};
@@ -490,7 +490,10 @@ function renderLessonConsole(retry=false){
   $('#lms-attendance').setAttribute('aria-pressed',String(lessonConsoleRoute==='today'));
   $('#view-tabs').querySelectorAll('[data-view]').forEach(button=>button.classList.toggle('selected',!lessonConsoleRoute&&button.dataset.view===view));
   const panel=$('#lesson-console');
-  panel.hidden=!lessonConsoleRoute;
+  const feed=lessonConsoleRoute==='feed';
+  $('#preset-feeds').hidden=!feed;
+  panel.hidden=!lessonConsoleRoute||feed;
+  if(feed){clearLessonConsole();renderPresetFeeds();void loadPresetFeeds();return;}
   if(!lessonConsoleRoute){clearLessonConsole();return;}
   $('#lesson-console-title').textContent=consoleTitles[lessonConsoleRoute];
   const status=$('#lesson-console-status'), reconnect=$('#lesson-console-retry');
@@ -532,6 +535,180 @@ globalThis.addEventListener?.('message',event=>{
   frame.hidden=false;
   $('#lesson-console-status').hidden=true;
   $('#lesson-console-retry').hidden=true;
+});
+
+let presetFeedSnapshot,presetFeedRequest,presetFeedError='',presetFeedSession=0;
+let presetFeedTeacher='',presetFeedGrade='',presetFeedEntries=[];
+const presetDateLabel=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',weekday:'short'});
+
+function presetFeedShift(date,days){
+  const next=new Date(date+'T12:00:00Z');
+  next.setUTCDate(next.getUTCDate()+days);
+  return next.toISOString().slice(0,10);
+}
+
+function presetFeedDayLabel(day){
+  return presetDateLabel.format(new Date(day+'T03:00:00Z'));
+}
+
+function clearPresetFeeds(){
+  presetFeedSession++;
+  presetFeedSnapshot=null;
+  presetFeedRequest=null;
+  presetFeedError='';
+  presetFeedEntries=[];
+  presetFeedTeacher='';
+  presetFeedGrade='';
+  $('#preset-feed-search').value='';
+  $('#preset-feed-grid').replaceChildren();
+  $('#preset-feed-detail-body').replaceChildren();
+  $('#preset-feed-detail-title').textContent='';
+}
+
+function loadPresetFeeds(refresh=false){
+  if(presetFeedRequest||!refresh&&(presetFeedSnapshot||presetFeedError))return presetFeedRequest;
+  const session=presetFeedSession;
+  presetFeedError='';
+  presetFeedRequest=api('/api/preset-feeds')
+    .then(data=>{if(session===presetFeedSession)presetFeedSnapshot=data;})
+    .catch(error=>{if(session===presetFeedSession)presetFeedError=error.message;})
+    .finally(()=>{
+      if(session!==presetFeedSession)return;
+      presetFeedRequest=null;
+      if(lessonConsoleRoute==='feed')renderPresetFeeds();
+    });
+  if(lessonConsoleRoute==='feed')renderPresetFeeds();
+  return presetFeedRequest;
+}
+
+function presetFeedCounts(items){
+  const totals={all:0,regular:0,hell:0,formative:0,wrong:0};
+  for(const item of items){
+    const [,,kind,,,formative,wrong]=item;
+    totals.all++;
+    if(kind==='정규')totals.regular++;
+    if(kind==='지옥방')totals.hell++;
+    if(formative)totals.formative++;
+    if(wrong)totals.wrong++;
+  }
+  return totals;
+}
+
+function presetGradeOrder(grade){
+  const match=/([초중고])\s*(\d)/.exec(grade||'');
+  return match?({초:0,중:10,고:20}[match[1]]+Number(match[2])):99;
+}
+
+function renderPresetFeeds(){
+  const snapshot=presetFeedSnapshot;
+  const date=$('#preset-feed-date');
+  date.value=rosterDate;
+  $('#preset-feed-reload').disabled=!!presetFeedRequest;
+  const source=$('#preset-feed-source');
+  const status=$('#preset-feed-status');
+  const metrics=$('#preset-feed-metrics');
+  const grid=$('#preset-feed-grid');
+  source.textContent=snapshot?`Redash 2643번 · ${snapshot.source.start} ~ ${snapshot.source.end} · 조회 ${captureTime(snapshot.source.retrievedAt)}`:'Redash 2643번';
+  if(!snapshot){
+    status.textContent=presetFeedError?'피드 자료를 읽지 못했습니다. '+presetFeedError:'저장된 피드 자료를 불러오는 중입니다…';
+    metrics.replaceChildren();
+    grid.replaceChildren();
+    return;
+  }
+  const covered=day=>day>=snapshot.source.start&&day<=snapshot.source.end;
+  const weekday=new Date(rosterDate+'T12:00:00Z').getUTCDay();
+  const start=presetFeedShift(rosterDate,-((weekday+6)%7));
+  const days=Array.from({length:7},(_,index)=>presetFeedShift(start,index));
+  const friday=days[4];
+  const roster=logic.rosterEntries(board);
+  const activeRoster=roster.filter(row=>row.studentId);
+  const names=[...new Set(activeRoster.map(row=>row.teacher).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
+  const grades=[...new Set(activeRoster.map(row=>row.grade).filter(Boolean))].sort((a,b)=>presetGradeOrder(a)-presetGradeOrder(b)||a.localeCompare(b,'ko',{numeric:true}));
+  const teacherSelect=$('#preset-feed-teacher'), gradeSelect=$('#preset-feed-grade');
+  teacherSelect.innerHTML='<option value="">전체 선생님</option>'+names.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
+  gradeSelect.innerHTML='<option value="">전체 학년</option>'+grades.map(grade=>`<option value="${esc(grade)}">${esc(grade)}</option>`).join('');
+  teacherSelect.value=names.includes(presetFeedTeacher)?presetFeedTeacher:'';
+  gradeSelect.value=grades.includes(presetFeedGrade)?presetFeedGrade:'';
+  const term=$('#preset-feed-search').value.trim().toLocaleLowerCase('ko');
+  const filtered=activeRoster.filter(row=>(!teacherSelect.value||row.teacher===teacherSelect.value)&&(!gradeSelect.value||row.grade===gradeSelect.value)&&String(row.student||'').toLocaleLowerCase('ko').includes(term));
+  const byName=(a,b)=>String(a.student||'').localeCompare(String(b.student||''),'ko');
+  if($('#preset-feed-sort').value==='name')filtered.sort(byName);
+  else filtered.sort((a,b)=>presetGradeOrder(a.grade)-presetGradeOrder(b.grade)||byName(a,b));
+  const schedules=new Map(days.map(day=>[day,new Set(logic.rosterForDate(board,day).filter(row=>row.scheduledStarts.length).map(row=>String(row.studentId||'').toLowerCase()))]));
+  const indexByDay=new Map(days.map(day=>{
+    const byStudent=new Map();
+    for(const entry of snapshot.days[day]||[]){
+      const list=byStudent.get(entry[1])||[];
+      list.push(entry);
+      byStudent.set(entry[1],list);
+    }
+    return [day,byStudent];
+  }));
+  presetFeedEntries=filtered.map(row=>({row,id:String(row.studentId).trim().toLowerCase()}));
+  const totals=new Map(days.map(day=>[day,presetFeedCounts(presetFeedEntries.flatMap(({id})=>indexByDay.get(day).get(id)||[]))]));
+  const selected=totals.get(rosterDate), fridayTotal=totals.get(friday);
+  const wrongValue=!covered(friday)?'—':snapshot.source.hasWrongType?fridayTotal.wrong+'건':fridayTotal.wrong?fridayTotal.wrong+'건 확인':'확인 불가';
+  const weekdayName=presetFeedDayLabel(rosterDate);
+  const value=(day,count)=>covered(day)?count+'건':'—';
+  metrics.innerHTML=[
+    [weekdayName+' 전체 피드',value(rosterDate,selected.all)],
+    [weekdayName+' 정규 · 지옥방',covered(rosterDate)?selected.regular+'건 · '+selected.hell+'건':'—'],
+    [presetFeedDayLabel(friday)+' 형성평가',value(friday,fridayTotal.formative)],
+    [presetFeedDayLabel(friday)+' 오답',wrongValue],
+  ].map(([label,count])=>`<div><span>${esc(label)}</span><strong>${count}</strong></div>`).join('');
+  status.textContent=presetFeedError?'조회 실패 · 마지막으로 가져온 결과를 표시합니다. '+presetFeedError:
+    !covered(rosterDate)?'선택한 날짜는 가져온 조회 기간 밖입니다.':
+    '날짜 칸을 누르면 피드 제목을 볼 수 있습니다. 이 결과에는 예약 상태가 없으며 오답은 제목으로 확인되는 항목만 표시합니다.';
+  grid.innerHTML=`<table class="preset-feed-table"><thead><tr><th scope="col">학생 ${filtered.length}명</th>${days.map(day=>`<th scope="col" ${day===rosterDate?'class="current"':''}><button type="button" data-feed-date="${day}" aria-pressed="${day===rosterDate}">${presetFeedDayLabel(day)}</button></th>`).join('')}</tr></thead>
+    <tbody>${presetFeedEntries.map(({row,id},index)=>`<tr><th scope="row"><strong>${esc(row.student)}</strong><small>${esc([row.grade,row.teacher].filter(Boolean).join(' · '))}</small></th>
+    ${days.map(day=>{
+      if(!covered(day))return '<td class="preset-feed-muted">—</td>';
+      const entries=indexByDay.get(day).get(id)||[];
+      const counts=presetFeedCounts(entries);
+      const scheduled=schedules.get(day).has(id);
+      return `<td class="${scheduled?'preset-feed-scheduled':''} ${day===rosterDate?'current':''}">
+        ${entries.length?`<button type="button" class="preset-feed-cell" data-feed-student="${index}" data-feed-day="${day}" aria-label="${esc(row.student)} ${presetFeedDayLabel(day)} 피드 ${counts.all}건">
+          <strong>${counts.all}건</strong><span class="preset-feed-kinds">${counts.regular?`<span class="regular">정규 ${counts.regular}</span>`:''}${counts.hell?`<span class="hell">지옥방 ${counts.hell}</span>`:''}</span>
+          ${counts.formative||counts.wrong?`<small>${counts.formative?'형성평가 '+counts.formative:''}${counts.formative&&counts.wrong?' · ':''}${counts.wrong?'오답 '+counts.wrong:''}</small>`:''}</button>`:`<span class="preset-feed-muted">${scheduled?'조회 0건':'—'}</span>`}
+      </td>`;
+    }).join('')}</tr>`).join('')||`<tr><td colspan="8" class="lesson-empty">조건에 맞는 학생이 없습니다.</td></tr>`}</tbody>
+    <tfoot><tr><th scope="row">합계</th>${days.map(day=>`<td>${value(day,totals.get(day).all)}</td>`).join('')}</tr></tfoot></table>`;
+}
+
+function openPresetFeedDetail(index,day){
+  const entry=presetFeedEntries[index];
+  if(!entry)return;
+  const items=(presetFeedSnapshot?.days[day]||[]).filter(item=>item[1]===entry.id);
+  if(!items.length)return;
+  $('#preset-feed-detail-title').textContent=entry.row.student+' · '+presetFeedDayLabel(day);
+  $('#preset-feed-detail-meta').textContent=[entry.row.teacher,items.length+'건'].filter(Boolean).join(' · ');
+  $('#preset-feed-detail-body').innerHTML=`<ul class="preset-feed-detail-list">${items.map(([, ,kind,title,curriculum,formative,wrong,complete])=>`<li>
+    <div><span class="preset-feed-kind ${kind==='지옥방'?'hell':'regular'}">${esc(kind)}</span> <strong>${esc(title||'제목 없음')}</strong></div>
+    <small>${esc([curriculum,formative?'형성평가':'',wrong?'오답':'',complete?'이행률 100%':''].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>`;
+  $('#preset-feed-detail').showModal();
+}
+
+function changePresetFeedDate(date){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(Date.parse(date)))return;
+  rosterDate=date;
+  scheduleSlot='';
+  renderPresetFeeds();
+}
+$('#preset-feed-prev').addEventListener('click',()=>changePresetFeedDate(presetFeedShift(rosterDate,-1)));
+$('#preset-feed-next').addEventListener('click',()=>changePresetFeedDate(presetFeedShift(rosterDate,1)));
+$('#preset-feed-today').addEventListener('click',()=>changePresetFeedDate(todayInKorea()));
+$('#preset-feed-date').addEventListener('change',event=>changePresetFeedDate(event.target.value));
+$('#preset-feed-detail-close').addEventListener('click',()=>$('#preset-feed-detail').close());
+$('#preset-feed-reload').addEventListener('click',()=>void loadPresetFeeds(true));
+$('#preset-feed-teacher').addEventListener('change',event=>{presetFeedTeacher=event.target.value;renderPresetFeeds();});
+$('#preset-feed-grade').addEventListener('change',event=>{presetFeedGrade=event.target.value;renderPresetFeeds();});
+$('#preset-feed-sort').addEventListener('change',renderPresetFeeds);
+$('#preset-feed-search').addEventListener('input',renderPresetFeeds);
+$('#preset-feed-grid').addEventListener('click',event=>{
+  const date=event.target.closest('[data-feed-date]')?.dataset.feedDate;
+  if(date){changePresetFeedDate(date);$('#preset-feed-grid').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});return;}
+  const button=event.target.closest('[data-feed-student]');
+  if(button)openPresetFeedDetail(Number(button.dataset.feedStudent),button.dataset.feedDay);
 });
 
 function isLessonView(){

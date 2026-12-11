@@ -371,3 +371,37 @@
   .admin-audit-layout { grid-template-columns:1fr; }
   .admin-audit-list { max-height:30dvh; border-right:0; border-bottom:1px solid #e1e7f1; }
 }
+
+.preset-feeds { padding:14px; color:#253951; }
+.preset-feed-heading,.preset-feed-tools,.preset-feed-kinds { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.preset-feed-heading { justify-content:space-between; margin-bottom:12px; }
+.preset-feed-heading h2 { font-size:17px; }
+.preset-feed-heading p,#preset-feed-status { color:#51657e; margin:4px 0; font-size:12px; }
+.preset-feed-tools { padding:8px 0; border-top:1px solid #e1e7f1; }
+.preset-feed-tools > label { display:flex; gap:4px; align-items:center; font-size:12px; }
+.preset-feed-tools :is(select,input[type="search"]) { padding:6px; min-height:32px; border:1px solid #dce4ee; border-radius:5px; background:white; color:#253951; }
+.preset-feed-tools input[type="search"] { max-width:140px; }
+.preset-feed-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:10px 0; }
+.preset-feed-metrics > div { display:grid; gap:6px; padding:10px; background:#f3f6fb; border-radius:6px; }
+.preset-feed-metrics span { color:#52667f; font-size:12px; }
+.preset-feed-metrics strong { font-size:18px; }
+.preset-feed-grid { max-height:65dvh; overflow:auto; border:1px solid #e1e7f1; border-radius:6px; }
+.preset-feed-table { min-width:780px; font-variant-numeric:tabular-nums; }
+.preset-feed-table :is(th,td) { min-width:82px; text-align:center; border-right:1px solid #e7edf4; }
+.preset-feed-table :is(th,td):nth-child(2) { left:auto; }
+.preset-feed-table th:first-child { min-width:130px; text-align:left; }
+.preset-feed-table tbody th { z-index:1; background:#fff; }
+.preset-feed-table th small,.preset-feed-cell small { display:block; color:#52667f; margin-top:3px; font-size:11px; }
+.preset-feed-table thead th button { padding:3px 5px; border-color:transparent; background:transparent; }
+.preset-feed-table .current { box-shadow:inset 0 2px #637dcb; }
+.preset-feed-table .preset-feed-scheduled { background:#f0f5fd; }
+.preset-feed-cell { min-width:68px; padding:5px; border-color:#dce4ee; }
+.preset-feed-kinds { justify-content:center; gap:3px; margin-top:4px; }
+.preset-feed-kinds span,.preset-feed-kind { font-size:10px; font-weight:700; padding:1px 4px; border-radius:3px; white-space:nowrap; }
+.preset-feed-kinds .regular,.preset-feed-kind.regular { color:#6e4b13; background:#fff1cc; }
+.preset-feed-kinds .hell,.preset-feed-kind.hell { color:#5a2a98; background:#f0e8ff; }
+.preset-feed-muted { color:#60718a; font-size:11px; }
+.preset-feed-detail-list { margin:0; padding:0; list-style:none; }
+.preset-feed-detail-list li { padding:8px 0; border-bottom:1px solid #e1e7f1; }
+.preset-feed-detail-list small { display:block; margin-top:4px; color:#52667f; }
+@media(max-width:760px){ .preset-feed-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
