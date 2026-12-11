@@ -1,13 +1,38 @@
 'use strict';
 globalThis.PTBoard=(()=>{
  const present=v=>typeof v==='string'&&v.trim()!==''&&v.trim()!=='-';
- const kinds=row=>['pre','first','class','request'].filter(k=>k==='class'?!!row.issues?.length:present(row[k]));
+ const feedbackText=(row,kind)=>kind==='class'?(row.issues||[]).filter(present).join(' · '):row[kind];
+ const kinds=row=>['pre','first','class','request'].filter(k=>present(feedbackText(row,k)));
  const missing=(row,captures=[])=>kinds(row).filter(k=>!captures.some(c=>c.record===row.id&&c.kind===k));
  const risky=r=>r?.signals?.includes('위험 신호')||false;
  const riskFor=(row,risks=[])=>risks.filter(r=>(row.studentId&&r.studentId?r.studentId===row.studentId:r.teacher===row.teacher&&r.student===row.student)&&(!r.date||r.date<=row.date)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
  const compare=(a,b)=>typeof a==='number'&&typeof b==='number'?a-b:String(a??'').localeCompare(String(b??''),'ko',{numeric:true});
  function sorted(rows,key,direction='asc',value=(r,k)=>r[k]){return rows.map((r,i)=>({r,i})).sort((a,b)=>{const av=value(a.r,key),bv=value(b.r,key);const empty=x=>x===null||x===undefined||x==='';if(empty(av)||empty(bv))return empty(av)&&empty(bv)?a.i-b.i:empty(av)?1:-1;return compare(av,bv)*(direction==='desc'?-1:1)||a.i-b.i;}).map(x=>x.r);}
- function metrics(rows,captures=[]){const byTeacher=new Map();for(const row of rows){const m=byTeacher.get(row.teacher)||{teacher:row.teacher,students:0,total:0,done:0,missing:0};const total=kinds(row).length,left=missing(row,captures).length;m.students++;m.total+=total;m.done+=total-left;m.missing+=left;byTeacher.set(row.teacher,m);}return [...byTeacher.values()].map(m=>({...m,rate:m.total?Math.round(m.done/m.total*100):null}));}
+ function metrics(rows,captures=[]){
+   const itemKey=(record,kind)=>JSON.stringify([record,kind]);
+   const completed=new Set(captures.map(capture=>itemKey(capture.record,capture.kind)));
+   const seen=new Set(), byTeacher=new Map();
+   for(const row of rows){
+     const teacher=clean(row.teacher)||'담당 미배정';
+     const group=byTeacher.get(teacher)||{teacher,students:new Map(),total:0,done:0};
+     byTeacher.set(teacher,group);
+     const key=studentKey(row);
+     const student=group.students.get(key)||{student:row.student,pending:[]};
+     group.students.set(key,student);
+     for(const kind of kinds(row)){
+       const item=itemKey(row.id,kind);
+       if(seen.has(item))continue;
+       seen.add(item);
+       group.total++;
+       if(completed.has(item))group.done++;
+       else student.pending.push({record:row.id,kind,date:row.date,text:feedbackText(row,kind)});
+     }
+   }
+   return [...byTeacher.values()].map(({teacher,students,total,done})=>{
+     const pendingStudents=[...students.values()].filter(student=>student.pending.length);
+     return {teacher,students:students.size,total,done,missing:total-done,rate:total?Math.round(100*done/total):null,pendingStudents};
+   });
+ }
  const rosterColumns=['밀당 아이디','학생 이름','담당 선생님','현재 학년','월 시작','화 시작','수 시작','목 시작','월 종료','화 종료','수 종료','목 종료'];
  const clean=value=>String(value??'').trim();
  const studentKey=row=>row.studentId?'id:'+clean(row.studentId):JSON.stringify([clean(row.teacher),clean(row.student)]);
@@ -141,6 +166,15 @@ globalThis.PTBoard=(()=>{
    return entries.map(entry=>{
      const records=(feedbackByStudent.get(entry)||[]).sort((a,b)=>b.date.localeCompare(a.date));
      const latest=records[0], sameDay=records.find(row=>row.date===date);
+     const newestByKind=new Map();
+     for(const record of records){
+       for(const kind of kinds(record)){
+         if(newestByKind.has(kind))continue;
+         const captures=(capturesByRecord.get(record.id)||[]).filter(item=>item.kind===kind);
+         newestByKind.set(kind,{record,kind,text:feedbackText(record,kind),captures});
+       }
+     }
+     const feedbackItems=[...newestByKind.values()];
      const lms=lmsByStudent.get(entry), risk=riskByStudent.get(entry);
      const weeklyDay=day>=1&&day<=4;
      const start=weeklyDay?entry.times?.[day-1]:'';
@@ -158,11 +192,11 @@ globalThis.PTBoard=(()=>{
      const captureMissing=missing(latest||{},capturesByRecord.get(latest?.id)||[]).length;
      const noteKey=rosterNoteKey(entry);
      const legacyRecord=records.find(record=>Object.hasOwn(board.notes||{},record.id));
-     return {...entry,key:studentKey(entry),noteKey,time,timeSource,scheduledStarts,scheduledSource,attendanceTime:attendanceByStudent.get(entry)||'',onlyHellRoom:!!lms&&!time,risk,latest,captureMissing,
+     return {...entry,key:studentKey(entry),noteKey,time,timeSource,scheduledStarts,scheduledSource,attendanceTime:attendanceByStudent.get(entry)||'',onlyHellRoom:!!lms&&!time,risk,latest,captureMissing,feedbackItems,
        trait:records.find(record=>present(record.trait))?.trait||'',
        request:records.find(record=>present(record.request))?.request||'',
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {kinds,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups};
+ return {kinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups};
 })();
