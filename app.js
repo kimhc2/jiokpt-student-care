@@ -204,7 +204,7 @@ function renderAdminCaptures(){
   }).catch(error=>{if(image.isConnected)status.textContent=error.message;});
 }
 
-function renderUserKey(){const s=integrationStatus[$('#user-key-kind').value]||{};$('#user-key-status').textContent=config.offline?'화면 확인용 · 실제 키를 입력하지 마세요. 로그인된 서버에서 저장할 수 있습니다.':s.hasUserKey?'User 키 저장됨 · 키는 다시 표시하지 않습니다.':s.configured?'User 키 미등록':'먼저 Redash 연결에서 기존 쿼리와 기본 키를 연결해 주세요.';$('#admin-user-key').disabled=!!config.offline;$('#save-user-key').disabled=!!config.offline||!s.configured;}
+function renderUserKey(){const s=integrationStatus[$('#user-key-kind').value]||{};$('#user-key-status').textContent=config.offline?'화면 확인용 · 실제 키를 입력하지 마세요. 로그인된 서버에서 저장할 수 있습니다.':s.cacheOnly?'서버에 User 키 저장됨':s.hasUserKey?'User 키 저장됨 · 키는 다시 표시하지 않습니다.':s.configured?'User 키 미등록':'먼저 Redash 연결에서 기존 쿼리와 기본 키를 연결해 주세요.';$('#admin-user-key').disabled=!!config.offline;$('#save-user-key').disabled=!!config.offline||!s.configured||s.cacheOnly;}
 let workReadBusy=false,workReadAt=0,workRefreshTimer;
 async function refreshLessonWork(force=false){
   if(!globalThis.PTSheets||!config?.user||$('#app').hidden||document.hidden||workReadBusy||
@@ -406,7 +406,7 @@ let integrationStatus={},selectedSource='payments';const refreshInFlight=new Set
 const sourceNames={payments:'결제내역 Redash',lms:'LMS Redash'};
 const phaseNames={queued:'Google 스크립트 실행 대기 중',requesting:'실행 요청 중',running:'쿼리 실행 완료 대기 중',fetching:'결과 가져오는 중','retrying-user-key':'등록된 User 키로 재시도 중',importing:'학생 자료에 반영 중',done:'반영 완료',failed:'실패 · 기존 자료 유지'};
 const formatStamp=s=>s?new Date(s).toLocaleString('ko-KR'):'아직 없음';
-function renderAdmin(){const s=integrationStatus[selectedSource]||{},busy=s.running||refreshInFlight.has(selectedSource);$('#source-tabs').innerHTML=Object.entries(sourceNames).map(([kind,title])=>`<button data-source="${kind}" class="${kind===selectedSource?'selected':''}">${title}<span>${integrationStatus[kind]?.configured?'연결됨':'미연결'}</span></button>`).join('');$('#redash-detail').innerHTML=`<article class="redash-card"><h3>${sourceNames[selectedSource]}</h3><p class="redash-query">${s.queryUrl?esc(s.queryUrl):selectedSource==='lms'?'추후 전달받을 LMS 쿼리를 여기에 연결합니다.':'기존 결제내역 쿼리를 여기에 연결합니다.'}</p>${config.offline?'<p class="redash-error">화면 확인용 파일입니다. 실제 키 입력·갱신은 로그인된 서버의 관리자 탭에서 가능합니다.</p>':''}<dl class="redash-stats"><div><dt>쿼리 결과 생성 시각</dt><dd>${formatStamp(s.queryRetrievedAt)}</dd></div><div><dt>사이트 반영 시각</dt><dd>${formatStamp(s.lastSuccess)}</dd></div><div><dt>키 보관 상태</dt><dd>${s.configured?(s.keyType==='user'?'User 키':'쿼리 키')+' 저장됨'+(s.hasUserKey?' · 대체 User 키 저장됨':''):'등록 전'}</dd></div><div><dt>자동 실행 후 가져오기</dt><dd>${s.configured&&s.autoRefresh!==false?(s.intervalMinutes||30)+'분 간격':'사용 안 함'}</dd></div><div><dt>최근 반영 건수</dt><dd>${s.lastRows??'-'}</dd></div><div><dt>최근 사용한 키 종류</dt><dd>${s.lastKeyUsed==='user'?'User 키':s.lastKeyUsed==='query'?'쿼리 키':'-'}</dd></div></dl>${s.lastError?'<p class="redash-error">'+esc(s.lastError)+'</p>':''}<p class="redash-progress" role="status">${phaseNames[s.phase]||(s.configured?'연결 설정 완료':'연결 설정 필요')}</p><div class="redash-actions"><button class="button primary" data-run-source="${selectedSource}" ${!s.configured||busy||config.offline?'disabled':''}>최신 실행 후 가져오기</button><button class="button" data-cache-source="${selectedSource}" ${!s.configured||busy||config.offline?'disabled':''}>저장된 결과만 가져오기</button><button class="button" data-edit-source="${selectedSource}" ${busy||config.offline?'disabled':''}>${s.requiresUserKey?'User 키 등록 / 설정':'연결 설정 / 키 변경'}</button></div></article>`;}
+function renderAdmin(){const s=integrationStatus[selectedSource]||{},busy=s.running||refreshInFlight.has(selectedSource);$('#source-tabs').innerHTML=Object.entries(sourceNames).map(([kind,title])=>`<button data-source="${kind}" class="${kind===selectedSource?'selected':''}">${title}<span>${integrationStatus[kind]?.configured?'연결됨':'미연결'}</span></button>`).join('');$('#redash-detail').innerHTML=`<article class="redash-card"><h3>${sourceNames[selectedSource]}</h3><p class="redash-query">${s.queryUrl?esc(s.queryUrl):selectedSource==='lms'?'추후 전달받을 LMS 쿼리를 여기에 연결합니다.':'기존 결제내역 쿼리를 여기에 연결합니다.'}</p>${config.offline?'<p class="redash-error">화면 확인용 파일입니다. 실제 키 입력·갱신은 로그인된 서버의 관리자 탭에서 가능합니다.</p>':''}<dl class="redash-stats"><div><dt>쿼리 결과 생성 시각</dt><dd>${formatStamp(s.queryRetrievedAt)}</dd></div><div><dt>사이트 반영 시각</dt><dd>${formatStamp(s.lastSuccess)}</dd></div><div><dt>키 보관 상태</dt><dd>${s.configured?(s.cacheOnly?'비공개 User 키':s.keyType==='user'?'User 키':'쿼리 키')+' 저장됨'+(s.hasUserKey?' · 대체 User 키 저장됨':''):'등록 전'}</dd></div><div><dt>${s.cacheOnly?'저장 결과 자동 가져오기':'자동 실행 후 가져오기'}</dt><dd>${s.configured&&s.autoRefresh!==false?(s.intervalMinutes||30)+'분 간격':'사용 안 함'}</dd></div><div><dt>최근 반영 건수</dt><dd>${s.lastRows??'-'}</dd></div><div><dt>최근 사용한 키 종류</dt><dd>${s.lastKeyUsed==='user'?'User 키':s.lastKeyUsed==='query'?'쿼리 키':'-'}</dd></div></dl>${s.lastError?'<p class="redash-error">'+esc(s.lastError)+'</p>':''}<p class="redash-progress" role="status">${phaseNames[s.phase]||(s.configured?'연결 설정 완료':'연결 설정 필요')}</p><div class="redash-actions">${s.cacheOnly?'':`<button class="button primary" data-run-source="${selectedSource}" ${!s.configured||busy||config.offline?'disabled':''}>최신 실행 후 가져오기</button>`}<button class="button ${s.cacheOnly?'primary':''}" data-cache-source="${selectedSource}" ${!s.configured||busy||config.offline?'disabled':''}>저장된 결과만 가져오기</button>${s.cacheOnly?'':`<button class="button" data-edit-source="${selectedSource}" ${busy||config.offline?'disabled':''}>${s.requiresUserKey?'User 키 등록 / 설정':'연결 설정 / 키 변경'}</button>`}</div></article>`;}
 let integrationRequest;function updateIntegrationStatus(){if(config.offline)return Promise.resolve();if(integrationRequest)return integrationRequest;integrationRequest=api('/api/integrations').then(value=>{integrationStatus=value;if(view==='admin'&&adminSection==='data')renderDashboard();}).catch(e=>toast(e.message)).finally(()=>integrationRequest=null);return integrationRequest;}function openAdmin(){if(!config.admin)return;inspectedTeacher='';lessonConsoleRoute='';view='admin';render();void refreshLessonWork(true);void updateIntegrationStatus();}
 let websiteRefresh;
 const refreshLabels={payments:'결제',lms:'LMS 시간표',feeds:'피드'};
@@ -623,9 +623,9 @@ function renderRoster(){
   const visibleCount=scheduled?new Set(rosterSelection.map(row=>row.key)).size:filtered.length;
   const detailCount=scheduled?`${visibleCount}명 / 정규 수업 예정 ${scheduledTotal}명`:`${filtered.length} / ${scoped.length}명`;
   $('#roster-count').textContent=`${context||(ownStudentView()?'담당 명단 미연결':rosterTeacher||'전체 담당')} · ${detailCount}`;
-  const source=board.roster?.students?.length?`명단 기준 ${board.roster.date}`:'기존 관리진행 자료 · 최신 명단 등록 전';
+  const source=board.sources?.payments?.queryId===2595?'결제내역 · 관리진행':board.roster?.students?.length?`명단 기준 ${board.roster.date}`:'기존 관리진행 자료 · 최신 명단 등록 전';
   $('#roster-source').hidden=ownStudentView()||!!inspectedTeacher;
-  $('#roster-source').textContent=`${source} · ${scheduled?'요일별 정규 시간표 · 날짜별 LMS 예정 시간이 있으면 우선 표시':'정규반 LMS 출석 기록만 집계'}`;
+  $('#roster-source').textContent=`${source} · ${scheduled?(board.sources?.lms?.queryId===2622?'LMS 요일별 정규 시작 · 날짜별 LMS 일정 우선':'요일별 정규 시간표 · 날짜별 LMS 예정 시간이 있으면 우선 표시'):'정규반 LMS 출석 기록만 집계'}`;
   $('#roster-scroll').hidden=scheduled;
   $('#lesson-split').hidden=view!=='schedule';
   $('#lesson-other').hidden=view!=='prepare'&&view!=='review';
@@ -1026,6 +1026,13 @@ function renderLessonStudent(){
   if(selected)bindCapture(selected.record,host,selected.kind,{readOnly:!!inspectedTeacher});
 }
 
+function lessonAccessExpiry(end,today){
+  const left=logic.expiryDays(end,today);
+  if(left===null)return '';
+  const label=left<0?'종료':left===0?'오늘 종료':'D-'+left;
+  return `<small class="lesson-access-expiry" data-days-left="${left}">권한종료 ${esc(end)} · ${label}</small>`;
+}
+
 function renderLessonSplit(groups){
   const students=rosterSelection;
   const previous=students.find(row=>row.key===lessonStudentKey&&row.scheduledStart===lessonStudentStart);
@@ -1036,10 +1043,11 @@ function renderLessonSplit(groups){
   const pending=new Set(students.filter(row=>row.feedbackItems.some(item=>!item.captures.length)).map(row=>row.key)).size;
   $('#lesson-pending-count').textContent=pending?`캡처 필요 ${pending}명`:'';
   let index=0;
+  const today=todayInKorea();
   $('#lesson-student-list').innerHTML=groups.map(group=>`<section class="lesson-slot-group"><h3>${group.slot}<span>${group.students.length}명</span></h3>${group.students.map(row=>{
     const active=row===selected;
     const attendance=row.attendanceTime?'출석 '+row.attendanceTime:'';
-    return `<button type="button" class="lesson-student-select" data-lesson-student="${index++}" aria-pressed="${active}"><span><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,attendance].filter(Boolean).join(' · '))}</small></span>${lessonStatus(row)}</button>`;
+    return `<button type="button" class="lesson-student-select" data-lesson-student="${index++}" aria-pressed="${active}"><span><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,attendance].filter(Boolean).join(' · '))}</small>${lessonAccessExpiry(row.end,today)}</span>${lessonStatus(row)}</button>`;
   }).join('')}</section>`).join('')||'<p class="lesson-empty">조건에 맞는 수업이 없습니다.</p>';
   renderLessonStudent();
 }

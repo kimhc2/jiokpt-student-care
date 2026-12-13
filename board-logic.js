@@ -76,7 +76,8 @@ globalThis.PTBoard=(()=>{
  }
  const rosterColumns=['밀당 아이디','학생 이름','담당 선생님','현재 학년','월 시작','화 시작','수 시작','목 시작','월 종료','화 종료','수 종료','목 종료'];
  const clean=value=>String(value??'').trim();
- const studentKey=row=>row.studentId?'id:'+clean(row.studentId):JSON.stringify([clean(row.teacher),clean(row.student)]);
+ const studentIdKey=value=>clean(value).toLowerCase();
+ const studentKey=row=>row.studentId?'id:'+studentIdKey(row.studentId):JSON.stringify([clean(row.teacher),clean(row.student)]);
  const hellRoom=/지옥\s*방/;
  function regularTimeParts(row){
    if([row.classLabel,row.groupName,row.title,row.type].some(value=>hellRoom.test(clean(value))))return [];
@@ -143,8 +144,36 @@ globalThis.PTBoard=(()=>{
    return students;
  }
 
+ function dateOnly(value){
+   const text=clean(value).slice(0,10);
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(text))return '';
+   const date=new Date(text+'T00:00:00Z');
+   return Number.isNaN(+date)||date.toISOString().slice(0,10)!==text?'':text;
+ }
+ function expiryDays(end,today){
+   end=dateOnly(end);
+   today=dateOnly(today);
+   return end&&today?(Date.parse(end)-Date.parse(today))/86400000:null;
+ }
+ function contractIncludes(row,date){
+   return (!row.start||row.start<=date)&&(!row.end||date<=row.end);
+ }
+
  function rosterEntries(board){
    const entries=new Map();
+   if(board.sources?.payments?.queryId===2595){
+     const snapshot=new Map((board.roster?.students||[]).map(row=>[studentIdKey(row[0]),row]));
+     for(const row of board.contracts||[]){
+       if(String(row.active).toLowerCase()!=='true'||!row.teacher||!row.student||!row.studentId)continue;
+       const key=studentKey(row);
+       const start=dateOnly(row.start),end=dateOnly(row.end);
+       const productGrade=/ (고[123]|중등)(?:, 성인)? 프로그램/.exec(row.product||'')?.[1];
+       const summary={...row,start,end,grade:snapshot.get(studentIdKey(row.studentId))?.[3]||productGrade||''};
+       const previous=entries.get(key);
+       if(!previous||start>previous.start||start===previous.start&&end>previous.end)entries.set(key,summary);
+     }
+     return [...entries.values()];
+   }
    if(board.roster?.students?.length||board.teacherForAccount!==undefined&&board.roster){
      for(const [studentId,student,teacher,grade,...times] of board.roster.students){
        const row={studentId,student,teacher,grade,times};
@@ -168,10 +197,10 @@ globalThis.PTBoard=(()=>{
    for(const entry of entries){
      const nameKey=JSON.stringify([entry.teacher,entry.student]);
      byName.set(nameKey,byName.has(nameKey)?null:entry);
-     if(entry.studentId)byId.set(clean(entry.studentId),entry);
+     if(entry.studentId)byId.set(studentIdKey(entry.studentId),entry);
    }
    function matchingEntry(row){
-     return row.studentId?byId.get(clean(row.studentId)):byName.get(JSON.stringify([row.teacher,row.student]));
+     return row.studentId?byId.get(studentIdKey(row.studentId)):byName.get(JSON.stringify([row.teacher,row.student]));
    }
    const feedbackByStudent=new Map(), riskByStudent=new Map(), lmsByStudent=new Map(), attendanceByStudent=new Map(), capturesByRecord=new Map();
    for(const item of reviewedCaptures(board.captures,board.captureReviews).valid){
@@ -194,7 +223,7 @@ globalThis.PTBoard=(()=>{
        ((item.date||'')===(previous.date||'')&&risky(item)))riskByStudent.set(entry,item);
    }
    for(const item of board.lmsRows||[]){
-     const entry=byId.get(clean(item.studentId));
+     const entry=byId.get(studentIdKey(item.studentId));
      if(!entry||item.date!==date)continue;
      const actual=regularAttendance(item), previous=attendanceByStudent.get(entry);
      if(actual&&(!previous||actual<previous))attendanceByStudent.set(entry,actual);
@@ -203,6 +232,8 @@ globalThis.PTBoard=(()=>{
      for(const time of regularTimeParts(item))times.add(time);
      lmsByStudent.set(entry,times);
    }
+   const redashWeek=board.sources?.lms?.queryId===2622?new Map(board.lmsRegularWeek||[]):null;
+   const contractRoster=board.sources?.payments?.queryId===2595;
    const day=new Date(date+'T12:00:00Z').getUTCDay();
    return entries.map(entry=>{
      const records=(feedbackByStudent.get(entry)||[]).sort((a,b)=>b.date.localeCompare(a.date));
@@ -222,14 +253,20 @@ globalThis.PTBoard=(()=>{
      const end=weeklyDay?entry.times?.[day+3]:'';
      const weekly=/^\d{1,2}:\d{2}/.test(start||'')?(end?start+'–'+end:start):'';
      const recorded=sameDay?regularTimeParts(sameDay).filter(time=>/^\d{1,2}:\d{2}/.test(time)).join(' / '):'';
-     const time=lms?[...lms].sort().join(' / '):recorded||weekly;
-     const timeSource=lms||recorded&&sameDay?.timeSource==='lms-redash'?'LMS 정규시간':recorded?'코다 정규시간':weekly?'정규 예정':'';
      const datedStarts=[...new Set([...(lms||[])].map(startTime).filter(Boolean))].sort();
      const weeklyStart=startTime(start);
      const fallbackStarts=!entry.times&&sameDay?.timeSource!=='lms-redash'?
        [...new Set((sameDay?regularTimeParts(sameDay):[]).map(startTime).filter(Boolean))].sort():[];
-     const scheduledStarts=datedStarts.length?datedStarts:weeklyStart?[weeklyStart]:fallbackStarts;
-     const scheduledSource=datedStarts.length?'LMS 예정':weeklyStart?'정규 시간표':fallbackStarts.length?'코다 정규시간':'';
+     // A dated regular lesson is more specific than the recurring LMS week.
+     const regularWeek=redashWeek?.get(studentIdKey(entry.studentId))?.[day]||[];
+     const allowedDate=!contractRoster||contractIncludes(entry,date);
+     const previousStarts=weeklyStart?[weeklyStart]:fallbackStarts;
+     const scheduledStarts=!allowedDate?[]:datedStarts.length?datedStarts:redashWeek?regularWeek:previousStarts;
+     const scheduledSource=!scheduledStarts.length?'':datedStarts.length?'LMS 날짜별 정규':
+       redashWeek?'LMS 요일별 정규':weeklyStart?'정규 시간표':'코다 정규시간';
+     const time=redashWeek?scheduledStarts.join(' / '):lms?[...lms].sort().join(' / '):recorded||weekly;
+     const timeSource=redashWeek?scheduledSource:lms||recorded&&sameDay?.timeSource==='lms-redash'?
+       'LMS 정규시간':recorded?'코다 정규시간':weekly?'정규 예정':'';
      const captureMissing=missing(latest||{},capturesByRecord.get(latest?.id)||[]).length;
      const noteKey=rosterNoteKey(entry);
      const legacyRecord=records.find(record=>Object.hasOwn(board.notes||{},record.id));
@@ -239,5 +276,5 @@ globalThis.PTBoard=(()=>{
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {reviewedCaptures,remainingWork,kinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups};
+ return {reviewedCaptures,remainingWork,kinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups,expiryDays};
 })();

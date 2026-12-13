@@ -186,6 +186,13 @@
   font-size:11px;
   font-variant-numeric:tabular-nums;
 }
+.lesson-student-select .lesson-access-expiry {
+  color:#465977;
+}
+.lesson-access-expiry[data-days-left="0"],
+.lesson-access-expiry[data-days-left="1"],
+.lesson-access-expiry[data-days-left="2"],
+.lesson-access-expiry[data-days-left="3"] { color:#8b3d13; font-weight:600; }
 .lesson-status {
   display:inline-block;
   flex-shrink:0;
