@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8fGyp6Mj+kPtoaJemI2lsjYgU/pN2l818Cvsd2jGFoA=' https://accounts.google.com/gsi/client; connect-src 'self' https://sheets.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com chrome-extension://eniemhopphfblgfpbkaghdnldiejpkoj; img-src 'self' blob: data:; style-src 'self' 'sha256-dhG2rTP/XFDVEnWNr+i0gAsbI79epS7V3AD8aSn6RA8=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지옥PT · 학생 관리</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#222d3b;background:#f5f6f8;font-size:13px;--muted:#7b8593;--line:#e5e8ed;--accent:#315ce4}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #315ce4;outline-offset:2px}[hidden]{display:none!important}button{background:white;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 10px}button:disabled{opacity:.45;cursor:default}#app{display:flex;min-height:100vh}aside{width:150px;flex-shrink:0;background:white;border-right:1px solid var(--line);padding:25px 13px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;padding:0 6px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}.brand-mark{display:inline-grid;place-items:center;width:31px;height:34px;background:#222d3b;color:white;font-size:13px;border-radius:7px;font-weight:800}.nav-label{margin:42px 11px 10px;color:#929aa7;font-size:10px;font-weight:700;letter-spacing:1px}nav{display:flex;flex-direction:column;gap:5px}nav button{border:0;text-align:left;padding:10px 12px;background:transparent;font-weight:600;color:#66717f;display:flex;justify-content:space-between;align-items:center}nav button.selected{background:#edf1ff;color:#315ce4}nav button span{font-size:10px;border-radius:4px;background:#f0f2f6;padding:2px 5px;color:#7c8696}nav button.selected span{background:#e0e8ff;color:#315ce4}.side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:13px;padding:10px 5px;color:#6d7787;font-size:11px}.side-bottom small{font-size:10px;overflow-wrap:anywhere;color:#929aa7}.text-button{border:0;padding:0;text-align:left;background:transparent;color:#7b8593;font-size:11px}main{min-width:0;flex:1;padding:28px 24px 20px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:10px}.eyebrow{color:#8a94a3;font-size:11px}h1{font-size:23px;letter-spacing:-.8px;margin:6px 0 0}h2{font-size:20px;letter-spacing:-.5px;margin:5px 0 0}.top-right{display:flex;align-items:center;gap:12px}.mode{font-size:10px;color:#87909e}.button{padding:8px 12px;font-size:12px;font-weight:600}.primary{background:var(--accent);border-color:var(--accent);color:white}.board{border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.date-controls{display:flex;gap:8px;align-items:center;white-space:nowrap}.date-controls button{border:0;padding:2px 5px;font-size:18px;color:#7f8998}.date-controls select{border:0;background:transparent;font-weight:700;color:#2f3948;padding:4px 1px;font-size:13px}.separator{width:1px;height:14px;background:var(--line);margin:0 3px}.quiet{color:var(--muted);font-size:12px}.search{border:1px solid var(--line);border-radius:6px;display:flex;gap:6px;align-items:center;padding:6px 9px;color:#8c96a5}.search input{border:0;outline:none;width:115px;font-size:12px}.table-scroll{overflow:auto;max-height:calc(100vh - 234px);min-height:300px}table{width:100%;min-width:1130px;table-layout:fixed;border-collapse:separate;border-spacing:0}.c-time{width:76px}.c-student{width:74px}.c-trait{width:158px}.c-request{width:135px}.c-pre,.c-first{width:141px}.c-issue{width:88px}.c-note{width:132px}.c-capture{width:94px}th{text-align:left;background:#f7f8fa;position:sticky;top:0;z-index:3;padding:11px 10px;font-size:11px;color:#7e8896;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:9px 10px;border-bottom:1px solid #eef0f4;vertical-align:middle;line-height:1.5;font-size:12px;white-space:pre-line;overflow-wrap:anywhere;background:white}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.time{font-size:11px;color:#7c8795;white-space:normal}.time small{font-size:10px;color:#9aa3ae}.student{font-weight:750;font-size:13px;color:#273241;white-space:nowrap}.dash{color:#b5bcc6}.request:not(.dash){color:#8a601d}.pill{display:inline-block;font-size:10px;background:#fff3de;color:#a17631;border-radius:4px;padding:1px 5px;white-space:nowrap;margin:2px 3px 2px 0}.note{width:100%;min-height:28px;height:28px;max-height:76px;resize:none;border:1px solid transparent;border-radius:5px;background:transparent;line-height:1.5;padding:4px;color:#465165;font-size:12px;display:block;overflow:auto}.note:hover{border-color:#e0e5ed}.note:focus{outline:1px solid #93aafd;border-color:#93aafd}.note::placeholder{color:#b3bbc6}.capture-button{font-size:11px;padding:5px 7px;border-color:#dfe5ef;background:white;color:#65738a;white-space:nowrap}.capture-button.has{color:#315ce4;background:#f1f4ff;border-color:#dbe4ff}.board-foot{display:flex;justify-content:space-between;padding:10px 15px;font-size:10px;color:#929ba8;border-top:1px solid var(--line);gap:10px}footer{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#9aa2ae;padding:13px 2px}.empty{padding:70px 15px;text-align:center;color:#8c96a3}dialog{border:1px solid var(--line);border-radius:14px;padding:0;width:600px;max-width:calc(100vw - 28px);max-height:90vh;box-shadow:0 20px 80px #1327482b}dialog::backdrop{background:#16233866}.dialog-top{display:flex;justify-content:space-between;padding:22px 25px 18px;border-bottom:1px solid var(--line)}.close{border:0;font-size:25px;color:#8b95a2;padding:0 4px}.dialog-body{padding:18px 25px 25px;max-height:72vh;overflow:auto}.field{display:block;font-size:12px;font-weight:600;margin-top:16px}.field input,.field select{width:100%;display:block;border:1px solid #dce2eb;border-radius:6px;padding:10px;background:white;margin-top:7px;color:#455367}.drop{border:1px dashed #bfcce6;border-radius:8px;background:#f8faff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:110px;margin-top:18px;padding:18px;cursor:pointer;color:#5272bd}.drop small{font-size:10px;color:#929daf;text-align:center}.drop.dragging{background:#edf2ff;outline:2px solid #aac0ff}.drop img{max-height:180px;max-width:100%;border-radius:5px}.capture-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:#8290a6}.history-heading{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:23px;padding-top:15px}.history-heading h3{font-size:12px}.history-heading a{font-size:10px;color:#657ca9}.capture-item{border:1px solid var(--line);border-radius:7px;padding:11px;margin:8px 0}.capture-item>div{display:flex;justify-content:space-between;font-size:10px;color:#8b96a7;gap:10px}.capture-item img{display:block;max-width:100%;max-height:260px;margin-top:10px;border-radius:4px}.capture-item p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}.small{font-size:10px;line-height:1.6}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#26364f;color:white;padding:11px 18px;border-radius:8px;box-shadow:0 5px 25px #22334425;font-size:12px;z-index:20}.login{min-height:100vh;display:grid;place-items:center}.login-box{background:white;border:1px solid var(--line);border-radius:14px;padding:38px;width:390px;max-width:90vw}.login-box h1{margin-top:22px}.login-box p{color:#8390a4;font-size:12px;line-height:1.7;margin:13px 0 20px}.login-box #login-message{font-size:11px;color:#a66c44}th:nth-child(1),td:nth-child(1){position:sticky;left:0;z-index:1}th:nth-child(2),td:nth-child(2){position:sticky;left:76px;z-index:1;border-right:1px solid var(--line)}th:nth-child(1),th:nth-child(2){z-index:4}@media(max-width:760px){#app{display:block}aside{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:14px;white-space:nowrap}.brand-mark{width:26px;height:28px;font-size:11px}.brand small,.nav-label,.side-bottom{display:none}nav{flex-direction:row;overflow:auto;gap:2px}nav button{white-space:nowrap;padding:7px 9px;font-size:11px;gap:5px}nav button span{display:none}main{padding:20px 12px}header{margin-bottom:17px}h1{font-size:21px}.mode{max-width:95px;text-align:right}.toolbar{padding:11px 10px;flex-wrap:wrap}.date-controls{gap:5px}.search{margin-left:auto}.search input{width:90px}.table-scroll{max-height:70vh}.board-foot,footer{flex-wrap:wrap}.dialog-body{padding:15px 18px}.dialog-top{padding:18px}}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Osiuwelpyo+40zXTtv+8k7ngm+tqRsBQg2jgV5XnYuM=' https://accounts.google.com/gsi/client; connect-src 'self' https://sheets.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com chrome-extension://eniemhopphfblgfpbkaghdnldiejpkoj; img-src 'self' blob: data:; style-src 'self' 'sha256-M3nJkoVZCCdFW9zp0nfyCrVJ4rDbMa4CyXRUuBaFAS8=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지옥PT · 학생 관리</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#222d3b;background:#f5f6f8;font-size:13px;--muted:#7b8593;--line:#e5e8ed;--accent:#315ce4}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #315ce4;outline-offset:2px}[hidden]{display:none!important}button{background:white;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 10px}button:disabled{opacity:.45;cursor:default}#app{display:flex;min-height:100vh}aside{width:150px;flex-shrink:0;background:white;border-right:1px solid var(--line);padding:25px 13px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;padding:0 6px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}.brand-mark{display:inline-grid;place-items:center;width:31px;height:34px;background:#222d3b;color:white;font-size:13px;border-radius:7px;font-weight:800}.nav-label{margin:42px 11px 10px;color:#929aa7;font-size:10px;font-weight:700;letter-spacing:1px}nav{display:flex;flex-direction:column;gap:5px}nav button{border:0;text-align:left;padding:10px 12px;background:transparent;font-weight:600;color:#66717f;display:flex;justify-content:space-between;align-items:center}nav button.selected{background:#edf1ff;color:#315ce4}nav button span{font-size:10px;border-radius:4px;background:#f0f2f6;padding:2px 5px;color:#7c8696}nav button.selected span{background:#e0e8ff;color:#315ce4}.side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:13px;padding:10px 5px;color:#6d7787;font-size:11px}.side-bottom small{font-size:10px;overflow-wrap:anywhere;color:#929aa7}.text-button{border:0;padding:0;text-align:left;background:transparent;color:#7b8593;font-size:11px}main{min-width:0;flex:1;padding:28px 24px 20px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:10px}.eyebrow{color:#8a94a3;font-size:11px}h1{font-size:23px;letter-spacing:-.8px;margin:6px 0 0}h2{font-size:20px;letter-spacing:-.5px;margin:5px 0 0}.top-right{display:flex;align-items:center;gap:12px}.mode{font-size:10px;color:#87909e}.button{padding:8px 12px;font-size:12px;font-weight:600}.primary{background:var(--accent);border-color:var(--accent);color:white}.board{border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.date-controls{display:flex;gap:8px;align-items:center;white-space:nowrap}.date-controls button{border:0;padding:2px 5px;font-size:18px;color:#7f8998}.date-controls select{border:0;background:transparent;font-weight:700;color:#2f3948;padding:4px 1px;font-size:13px}.separator{width:1px;height:14px;background:var(--line);margin:0 3px}.quiet{color:var(--muted);font-size:12px}.search{border:1px solid var(--line);border-radius:6px;display:flex;gap:6px;align-items:center;padding:6px 9px;color:#8c96a5}.search input{border:0;outline:none;width:115px;font-size:12px}.table-scroll{overflow:auto;max-height:calc(100vh - 234px);min-height:300px}table{width:100%;min-width:1130px;table-layout:fixed;border-collapse:separate;border-spacing:0}.c-time{width:76px}.c-student{width:74px}.c-trait{width:158px}.c-request{width:135px}.c-pre,.c-first{width:141px}.c-issue{width:88px}.c-note{width:132px}.c-capture{width:94px}th{text-align:left;background:#f7f8fa;position:sticky;top:0;z-index:3;padding:11px 10px;font-size:11px;color:#7e8896;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:9px 10px;border-bottom:1px solid #eef0f4;vertical-align:middle;line-height:1.5;font-size:12px;white-space:pre-line;overflow-wrap:anywhere;background:white}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.time{font-size:11px;color:#7c8795;white-space:normal}.time small{font-size:10px;color:#9aa3ae}.student{font-weight:750;font-size:13px;color:#273241;white-space:nowrap}.dash{color:#b5bcc6}.request:not(.dash){color:#8a601d}.pill{display:inline-block;font-size:10px;background:#fff3de;color:#a17631;border-radius:4px;padding:1px 5px;white-space:nowrap;margin:2px 3px 2px 0}.note{width:100%;min-height:28px;height:28px;max-height:76px;resize:none;border:1px solid transparent;border-radius:5px;background:transparent;line-height:1.5;padding:4px;color:#465165;font-size:12px;display:block;overflow:auto}.note:hover{border-color:#e0e5ed}.note:focus{outline:1px solid #93aafd;border-color:#93aafd}.note::placeholder{color:#b3bbc6}.capture-button{font-size:11px;padding:5px 7px;border-color:#dfe5ef;background:white;color:#65738a;white-space:nowrap}.capture-button.has{color:#315ce4;background:#f1f4ff;border-color:#dbe4ff}.board-foot{display:flex;justify-content:space-between;padding:10px 15px;font-size:10px;color:#929ba8;border-top:1px solid var(--line);gap:10px}footer{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#9aa2ae;padding:13px 2px}.empty{padding:70px 15px;text-align:center;color:#8c96a3}dialog{border:1px solid var(--line);border-radius:14px;padding:0;width:600px;max-width:calc(100vw - 28px);max-height:90vh;box-shadow:0 20px 80px #1327482b}dialog::backdrop{background:#16233866}.dialog-top{display:flex;justify-content:space-between;padding:22px 25px 18px;border-bottom:1px solid var(--line)}.close{border:0;font-size:25px;color:#8b95a2;padding:0 4px}.dialog-body{padding:18px 25px 25px;max-height:72vh;overflow:auto}.field{display:block;font-size:12px;font-weight:600;margin-top:16px}.field input,.field select{width:100%;display:block;border:1px solid #dce2eb;border-radius:6px;padding:10px;background:white;margin-top:7px;color:#455367}.drop{border:1px dashed #bfcce6;border-radius:8px;background:#f8faff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:110px;margin-top:18px;padding:18px;cursor:pointer;color:#5272bd}.drop small{font-size:10px;color:#929daf;text-align:center}.drop.dragging{background:#edf2ff;outline:2px solid #aac0ff}.drop img{max-height:180px;max-width:100%;border-radius:5px}.capture-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:#8290a6}.history-heading{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:23px;padding-top:15px}.history-heading h3{font-size:12px}.history-heading a{font-size:10px;color:#657ca9}.capture-item{border:1px solid var(--line);border-radius:7px;padding:11px;margin:8px 0}.capture-item>div{display:flex;justify-content:space-between;font-size:10px;color:#8b96a7;gap:10px}.capture-item img{display:block;max-width:100%;max-height:260px;margin-top:10px;border-radius:4px}.capture-item p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}.small{font-size:10px;line-height:1.6}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#26364f;color:white;padding:11px 18px;border-radius:8px;box-shadow:0 5px 25px #22334425;font-size:12px;z-index:20}.login{min-height:100vh;display:grid;place-items:center}.login-box{background:white;border:1px solid var(--line);border-radius:14px;padding:38px;width:390px;max-width:90vw}.login-box h1{margin-top:22px}.login-box p{color:#8390a4;font-size:12px;line-height:1.7;margin:13px 0 20px}.login-box #login-message{font-size:11px;color:#a66c44}th:nth-child(1),td:nth-child(1){position:sticky;left:0;z-index:1}th:nth-child(2),td:nth-child(2){position:sticky;left:76px;z-index:1;border-right:1px solid var(--line)}th:nth-child(1),th:nth-child(2){z-index:4}@media(max-width:760px){#app{display:block}aside{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:14px;white-space:nowrap}.brand-mark{width:26px;height:28px;font-size:11px}.brand small,.nav-label,.side-bottom{display:none}nav{flex-direction:row;overflow:auto;gap:2px}nav button{white-space:nowrap;padding:7px 9px;font-size:11px;gap:5px}nav button span{display:none}main{padding:20px 12px}header{margin-bottom:17px}h1{font-size:21px}.mode{max-width:95px;text-align:right}.toolbar{padding:11px 10px;flex-wrap:wrap}.date-controls{gap:5px}.search{margin-left:auto}.search input{width:90px}.table-scroll{max-height:70vh}.board-foot,footer{flex-wrap:wrap}.dialog-body{padding:15px 18px}.dialog-top{padding:18px}}
 
 .view-tabs{display:flex;gap:6px;margin-bottom:8px}.view-tabs button{border:0;background:transparent;color:#7b8593;padding:8px 12px;font-weight:600}.view-tabs .selected{color:#315ce4;background:#eaf0ff}.source-status{font-size:11px;color:#8b95a5;line-height:1.6;margin:8px 0 14px}.mapping-details{margin-top:16px;font-size:11px;color:#788597}.mapping-details textarea{width:100%;border:1px solid #dce2eb;border-radius:6px;padding:8px;margin-top:7px;font:11px monospace}.risk-note{color:#7e899a;font-size:11px}.risk-signal{color:#a47629}.table-scroll:has(#risk-table:not([hidden])){max-height:calc(100vh - 300px)}#risk-table{min-width:1050px}#risk-table th:nth-child(1),#risk-table td:nth-child(1),#risk-table th:nth-child(2),#risk-table td:nth-child(2){position:static}#risk-table th:nth-child(1),#risk-table th:nth-child(2){position:sticky}#risk-table th:nth-child(7){width:28%}@media(max-width:760px){.view-tabs{overflow:auto;white-space:nowrap}.view-tabs button{font-size:11px;padding:8px}.source-status{font-size:10px}}
 
@@ -224,6 +224,37 @@
 .lesson-status.pending { color:#784610; background:#fff0d9; }
 .lesson-status.done { color:#17613e; background:#e5f4eb; }
 .lesson-status.muted { color:#52647b; background:#eef2f7; }
+.lesson-status-group { display:inline-flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; }
+.lesson-student-select .lesson-status-group { flex:0 0 auto; flex-direction:column; align-items:flex-end; }
+.lesson-status.capture-pending { color:#385375; background:#edf2f8; }
+.lesson-feedback-flow { display:grid; gap:8px; }
+.lesson-feedback-step {
+  min-width:0;
+  padding:12px 14px;
+  border:1px solid #dde5f1;
+  border-radius:7px;
+  background:#fff;
+}
+.lesson-feedback-step header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 12px; }
+.lesson-feedback-step h3 { display:flex; align-items:center; gap:7px; margin:0; color:#253c5b; font-size:14px; }
+.lesson-step-number { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#e7edf8; color:#344d83; font-size:11px; }
+.lesson-feedback-origin { color:#50667e; font-size:11px; }
+.lesson-feedback-step p { margin:7px 0 0; color:#293d56; font-size:13px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+.lesson-feedback-step p+p { margin-top:5px; }
+.lesson-feedback-guidance { border-color:#cbd8ee; background:#f2f6fd; }
+#lesson-feedback-control:not(:empty) { margin:8px 0 0; }
+#lesson-action-step { margin-top:8px; }
+#lesson-action-step .lesson-feedback-check { margin:8px 0 0; }
+#lesson-student-extras:not(:empty) { margin-top:12px; }
+.lesson-detail-actions { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:6px; }
+.lesson-status.risk-pending { color:#98292d; background:#fce8e8; }
+.lesson-risk-notice { display:grid; gap:6px; margin-bottom:10px; }
+.lesson-risk-notice article { padding:9px 11px; border:1px solid #efd5da; border-radius:6px; background:#fff7f8; }
+.lesson-risk-notice article:has(strong[data-approved]) { border-color:#cfe7db; background:#f2faf4; }
+.lesson-risk-notice strong[data-approved] { color:#186540; }
+.lesson-risk-notice strong { color:#8c2d38; font-size:13px; }
+.lesson-risk-notice p { margin:4px 0; color:#35495f; font-size:13px; line-height:1.55; overflow-wrap:anywhere; white-space:pre-wrap; }
+.lesson-risk-notice button { min-height:30px; margin-top:4px; }
 .lesson-student-detail { min-width:0; padding:18px clamp(15px, 2.3vw, 30px) 24px; }
 .lesson-student-heading {
   display:flex;
@@ -264,7 +295,7 @@
 .lesson-context p { font-size:12px; }
 .lesson-empty { margin:0; padding:20px 13px; color:#52667f; font-size:13px; }
 .lesson-feedback-copy .lesson-empty { padding:0; }
-#lesson-capture-host { margin-top:13px; }
+#lesson-capture-host { margin-top:9px; }
 #lesson-capture-host .drop { min-height:78px; margin-top:0; padding:12px; }
 #lesson-capture-host .history-heading { margin-top:16px; padding-top:11px; }
 .visually-hidden {
@@ -377,26 +408,81 @@
 .admin-audit-filters label { display:flex; align-items:center; gap:5px; color:#526780; }
 .admin-audit-filters :is(select,input) { min-height:33px; padding:5px; border:1px solid #dce3ef; border-radius:5px; background:white; color:#273b51; }
 .admin-audit-filters input[type="search"] { width:135px; }
-.admin-audit-layout { display:grid; grid-template-columns:minmax(205px,29%) minmax(0,1fr); border:1px solid #e1e7f1; border-radius:7px; }
-.admin-audit-list { max-height:72dvh; overflow:auto; border-right:1px solid #e1e7f1; }
-.admin-capture-select { display:block; padding:11px; width:100%; text-align:left; border:0; border-bottom:1px solid #e1e7f1; border-radius:0; }
+.admin-audit-layout { display:grid; grid-template-columns:minmax(175px,22%) minmax(0,1fr); border:1px solid #e1e7f1; border-radius:7px; }
+.admin-audit-list { max-height:75dvh; overflow:auto; border-right:1px solid #e1e7f1; }
+.admin-audit-group h4 {
+  display:flex;
+  justify-content:space-between;
+  gap:6px;
+  position:sticky;
+  top:0;
+  z-index:1;
+  margin:0;
+  padding:8px 11px;
+  background:#edf2fa;
+  color:#364d6f;
+  font-size:12px;
+}
+.admin-audit-group h4 span { color:#536981; font-weight:500; }
+.admin-capture-select { display:block; padding:10px 11px; width:100%; text-align:left; border:0; border-bottom:1px solid #e1e7f1; border-radius:0; }
 .admin-capture-select[aria-pressed="true"] { color:#263e98; background:#e9edfc; box-shadow:inset 3px 0 #425bc0; }
 .admin-capture-select:hover { background:#f0f3fc; }
 .admin-capture-select > span { display:flex; gap:6px; justify-content:space-between; flex-wrap:wrap; }
 .admin-capture-select time,.admin-capture-select small { color:#526780; font-size:11px; }
 .admin-capture-select small { display:block; margin-top:3px; }
-.admin-audit-detail { min-width:0; padding:15px; }
-.admin-audit-detail h3 { margin:0; }
-.admin-image-panel { margin-top:10px; padding:9px; background:#eef2f7; border-radius:6px; }
-.admin-image-panel img { display:block; max-width:100%; max-height:65dvh; object-fit:contain; margin:auto; }
+.admin-audit-viewer { min-width:0; }
+.admin-audit-nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 13px;
+  border-bottom:1px solid #dce4ee;
+  background:#f5f8fc;
+}
+.admin-audit-nav span { color:#304b6f; font-weight:700; text-align:center; }
+.admin-audit-nav button { min-height:38px; flex:0 0 auto; }
+.admin-audit-detail { min-width:0; padding:13px; }
+.admin-audit-item-heading { display:flex; justify-content:space-between; align-items:start; gap:8px; margin-bottom:11px; }
+.admin-audit-item-heading h3 { margin:0; font-size:17px; }
+.admin-audit-item-heading p { margin:4px 0 0; color:#536984; font-size:12px; }
+.admin-audit-inspection { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:start; gap:11px; }
+.admin-image-panel { display:grid; gap:8px; padding:9px; background:#eef2f7; border-radius:6px; }
+.admin-image-panel img { display:block; max-width:100%; max-height:62dvh; object-fit:contain; margin:auto; touch-action:pan-y pinch-zoom; }
+.admin-image-panel button { justify-self:end; }
+.admin-image-panel p { margin:5px 0; color:#526780; }
+.admin-proof-response { margin-top:8px; }
+.admin-audit-feedback .capture-verdict { margin-top:10px; }
 .admin-capture-zoom { width:min(1340px,94vw); }
 .admin-capture-scroll { max-height:76dvh; overflow:auto; padding:10px; background:#eef2f7; }
 .admin-capture-scroll img { display:block; max-width:none; margin:auto; }
+@media(max-width:880px){
+  .admin-audit-inspection { grid-template-columns:1fr; }
+}
 @media(max-width:760px){
   .admin-audit-layout { grid-template-columns:1fr; }
-  .admin-audit-list { max-height:30dvh; border-right:0; border-bottom:1px solid #e1e7f1; }
+  .admin-audit-list { max-height:25dvh; border-right:0; border-bottom:1px solid #e1e7f1; }
+  .lesson-student-detail { scroll-margin-top:10px; }
+  .lesson-feedback-step { padding:11px; }
 }
 
+.admin-risk-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:14px 0; }
+.admin-risk-heading h3,.admin-risk-heading p { margin:0; }
+.admin-risk-heading p { margin-top:4px; color:#536984; }
+.admin-risk-row { display:grid; grid-template-columns:minmax(100px,18%) minmax(0,1fr) auto auto; align-items:center; gap:9px 12px; padding:10px 8px; border-top:1px solid #e0e7f3; }
+.admin-risk-row p,.admin-risk-row small { display:block; margin:3px 0; color:#536984; overflow-wrap:anywhere; }
+#risk-work-dialog,#written-feedback-dialog { width:min(680px,94vw); }
+#risk-work-body > *+* { margin-top:8px; }
+.risk-work-form { padding:10px 12px; border:1px solid #dfe6f2; border-radius:7px; }
+.lesson-feedback-step .risk-work-form { margin-top:9px; padding:8px 0 0; border:0; }
+.risk-work-form .field { margin-top:6px; }
+.risk-approval { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+#risk-proof-image { display:block; max-width:100%; max-height:55dvh; object-fit:contain; margin:8px auto; }
+.risk-upload-button { margin-top:7px; }
+@media(max-width:650px){
+  .admin-risk-row { grid-template-columns:1fr auto; }
+  .admin-risk-row p { grid-column:1 / -1; grid-row:2; }
+}
 .preset-feeds { padding:14px; color:#253951; }
 .preset-feed-heading,.preset-feed-tools,.preset-feed-kinds { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .preset-feed-heading { justify-content:space-between; margin-bottom:12px; }
@@ -496,7 +582,7 @@
   <div id="preset-feed-metrics" class="preset-feed-metrics"></div>
   <div id="preset-feed-grid" class="preset-feed-grid"></div>
 </section>
-<section id="admin-panel" class="admin-panel" hidden><div class="admin-heading"><div><h2>관리자 대시보드</h2><p>선생님별 피드백 수행 현황과 데이터 연결을 관리합니다.</p></div><span class="admin-only">관리자 전용</span></div><nav id="admin-tabs" class="source-tabs"><button data-admin="overview" class="selected">수행 현황</button><button data-admin="captures">캡처 검수</button><button data-admin="data">Redash 연결</button><button data-admin="keys">User API 키</button></nav>
+<section id="admin-panel" class="admin-panel" hidden><div class="admin-heading"><div><h2>관리자 대시보드</h2><p>선생님별 피드백 수행 현황과 데이터 연결을 관리합니다.</p></div><span class="admin-only">관리자 전용</span></div><nav id="admin-tabs" class="source-tabs"><button data-admin="overview" class="selected">수행 현황</button><button data-admin="captures">캡처 검수</button><button data-admin="risk-work">이탈 위험 대응</button><button data-admin="data">Redash 연결</button><button data-admin="keys">User API 키</button></nav>
 <div id="admin-overview">
   <div class="dashboard-filter"><label>피드백 날짜 <select id="admin-date"></select></label><span>보완 요청은 담당 선생님의 남은 일에 다시 표시됩니다.</span></div>
   <div id="performance-summary" class="metric-grid"></div>
@@ -522,8 +608,24 @@
   </div>
   <div class="admin-audit-layout">
     <div id="admin-capture-list" class="admin-audit-list" aria-label="최근 등록순 캡처 목록"></div>
-    <div id="admin-capture-detail" class="admin-audit-detail" aria-label="선택한 캡처 및 피드백"></div>
+    <div class="admin-audit-viewer" id="admin-capture-viewer" aria-label="선생님별 캡처 검수">
+      <div class="admin-audit-nav" id="admin-capture-nav" aria-label="같은 선생님의 캡처 이동" hidden>
+        <button type="button" class="button" data-audit-step="-1" aria-label="이전 캡처">‹ 이전</button>
+        <span id="admin-capture-position" role="status"></span>
+        <button type="button" class="button" data-audit-step="1" aria-label="다음 캡처">다음 ›</button>
+      </div>
+      <div id="admin-capture-detail" class="admin-audit-detail" aria-label="선택한 캡처 및 피드백"></div>
+    </div>
   </div>
+</section>
+<section id="admin-risk-work" class="admin-risk-work" aria-labelledby="admin-risk-heading" hidden>
+  <div class="admin-risk-heading"><div><h3 id="admin-risk-heading">이탈 위험 대응</h3><p id="admin-risk-count" role="status"></p></div>
+    <div class="admin-audit-filters">
+      <label>선생님 <select id="admin-risk-teacher"></select></label>
+      <label>상태 <select id="admin-risk-filter"><option value="open">미완료</option><option value="review">승인 대기</option><option value="all">전체</option><option value="done">승인 완료</option></select></label>
+    </div>
+  </div>
+  <div id="admin-risk-rows"></div>
 </section>
 <div id="admin-data" hidden><nav id="source-tabs" class="source-tabs" aria-label="Redash 연결 선택"></nav><div id="redash-detail"></div></div>
 <div id="admin-keys" hidden><h3>User API 키 관리</h3><p class="quiet">연결별로 따로 저장하며, 기본 쿼리 키에 실행 권한이 없을 때 사용합니다.</p><form id="user-key-form"><label class="field">대상 Redash<select id="user-key-kind"><option value="payments">결제내역</option><option value="lms">LMS 시간표</option></select></label><p id="user-key-status" class="quiet"></p><label class="field">User API 키<input id="admin-user-key" type="password" autocomplete="new-password" placeholder="키 입력 · 저장 후 표시하지 않음" required></label><button class="button primary" type="submit" id="save-user-key">User 키 저장</button><p id="user-key-message" role="status" class="quiet"></p></form></div></section>
@@ -554,7 +656,13 @@
       </section>
       <section id="lesson-student-detail" class="lesson-student-detail" aria-label="선택한 학생의 피드백">
         <div id="lesson-student-copy"></div>
-        <div id="lesson-capture-host" hidden></div>
+        <section id="lesson-action-step" class="lesson-feedback-step" aria-labelledby="lesson-action-heading" hidden>
+          <h3><span class="lesson-step-number" aria-hidden="true">3</span> <span id="lesson-action-heading">액션 업로드</span></h3>
+          <p id="lesson-action-instruction"></p>
+          <div id="lesson-gap-check"></div>
+          <div id="lesson-capture-host" hidden></div>
+        </section>
+        <div id="lesson-student-extras"></div>
       </section>
     </div>
     <section id="lesson-other" class="lesson-other" aria-label="준비 또는 회고 업무" hidden>
@@ -602,6 +710,18 @@
   <div class="dialog-top"><div><h2 id="preset-feed-detail-title"></h2><p id="preset-feed-detail-meta" class="quiet"></p></div><button id="preset-feed-detail-close" type="button" class="button">닫기</button></div>
   <div id="preset-feed-detail-body" class="dialog-body"></div>
 </dialog>
+<dialog id="risk-work-dialog" aria-labelledby="risk-work-title">
+  <div class="dialog-top"><div><p class="eyebrow" id="risk-work-meta"></p><h2 id="risk-work-title">이탈 위험 대응</h2></div><form method="dialog"><button type="submit" class="button">닫기</button></form></div>
+  <div class="dialog-body" id="risk-work-body"></div>
+</dialog>
+<dialog id="written-feedback-dialog" aria-labelledby="written-feedback-title">
+  <div class="dialog-top"><div><p class="eyebrow" id="written-feedback-student"></p><h2 id="written-feedback-title">학생 피드백 작성</h2></div><form method="dialog"><button type="submit" class="button">닫기</button></form></div>
+  <form id="written-feedback-form" class="dialog-body">
+    <label class="field">수업에서 확인하거나 조치할 내용<textarea name="text" required maxlength="2000" rows="5"></textarea></label>
+    <p class="quiet">담당 선생님은 수업 중 화면에서 이 내용을 보고 대응 캡처를 올릴 수 있습니다.</p>
+    <div class="capture-actions"><span id="written-feedback-status" role="status"></span><button type="submit" class="button primary">피드백 등록</button></div>
+  </form>
+</dialog>
 <dialog id="capture-dialog" aria-labelledby="capture-dialog-title">
   <div class="dialog-top"><div><span class="eyebrow" id="capture-student"></span><h2 id="capture-dialog-title">피드백 대응 캡처</h2></div><button id="close-capture" type="button" aria-label="닫기" class="close">×</button></div>
   <div class="dialog-body" id="capture-dialog-body">
@@ -638,7 +758,7 @@ globalThis.PTBoard=(()=>{
    if(kind==='class')return issues.filter(value=>present(value)&&!gapIssue(value)).join(' · ');
    return row[kind];
  }
- const kinds=row=>['pre','first','class','gap','request'].filter(kind=>present(feedbackText(row,kind)));
+ const kinds=row=>['pre','first','class','gap','request','written','riskAction'].filter(kind=>present(feedbackText(row,kind)));
  const captureKinds=row=>kinds(row).filter(kind=>kind!=='gap');
  const missing=(row,captures=[])=>captureKinds(row).filter(k=>!captures.some(c=>c.record===row.id&&c.kind===k));
  const actionKey=(record,kind)=>JSON.stringify([record,kind]);
@@ -668,6 +788,7 @@ globalThis.PTBoard=(()=>{
    for(const row of rows){
      if(!row.id||!row.student||!row.teacher||(teacher&&row.teacher!==teacher)||(date&&row.date>date))continue;
      for(const kind of kinds(row)){
+       if(kind==='riskAction')continue;
        const id=actionKey(row.id,kind),done=feedbackDone(id,kind,complete,board.taskDone);
        if(!done||includeDone){
          const revision=revised.get(id);
@@ -685,6 +806,17 @@ globalThis.PTBoard=(()=>{
    return [...result.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
  }
  const risky=r=>r?.signals?.includes('위험 신호')||false;
+ function riskCase(board,risk,captures){
+   const guidance=board.riskGuidance?.[risk.id];
+   const saved=board.riskReplies?.[risk.id];
+   const reply=saved?.guidanceId===(guidance?.id||'')?saved:undefined;
+   const candidates=captures||reviewedCaptures(board.captures,board.captureReviews).valid;
+   const record=reply?.record;
+   const proof=record?candidates.filter(item=>item.record===record.id&&item.kind==='riskAction'):[];
+   const approval=reply&&board.riskApprovals?.[reply.id];
+   const approved=!!approval&&proof.some(item=>item.id===approval.proofId);
+   return {risk,guidance,reply,previousReply:reply?undefined:saved,record,proof,approved};
+ }
  const riskFor=(row,risks=[])=>risks.filter(r=>(row.studentId&&r.studentId?r.studentId===row.studentId:r.teacher===row.teacher&&r.student===row.student)&&(!r.date||r.date<=row.date)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
  const compare=(a,b)=>typeof a==='number'&&typeof b==='number'?a-b:String(a??'').localeCompare(String(b??''),'ko',{numeric:true});
  function sorted(rows,key,direction='asc',value=(r,k)=>r[k]){return rows.map((r,i)=>({r,i})).sort((a,b)=>{const av=value(a.r,key),bv=value(b.r,key);const empty=x=>x===null||x===undefined||x==='';if(empty(av)||empty(bv))return empty(av)&&empty(bv)?a.i-b.i:empty(av)?1:-1;return compare(av,bv)*(direction==='desc'?-1:1)||a.i-b.i;}).map(x=>x.r);}
@@ -841,22 +973,28 @@ globalThis.PTBoard=(()=>{
    function matchingEntry(row){
      return row.studentId?byId.get(studentIdKey(row.studentId)):byName.get(JSON.stringify([row.teacher,row.student]));
    }
-   const feedbackByStudent=new Map(), riskByStudent=new Map(), lmsByStudent=new Map(), attendanceByStudent=new Map(), capturesByRecord=new Map();
-   for(const item of reviewedCaptures(board.captures,board.captureReviews).valid){
+   const feedbackByStudent=new Map(), riskByStudent=new Map(), flaggedByStudent=new Map(), lmsByStudent=new Map(), attendanceByStudent=new Map(), capturesByRecord=new Map();
+   const validCaptures=reviewedCaptures(board.captures,board.captureReviews).valid;
+   for(const item of validCaptures){
      const items=capturesByRecord.get(item.record)||[];
      items.push(item);
      capturesByRecord.set(item.record,items);
    }
    for(const item of board.rows||[]){
      const entry=matchingEntry(item);
-     if(!entry||!item.date||item.date>date)continue;
+     if(!entry||item.teacher!==entry.teacher||!item.date||item.date>date)continue;
      const items=feedbackByStudent.get(entry)||[];
      items.push(item);
      feedbackByStudent.set(entry,items);
    }
    for(const item of board.risk||[]){
      const entry=matchingEntry(item);
-     if(!entry||(item.date&&item.date>date))continue;
+     if(!entry||item.teacher!==entry.teacher||(item.date&&item.date>date))continue;
+     if(risky(item)&&item.id){
+       const byId=flaggedByStudent.get(entry)||new Map();
+       if(!byId.has(item.id))byId.set(item.id,riskCase(board,item,validCaptures));
+       flaggedByStudent.set(entry,byId);
+     }
      const previous=riskByStudent.get(entry);
      if(!previous||(item.date||'')>(previous.date||'')||
        ((item.date||'')===(previous.date||'')&&risky(item)))riskByStudent.set(entry,item);
@@ -877,19 +1015,24 @@ globalThis.PTBoard=(()=>{
    return entries.map(entry=>{
      const records=(feedbackByStudent.get(entry)||[]).sort((a,b)=>b.date.localeCompare(a.date));
      const latest=records[0], sameDay=records.find(row=>row.date===date);
-     const newestByKind=new Map();
+     const closedByKind=new Map(), pendingFeedback=[];
      for(const record of records){
        for(const kind of kinds(record)){
-         if(newestByKind.has(kind))continue;
+         if(kind==='riskAction')continue;
          const captures=(capturesByRecord.get(record.id)||[]).filter(item=>item.kind===kind);
          const id=actionKey(record.id,kind),checkOnly=kind==='gap';
          const done=checkOnly?board.taskDone?.[id]?.status==='done':captures.length>0;
          const readId=feedbackReadKey(record.id,kind);
          const acknowledged=board.taskDone?.[readId]?.status==='done';
-         newestByKind.set(kind,{id,readId,record,kind,text:feedbackText(record,kind),captures,checkOnly,done,acknowledged});
+         const item={id,readId,record,kind,text:feedbackText(record,kind),captures,checkOnly,done,acknowledged};
+         if(!done)pendingFeedback.push(item);
+         else if(!closedByKind.has(kind))closedByKind.set(kind,item);
        }
      }
-     const feedbackItems=[...newestByKind.values()];
+     const feedbackItems=[...pendingFeedback,...closedByKind.values()];
+     const cases=[...(flaggedByStudent.get(entry)?.values()||[])].sort((a,b)=>(b.risk.date||'').localeCompare(a.risk.date||''));
+     const unresolved=cases.filter(item=>!item.approved);
+     const riskCases=unresolved.length?unresolved:cases.slice(0,1);
      const lms=lmsByStudent.get(entry), risk=riskByStudent.get(entry);
      const weeklyDay=day>=1&&day<=4;
      const start=weeklyDay?entry.times?.[day-1]:'';
@@ -910,16 +1053,16 @@ globalThis.PTBoard=(()=>{
      const time=redashWeek?scheduledStarts.join(' / '):lms?[...lms].sort().join(' / '):recorded||weekly;
      const timeSource=redashWeek?scheduledSource:lms||recorded&&sameDay?.timeSource==='lms-redash'?
        'LMS 정규시간':recorded?'코다 정규시간':weekly?'정규 예정':'';
-     const captureMissing=missing(latest||{},capturesByRecord.get(latest?.id)||[]).length;
+     const captureMissing=pendingFeedback.filter(item=>!item.checkOnly).length;
      const noteKey=rosterNoteKey(entry);
      const legacyRecord=records.find(record=>Object.hasOwn(board.notes||{},record.id));
-     return {...entry,key:studentKey(entry),noteKey,time,timeSource,scheduledStarts,scheduledSource,attendanceTime:attendanceByStudent.get(entry)||'',onlyHellRoom:!!lms&&!time,risk,latest,captureMissing,feedbackItems,
+     return {...entry,key:studentKey(entry),noteKey,time,timeSource,scheduledStarts,scheduledSource,attendanceTime:attendanceByStudent.get(entry)||'',onlyHellRoom:!!lms&&!time,risk,riskCases,riskHistory:cases,latest,captureMissing,feedbackItems,
        trait:records.find(record=>present(record.trait))?.trait||'',
        request:records.find(record=>present(record.request))?.request||'',
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {reviewedCaptures,remainingWork,kinds,captureKinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups,expiryDays,feedbackReadKey};
+ return {reviewedCaptures,remainingWork,riskCase,kinds,captureKinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups,expiryDays,feedbackReadKey};
 })();
 
 'use strict';
@@ -955,6 +1098,9 @@ function scopeBoard(data,siteSettings){
   const noteIds=new Set([...recordIds,...entries.map(PTBoard.rosterNoteKey)]);
   const riskIds=new Set(risk.map(row=>row.id));
   const select=(table,ids)=>Object.fromEntries(Object.entries(table).filter(([id])=>ids.has(id)));
+  const riskReplies=select(data.riskReplies,riskIds);
+  const riskEvidence=data.riskEvidence.filter(isOwn);
+  for(const row of riskEvidence)recordIds.add(row.id);
   return {
     ...data, teacherForAccount:scopedTeacher,
     roster:data.roster&&{...data.roster,students:data.roster.students.filter(row=>isOwn({teacher:row[2]}))},
@@ -963,6 +1109,8 @@ function scopeBoard(data,siteSettings){
     firstLessonContacts:select(data.firstLessonContacts,studentIds),
     lmsRows:data.lmsRows.filter(row=>studentIds.has(String(row.studentId).trim().toLowerCase())),
     notes:select(data.notes,noteIds),riskResponses:select(data.riskResponses,riskIds),
+    riskGuidance:select(data.riskGuidance,riskIds),riskReplies,riskEvidence,
+    riskApprovals:Object.fromEntries(Object.entries(data.riskApprovals).filter(([,value])=>riskIds.has(value.riskId))),
     captures:data.captures.filter(row=>recordIds.has(row.record)),
     captureReviews:select(data.captureReviews,new Set(data.captures.filter(row=>recordIds.has(row.record)).map(row=>row.id))),
     lessonTasks:data.lessonTasks.filter(row=>isOwn(row)&&studentIds.has(String(row.studentId).trim().toLowerCase())),
@@ -1038,7 +1186,7 @@ function readSettingList(key){
     return Array.isArray(items)?items:[];
   });
 }
-const isWorkSetting=key=>typeof key==='string'&&(key.startsWith('captureReview:')||key.startsWith('lessonTask:')||key==='consoleLessonTasks'||key.startsWith('consoleLessonTasks:')||key==='codaFirstLessonContacts'||key==='codaFirstLessonStatus');
+const isWorkSetting=key=>typeof key==='string'&&(key.startsWith('captureReview:')||key.startsWith('lessonTask:')||key.startsWith('writtenFeedback:')||key.startsWith('riskGuidance:')||key.startsWith('riskReply:')||key.startsWith('riskApproval:')||key==='consoleLessonTasks'||key.startsWith('consoleLessonTasks:')||key==='codaFirstLessonContacts'||key==='codaFirstLessonStatus');
 let workWrites=0,workVersion=0;
 async function writeWork(action){
   workWrites++;
@@ -1064,7 +1212,70 @@ async function readWork(){
     ...rows(settings.values).filter(row=>isWorkSetting(row.key)),
   ];
   const data=board();
-  return {captures:data.captures,captureReviews:data.captureReviews,lessonTasks:data.lessonTasks,taskDone:data.taskDone,firstLessonContacts:data.firstLessonContacts,codaFirstLessonStatus:data.codaFirstLessonStatus};
+  return {captures:data.captures,captureReviews:data.captureReviews,lessonTasks:data.lessonTasks,taskDone:data.taskDone,firstLessonContacts:data.firstLessonContacts,codaFirstLessonStatus:data.codaFirstLessonStatus,rows:data.rows,riskGuidance:data.riskGuidance,riskReplies:data.riskReplies,riskEvidence:data.riskEvidence,riskApprovals:data.riskApprovals};
+}
+async function appendWorkSetting(key,value){
+  const stored=JSON.stringify(value);
+  await append('사이트설정',[[key,stored]]);
+  db['사이트설정'].push({key,value:stored});
+  return {value};
+}
+const workText=value=>typeof value==='string'?value.trim().slice(0,2000):'';
+const currentDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+const sameStudent=(a,b)=>a.studentId&&b.studentId?String(a.studentId).trim().toLowerCase()===String(b.studentId).trim().toLowerCase():a.student===b.student;
+async function saveWrittenFeedback(input){
+  const data=board();
+  const target=input&&PTBoard.rosterEntries(data).find(row=>row.studentId&&sameStudent(row,input)&&row.teacher===input.teacher);
+  const written=workText(input?.text);
+  if(!target||!written||(!isAdmin()&&target.teacher!==scopedTeacher))throw Error('담당 학생과 피드백 내용을 확인해 주세요.');
+  const id='written-'+crypto.randomUUID();
+  const value={id,studentId:target.studentId,student:target.student,teacher:target.teacher,date:currentDay(),
+    written,author:String(user.name||'담당자'),at:new Date().toISOString()};
+  return appendWorkSetting('writtenFeedback:'+id,value);
+}
+
+async function latestWorkSettings(){
+  const query=new URLSearchParams({valueRenderOption:'UNFORMATTED_VALUE'});
+  query.append('ranges',"'수행캡처'!B5:H");
+  query.append('ranges',"'사이트설정'!B5:C");
+  const response=await google(url('/values:batchGet?'+query));
+  const {valueRanges:[captures,settings]}=await response.json();
+  if(!captures?.values?.[0]?.includes('id')||!settings?.values?.[0]?.includes('key'))
+    throw Error('최신 대응 기록을 확인하지 못했습니다.');
+  db['수행캡처']=rows(captures.values);
+  db['사이트설정']=[...db['사이트설정'].filter(row=>!isWorkSetting(row.key)),...rows(settings.values).filter(row=>isWorkSetting(row.key))];
+}
+
+async function saveRiskAction(input){
+  await latestWorkSettings();
+  const data=board();
+  const risk=data.risk.find(row=>row.id===input.id&&PTBoard.risky(row));
+  const member=risk&&PTBoard.rosterEntries(data).some(row=>row.teacher===risk.teacher&&sameStudent(row,risk));
+  if(!member)throw Error('담당 학생의 이탈 위험 기록을 확인해 주세요.');
+  const info=PTBoard.riskCase(data,risk), at=new Date().toISOString();
+  if(input.action==='guide'&&isAdmin()){
+    const reason=workText(input.reason),text=workText(input.text);
+    if(!reason||!text)throw Error('위험 판단 사유와 대응 피드백을 입력해 주세요.');
+    if(info.guidance?.reason===reason&&info.guidance.text===text)return {value:info.guidance};
+    return appendWorkSetting('riskGuidance:'+risk.id,{id:crypto.randomUUID(),reason,text,at});
+  }
+  if(input.action==='reply'&&!isAdmin()&&risk.teacher===scopedTeacher){
+    const text=workText(input.text);
+    if(!text)throw Error('학생에게 실제로 진행한 대응을 적어 주세요.');
+    if(input.guidanceId!==(info.guidance?.id||''))throw Error('관리자 피드백이 바뀌었습니다. 최신 피드백을 확인해 주세요.');
+    if(info.reply?.text===text)return {value:info.reply};
+    const id=crypto.randomUUID();
+    const record={id:'risk-proof-'+id,riskId:risk.id,studentId:risk.studentId,student:risk.student,teacher:risk.teacher,
+      date:currentDay(),riskAction:info.guidance?.text||text,reason:info.guidance?.reason||risk.reason||'',responseText:text};
+    return appendWorkSetting('riskReply:'+risk.id,{id,guidanceId:info.guidance?.id||'',text,record,at});
+  }
+  if(input.action==='approve'&&isAdmin()){
+    const reply=info.reply, proof=info.proof.find(item=>item.id===input.proofId);
+    if(!reply||reply.id!==input.replyId||!proof)throw Error('현재 제출 내용과 대응 캡처를 먼저 확인해 주세요.');
+    if(info.approved)return {value:data.riskApprovals[reply.id]};
+    return appendWorkSetting('riskApproval:'+reply.id,{riskId:risk.id,proofId:proof.id,at});
+  }
+  throw Error('이탈 위험 대응을 수정할 권한이 없습니다.');
 }
 async function saveLessonAction(path,input){
   const data=board();
@@ -1089,15 +1300,13 @@ async function saveLessonAction(path,input){
     key='lessonTask:'+input.id;
     value={status:input.status,at};
   }
-  const stored=JSON.stringify(value);
-  await append('사이트설정',[[key,stored]]);
-  db['사이트설정'].push({key,value:stored});
-  return {value};
+  return appendWorkSetting(key,value);
 }
-function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),contracts:parse(r.contracts,[])});const s=settings();return scopeBoard({
+function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),contracts:parse(r.contracts,[])});const s=settings();const riskEvidence=db['사이트설정'].filter(row=>row.key.startsWith('riskReply:')).map(row=>parse(row.value,{})?.record).filter(Boolean);return scopeBoard({
+  riskGuidance:savedActions('riskGuidance:'),riskReplies:savedActions('riskReply:'),riskApprovals:savedActions('riskApproval:'),riskEvidence,
   captureReviews:savedActions('captureReview:'),taskDone:savedActions('lessonTask:'),
   lessonTasks:readSettingList('consoleLessonTasks'),
-  examSchedules:readSettingList('lmsExamSchedules'),feedRequirements:parse(s.feedRequirements,{})||{},roster:currentRoster(),contracts:db['계약원본'].map(({studentId,student,teacher,stage,active,product,start,end})=>({studentId,student,teacher,stage,active,product,start,end})),lmsRegularWeek:parse(s.lmsRegularWeek,[]),firstLessonContacts:parse(s.codaFirstLessonContacts,{})||{},codaFirstLessonStatus:parse(s.codaFirstLessonStatus,{}),lmsRows:db['LMS원본'].map(({studentId,date,time,attendanceTime,classLabel,groupName,title,type})=>({studentId,date,time,attendanceTime,classLabel,groupName,title,type})),rows:db['학생참고'].map(decode),activeRows:db['관리진행'].map(decode),risk:db['이탈위험'].map(decode),dates:parse(s.dates,[]),sources:parse(s.sources,{}),counts:parse(s.counts,{}),notes:Object.fromEntries(db['선생님메모'].map(r=>[r.record,r.text])),riskResponses:Object.fromEntries(db['선제대응'].map(r=>[r.record,r.text])),captures:db['수행캡처'].map(r=>({...r,chunks:Number(r.chunks)})).reverse()},s);}
+  examSchedules:readSettingList('lmsExamSchedules'),feedRequirements:parse(s.feedRequirements,{})||{},roster:currentRoster(),contracts:db['계약원본'].map(({studentId,student,teacher,stage,active,product,start,end})=>({studentId,student,teacher,stage,active,product,start,end})),lmsRegularWeek:parse(s.lmsRegularWeek,[]),firstLessonContacts:parse(s.codaFirstLessonContacts,{})||{},codaFirstLessonStatus:parse(s.codaFirstLessonStatus,{}),lmsRows:db['LMS원본'].map(({studentId,date,time,attendanceTime,classLabel,groupName,title,type})=>({studentId,date,time,attendanceTime,classLabel,groupName,title,type})),rows:[...db['학생참고'].map(decode),...Object.values(savedActions('writtenFeedback:'))],activeRows:db['관리진행'].map(decode),risk:db['이탈위험'].map(decode),dates:parse(s.dates,[]),sources:parse(s.sources,{}),counts:parse(s.counts,{}),notes:Object.fromEntries(db['선생님메모'].map(r=>[r.record,r.text])),riskResponses:Object.fromEntries(db['선제대응'].map(r=>[r.record,r.text])),captures:db['수행캡처'].map(r=>({...r,chunks:Number(r.chunks)})).reverse()},s);}
 const cachedImport=r=>r?.keyType==='script-user'&&!!r.queryUrl;
 function status(){return Object.fromEntries(db['연결설정'].map(r=>[r.kind,{...r,apiKey:undefined,userApiKey:undefined,configured:!!r.apiKey||cachedImport(r),cacheOnly:cachedImport(r),hasUserKey:!!r.userApiKey,autoRefresh:bool(r.autoRefresh),intervalMinutes:Number(r.intervalMinutes)||30,mapping:parse(r.mapping,{}),parameters:parse(r.parameters,{}),lastRows:r.lastRows===''?null:Number(r.lastRows),running:['queued','requesting','running','fetching','importing','retrying-user-key'].includes(r.phase),requiresUserKey:r.phase==='user-key-required'}]));}
 async function append(table,values){return (await google(url('/values/'+encodeURIComponent("'"+table+"'!B6")+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({values})})).json();}
@@ -1140,7 +1349,7 @@ async function websiteRefreshStatus(id){
 
 async function capture(id){if(imageUrls.has(id))return imageUrls.get(id);const meta=board().captures.find(r=>r.id===id);if(!meta)throw Error('캡처 기록이 없습니다.');const res=await google(url('/values/'+encodeURIComponent("'캡처내용'!B6:D")+'?valueRenderOption=UNFORMATTED_VALUE'));const values=(await res.json()).values||[];const chunks=values.filter(row=>row[0]===id).sort((a,b)=>Number(a[1])-Number(b[1]));if(chunks.length!==Number(meta.chunks))throw Error('캡처 자료를 모두 읽지 못했습니다.');const binary=atob(chunks.map(c=>c[2]).join('')),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));const image=URL.createObjectURL(new Blob([bytes],{type:meta.mime}));imageUrls.set(id,image);return image;}
 async function upload(b){if(!['image/jpeg','image/png','image/webp'].includes(b.mime)||typeof b.data!=='string'||b.data.length>1400000)throw Error('캡처는 1MB 이하로 올려주세요. 이미지를 작게 저장한 뒤 다시 선택해 주세요.');const id=crypto.randomUUID(),chunks=[];for(let i=0;i<b.data.length;i+=40000)chunks.push([id,chunks.length,b.data.slice(i,i+40000)]);await append('캡처내용',chunks);const meta={id,record:b.record,kind:b.kind,text:b.text,mime:b.mime,at:new Date().toISOString(),chunks:chunks.length};await append('수행캡처',Object.values(meta).length?[['id','record','kind','text','mime','at','chunks'].map(k=>meta[k])]:[]);db['수행캡처'].push(meta);return {id};}
-async function route(path,options){if(path==='/api/bootstrap'||path==='/api/config')return {preview:false,offline:false,sheetMode:true,clientId:cfg.clientId||'',user,domain,admin:!!user&&user.email===settings().adminEmail,...(user&&db&&path==='/api/bootstrap'?{board:board()}:{})};if(path==='/api/logout'){clear();return {ok:true};}if(!user||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('회사 Google 계정으로 로그인해 주세요.');}const b=options.body?JSON.parse(options.body):{};if(path==='/api/website-refresh'||path.startsWith('/api/website-refresh/')){if(!isAdmin())throw Error('관리자 전용입니다.');return path==='/api/website-refresh'&&options.method==='POST'?queueWebsiteRefresh(b):websiteRefreshStatus(path.split('/').at(-1));}if(path==='/api/board')return load();if(path==='/api/lesson-work'&&options.method!=='POST')return readWork();if(options.method==='POST'&&['/api/capture-review','/api/lesson-task'].includes(path))return writeWork(()=>saveLessonAction(path,b));if(path==='/api/preset-feeds')return presetFeeds();if(path==='/api/roster'&&options.method==='POST')return saveRoster(b);if(path==='/api/integrations'){if(!isAdmin())throw Error('관리자 전용입니다.');if(db['연결설정'].some(r=>['queued','requesting','running','fetching','importing'].includes(r.phase))){const response=await google(url('/values/'+encodeURIComponent("'연결설정'!B5:R")+'?valueRenderOption=UNFORMATTED_VALUE'));db['연결설정']=rows((await response.json()).values);}return status();}if(path==='/api/notes'||path==='/api/risk-response'){if(typeof b.text!=='string'||b.text.length>2000)throw Error('내용은 2,000자까지 입력해 주세요.');const data=board(),allowed=path==='/api/notes'?[...data.rows,...data.activeRows]:data.risk;const rosterMatch=path==='/api/notes'&&typeof b.record==='string'&&b.record.startsWith('roster:')&&PTBoard.rosterEntries(data).some(r=>PTBoard.rosterNoteKey(r)===b.record);if(!rosterMatch&&!allowed.some(r=>r.id===b.record))throw Error('학생 기록을 찾을 수 없습니다.');const name=path==='/api/notes'?'선생님메모':'선제대응';const row={record:b.record,text:b.text,user:user.email,at:new Date().toISOString()};await append(name,[[row.record,row.text,row.user,row.at]]);db[name].push(row);return {ok:true};}if(path==='/api/captures'){const allowed=board();if(![...allowed.rows,...allowed.activeRows].some(r=>r.id===b.record)||!['pre','first','class','request'].includes(b.kind))throw Error('학생·피드백을 확인해 주세요.');return writeWork(()=>upload(b));}const match=path.match(/^\/api\/integrations\/(payments|lms)(\/refresh)?$/);if(match){if(user.email!==settings().adminEmail)throw Error('사이트에서 연결 변경은 관리자 화면을 이용해 주세요.');return match[2]?queueRefresh(match[1],b.fresh===true):saveConnection(match[1],b);}throw Error('지원하지 않는 요청입니다.');}
+async function route(path,options){if(path==='/api/bootstrap'||path==='/api/config')return {preview:false,offline:false,sheetMode:true,clientId:cfg.clientId||'',user,domain,admin:!!user&&user.email===settings().adminEmail,...(user&&db&&path==='/api/bootstrap'?{board:board()}:{})};if(path==='/api/logout'){clear();return {ok:true};}if(!user||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('회사 Google 계정으로 로그인해 주세요.');}const b=options.body?JSON.parse(options.body):{};if(path==='/api/website-refresh'||path.startsWith('/api/website-refresh/')){if(!isAdmin())throw Error('관리자 전용입니다.');return path==='/api/website-refresh'&&options.method==='POST'?queueWebsiteRefresh(b):websiteRefreshStatus(path.split('/').at(-1));}if(path==='/api/board')return load();if(path==='/api/lesson-work'&&options.method!=='POST')return readWork();if(options.method==='POST'&&path==='/api/written-feedback')return writeWork(()=>saveWrittenFeedback(b));if(options.method==='POST'&&path==='/api/risk-action')return writeWork(()=>saveRiskAction(b));if(options.method==='POST'&&['/api/capture-review','/api/lesson-task'].includes(path))return writeWork(()=>saveLessonAction(path,b));if(path==='/api/preset-feeds')return presetFeeds();if(path==='/api/roster'&&options.method==='POST')return saveRoster(b);if(path==='/api/integrations'){if(!isAdmin())throw Error('관리자 전용입니다.');if(db['연결설정'].some(r=>['queued','requesting','running','fetching','importing'].includes(r.phase))){const response=await google(url('/values/'+encodeURIComponent("'연결설정'!B5:R")+'?valueRenderOption=UNFORMATTED_VALUE'));db['연결설정']=rows((await response.json()).values);}return status();}if(path==='/api/notes'||path==='/api/risk-response'){if(typeof b.text!=='string'||b.text.length>2000)throw Error('내용은 2,000자까지 입력해 주세요.');const data=board(),allowed=path==='/api/notes'?[...data.rows,...data.activeRows]:data.risk;const rosterMatch=path==='/api/notes'&&typeof b.record==='string'&&b.record.startsWith('roster:')&&PTBoard.rosterEntries(data).some(r=>PTBoard.rosterNoteKey(r)===b.record);if(!rosterMatch&&!allowed.some(r=>r.id===b.record))throw Error('학생 기록을 찾을 수 없습니다.');const name=path==='/api/notes'?'선생님메모':'선제대응';const row={record:b.record,text:b.text,user:user.email,at:new Date().toISOString()};await append(name,[[row.record,row.text,row.user,row.at]]);db[name].push(row);return {ok:true};}if(path==='/api/captures'){const allowed=board();const riskProof=b.kind==='riskAction'&&!isAdmin()&&allowed.risk.some(r=>scopedTeacher&&r.teacher===scopedTeacher&&PTBoard.rosterEntries(allowed).some(row=>row.teacher===r.teacher&&sameStudent(row,r))&&PTBoard.riskCase(allowed,r).record?.id===b.record);const written=b.kind==='written'&&allowed.rows.some(r=>r.id===b.record&&r.written);const legacy=['pre','first','class','request'].includes(b.kind)&&[...allowed.rows,...allowed.activeRows].some(r=>r.id===b.record);if(!riskProof&&!written&&!legacy)throw Error('학생·피드백을 확인해 주세요.');return writeWork(()=>upload(b));}const match=path.match(/^\/api\/integrations\/(payments|lms)(\/refresh)?$/);if(match){if(user.email!==settings().adminEmail)throw Error('사이트에서 연결 변경은 관리자 화면을 이용해 주세요.');return match[2]?queueRefresh(match[1],b.fresh===true):saveConnection(match[1],b);}throw Error('지원하지 않는 요청입니다.');}
 globalThis.fetch=async(input,options={})=>{if(typeof input!=='string'||!input.startsWith('/api/'))return originalFetch(input,options);try{return new Response(JSON.stringify(await route(input,options)),{status:200,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}catch(e){return new Response(JSON.stringify({error:e.message}),{status:400,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}};
 const PTSheets=globalThis.PTSheets={refreshUrl:cfg.refreshUrl||'',onLogin:null,onExpired:null,captureUrl:capture,signOut:clear,showLogin(){const target=document.getElementById('google-signin');target.replaceChildren();const button=document.createElement('button');button.type='button';button.className='button primary';button.textContent='회사 Google 계정으로 로그인';button.disabled=!cfg.clientId||!cfg.spreadsheetId;target.append(button);document.getElementById('login-message').textContent=button.disabled?'회사 Google 로그인 연결을 준비 중입니다. 학생 자료는 공개되어 있지 않습니다.':'';button.addEventListener('click',async()=>{button.disabled=true;try{if(!loadingLogin)loadingLogin=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=resolve;script.onerror=()=>{loadingLogin=null;reject(Error('Google 로그인 연결을 확인해 주세요.'));};document.head.append(script);});await loadingLogin;if(!loginClient)loginClient=globalThis.google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope:'openid email profile https://www.googleapis.com/auth/spreadsheets',hd:domain,callback:async response=>{try{if(response.error)throw Error('Google 로그인을 완료해 주세요.');token=response.access_token;expires=Date.now()+(Number(response.expires_in)-30)*1000;const r=await google('https://openidconnect.googleapis.com/v1/userinfo'),info=await r.json();if(info.hd!==domain||info.email_verified!==true||!info.email?.endsWith('@'+domain))throw Error('회사 Google 계정만 이용할 수 있습니다.');user={email:info.email,name:info.name||info.email};await load();PTSheets.onLogin?.();}catch(e){clear();document.getElementById('login-message').textContent=e.message;}finally{button.disabled=false;}},error_callback:()=>{button.disabled=false;document.getElementById('login-message').textContent='로그인 창을 닫았습니다. 다시 로그인해 주세요.';}});loginClient.requestAccessToken({prompt:''});}catch(e){document.getElementById('login-message').textContent=e.message;button.disabled=false;}});}};
 })();
@@ -1148,7 +1357,7 @@ const PTSheets=globalThis.PTSheets={refreshUrl:cfg.refreshUrl||'',onLogin:null,o
 'use strict';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let board={rows:[],dates:[],notes:{},captures:[],activeRows:[],risk:[]},teacher='',date='2026-12-08',view='schedule',config,toastTimer;const drafts=new Map(),saveTimers=new Map();
-const kindNames={pre:'개강 전 상담',first:'첫수업 소통',class:'수업점검',gap:'수업 중 공백',request:'학생 요청'};
+const kindNames={pre:'개강 전 상담',first:'첫수업 소통',class:'수업점검',gap:'수업 중 공백',request:'학생 요청',written:'직접 작성한 피드백',riskAction:'이탈 위험 대응'};
 async function api(path,options={}){const r=await fetch(path,{credentials:'same-origin',cache:'no-store',...options,headers:{'Content-Type':'application/json','X-PT-Request':'1',...options.headers}});const d=await r.json();if(!r.ok)throw Error(d.error||'저장하지 못했습니다. 다시 시도해 주세요.');return d;}
 const post=(path,data)=>api(path,{method:'POST',body:JSON.stringify(data)});
 function toast(s){$('#toast').textContent=s;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,3500);}
@@ -1201,8 +1410,9 @@ function render(){const lesson=['prepare','schedule','review'].includes(view);if
 const source=view==='active'?board.activeRows||[]:board.rows;const list=logic.sorted(source.filter(r=>r.teacher===teacher&&r.date===date&&(!query||r.student.includes(query))&&(view!=='special'||r.trait&&r.trait!=='-'||logic.kinds(r).length||board.notes[r.id])),sortState.student.key,sortState.student.direction,studentValue);$('#count').textContent=list.length+'명'+(view==='class'?' · 수업 참고 기록':view==='special'?' · 특이사항 기록':' · 관리진행 기록');const issueHeader=$('#student-table thead th:nth-child(7)');issueHeader.dataset.label=view==='active'?'관리 현황':'수업점검';$('#rows').innerHTML=list.map(r=>{const count=board.captures.filter(c=>c.record===r.id).length,missing=logic.missing(r,board.captures),required=logic.captureKinds(r),risk=logic.riskFor(r,board.risk);const feedback=(key,value)=>`<td class="${missing.includes(key)?'missing-feedback':''}">${esc(value||'-')}${missing.includes(key)?'<small class="missing-label">캡처 미등록</small>':''}</td>`;return `<tr><td class="time">${timeMarkup(r.time)}</td><td class="student ${logic.risky(risk)?'danger-name':''}">${esc(r.student)}${logic.risky(risk)?'<small class="risk-label">이탈 위험</small>':''}</td>${textCell(r.trait)}${feedback('request',r.request)}${feedback('pre',r.pre)}${feedback('first',r.first)}${view==='active'?'<td><span class="pill">관리진행</span></td>':feedback('class',[logic.feedbackText(r,'class'),logic.feedbackText(r,'gap')].filter(Boolean).join(' · '))}<td><textarea class="note" data-note="${r.id}" aria-label="${esc(r.student)} 메모" placeholder="메모" rows="1" maxlength="2000">${esc(drafts.get(r.id)??board.notes[r.id]??'')}</textarea></td><td>${required.length?`<button class="capture-button ${missing.length?'missing-capture':'has'}" data-capture="${r.id}">${missing.length?'미등록 '+missing.length+'건':'등록 완료'}<small>${count?'캡처 '+count+'장':'＋ 캡처 올리기'}</small></button>`:'<span class="dash">-</span>'}</td>${responseCell(risk)}</tr>`;}).join('');$('#empty').hidden=list.length>0;document.querySelectorAll('.note').forEach(autoHeight);const i=board.dates.indexOf(date);$('#previous').disabled=i<=0;$('#next').disabled=i>=board.dates.length-1;setupControls();sortableHeaders('student-table','student',['time','student','trait','request','pre','first','issues','note','capture','response']);preferences();}
 function renderDashboard(){
   document.querySelectorAll('[data-admin]').forEach(button=>button.classList.toggle('selected',button.dataset.admin===adminSection));
-  for(const section of ['overview','captures','data','keys'])$('#admin-'+section).hidden=adminSection!==section;
+  for(const section of ['overview','captures','risk-work','data','keys'])$('#admin-'+section).hidden=adminSection!==section;
   if(adminSection==='captures'){renderAdminCaptures();return;}
+  if(adminSection==='risk-work'){renderAdminRisk();return;}
   if(adminSection==='data'){renderAdmin();return;}
   if(adminSection==='keys'){renderUserKey();return;}
 
@@ -1282,7 +1492,9 @@ function renderAdminPending(metrics){
 
 const captureDateFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
 const captureTimeFormat=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-let adminCaptureId='';
+let adminCaptureId='',adminCaptureGroup=[];
+const adminReviewDrafts=new Map();
+const reviewNames={approved:'검수 완료',revise:'보완 요청'};
 
 function captureTime(iso){
   const time=Date.parse(iso);
@@ -1291,13 +1503,16 @@ function captureTime(iso){
 
 function clearAdminCaptures(){
   adminCaptureId='';
+  adminCaptureGroup=[];
+  adminReviewDrafts.clear();
+  $('#admin-capture-nav').hidden=true;
   for(const id of ['#admin-capture-list','#admin-capture-detail'])$(id).replaceChildren();
   $('#admin-full-image').removeAttribute('src');
   for(const id of ['#admin-capture-date','#admin-capture-teacher','#admin-capture-search'])$(id).value='';
 }
 
 function renderAdminCaptures(){
-  const records=new Map([...board.activeRows||[],...board.rows].map(record=>[record.id,record]));
+  const records=new Map([...board.activeRows||[],...board.rows,...board.riskEvidence||[]].map(record=>[record.id,record]));
   const captures=logic.sorted(board.captures,'at','desc',item=>Number.isFinite(Date.parse(item.at))?Date.parse(item.at):null)
     .map(capture=>({capture,record:records.get(capture.record)}));
   const teacherOf=record=>record?.teacher?.trim()||'담당 미확인';
@@ -1312,32 +1527,51 @@ function renderAdminCaptures(){
     &&(!day||(Number.isFinite(Date.parse(capture.at))&&captureDateFormat.format(new Date(capture.at))===day)));
   const selected=rows.find(({capture})=>capture.id===adminCaptureId)||rows[0];
   adminCaptureId=selected?.capture.id||'';
-  const reviewNames={approved:'검수 완료',revise:'보완 요청'};
   const pairs=new Set(rows.map(({capture})=>JSON.stringify([capture.record,capture.kind])));
   const awaiting=rows.filter(({capture})=>!board.captureReviews?.[capture.id]?.status).length;
   $('#admin-capture-count').textContent=`${rows.length}장 · 검수 대기 ${awaiting}장 · 피드백 ${pairs.size}건`;
-  $('#admin-capture-list').innerHTML=rows.map(({capture,record})=>`<button type="button" class="admin-capture-select" data-admin-capture="${esc(capture.id)}" aria-pressed="${capture.id===adminCaptureId}">
-    <span><strong>${esc(record?.student||'학생 기록 미확인')}</strong><time>${esc(captureTime(capture.at))}</time></span>
-    <small>${esc(teacherOf(record))} · ${esc(kindNames[capture.kind]||'피드백')} · ${reviewNames[board.captureReviews?.[capture.id]?.status]||'검수 대기'}</small>
-  </button>`).join('')||'<p class="lesson-empty">조건에 맞는 캡처가 없습니다.</p>';
-  const detail=$('#admin-capture-detail');
+  const groups=new Map();
+  for(const item of rows){
+    const owner=teacherOf(item.record);
+    if(!groups.has(owner))groups.set(owner,[]);
+    groups.get(owner).push(item);
+  }
+  const list=$('#admin-capture-list');
+  list.innerHTML=[...groups].map(([owner,items])=>`<section class="admin-audit-group"><h4>${esc(owner)} <span>${items.length}장</span></h4>
+    ${items.map(({capture,record})=>`<button type="button" class="admin-capture-select" data-admin-capture="${esc(capture.id)}" aria-pressed="${capture.id===adminCaptureId}">
+      <span><strong>${esc(record?.student||'학생 기록 미확인')}</strong><time>${esc(captureTime(capture.at))}</time></span>
+      <small>${esc(kindNames[capture.kind]||'피드백')} · ${reviewNames[board.captureReviews?.[capture.id]?.status]||'검수 대기'}</small>
+    </button>`).join('')}</section>`).join('')||'<p class="lesson-empty">조건에 맞는 캡처가 없습니다.</p>';
+  const detail=$('#admin-capture-detail'),nav=$('#admin-capture-nav');
+  nav.hidden=!selected;
+  adminCaptureGroup=selected?groups.get(teacherOf(selected.record)):[];
   if(!selected){detail.replaceChildren();return;}
+  const position=adminCaptureGroup.findIndex(item=>item.capture.id===adminCaptureId);
+  nav.querySelector('[data-audit-step="-1"]').disabled=position===0;
+  nav.querySelector('[data-audit-step="1"]').disabled=position===adminCaptureGroup.length-1;
+  $('#admin-capture-position').textContent=`${teacherOf(selected.record)} · ${position+1} / ${adminCaptureGroup.length}장`;
   const {capture,record}=selected;
   const text=record&&logic.feedbackText(record,capture.kind);
   const review=board.captureReviews?.[capture.id];
-  detail.innerHTML=`<div class="lesson-student-heading"><div><h3>${esc(record?.student||'학생 기록 미확인')}</h3><p>${esc(teacherOf(record))} · ${esc(captureTime(capture.at))} 등록</p></div>
-    <button id="admin-image-enlarge" class="button" type="button" disabled>캡처 확대</button></div>
-    ${text?lessonFeedbackCopy({record,kind:capture.kind,text}):'<p class="lesson-empty">연결된 원래 피드백을 찾을 수 없습니다.</p>'}
-    <div class="admin-image-panel">
-      <p id="admin-image-status" role="status">캡처를 불러오는 중입니다…</p>
-      <img id="admin-audit-image" alt="선택한 피드백 대응 캡처" hidden>
-    </div>
-    <div class="capture-verdict">
-      <label for="review-note">보완할 내용 <span class="quiet">(선택)</span></label>
-      <input id="review-note" maxlength="500" value="${esc(review?.note||'')}">
-      <button type="button" class="button" data-capture-verdict="revise" disabled>보완 요청</button>
-      <button type="button" class="button primary" data-capture-verdict="approved" disabled>검수 완료</button>
-      <span role="status">${reviewNames[review?.status]||'검수 대기'}</span>
+  detail.innerHTML=`<div class="admin-audit-item-heading"><div><h3>${esc(record?.student||'학생 기록 미확인')}</h3>
+      <p>${esc(kindNames[capture.kind]||'피드백')} · ${esc(captureTime(capture.at))} 등록</p></div>
+      <span class="lesson-status ${review?.status==='approved'?'done':'pending'}">${reviewNames[review?.status]||'검수 대기'}</span></div>
+    <div class="admin-audit-inspection">
+      <div class="admin-image-panel">
+        <p id="admin-image-status" role="status">캡처를 불러오는 중입니다…</p>
+        <img id="admin-audit-image" alt="선택한 피드백 대응 캡처" hidden>
+        <button id="admin-image-enlarge" class="button" type="button" disabled>캡처 확대</button>
+      </div>
+      <div class="admin-audit-feedback">
+        ${text?lessonFeedbackOverview({record,kind:capture.kind,text}):'<p class="lesson-empty">연결된 원래 피드백을 찾을 수 없습니다.</p>'}
+        ${record?.responseText?`<section class="lesson-feedback-step admin-proof-response"><h3>선생님 대응 기록</h3><p>${esc(record.responseText)}</p></section>`:''}
+        <div class="capture-verdict">
+          <label for="review-note">보완할 내용 <span class="quiet">(선택)</span></label>
+          <input id="review-note" maxlength="500" value="${esc(adminReviewDrafts.get(capture.id)??review?.note??'')}">
+          <button type="button" class="button" data-capture-verdict="revise" disabled>보완 요청</button>
+          <button type="button" class="button primary" data-capture-verdict="approved" disabled>검수 완료</button>
+        </div>
+      </div>
     </div>`;
   const image=$('#admin-audit-image'), status=$('#admin-image-status'), enlarge=$('#admin-image-enlarge');
   void captureSource(capture).then(source=>{
@@ -1451,12 +1685,12 @@ function bindCapture(record,host,kind,{readOnly=false}={}){
   showCaptures();
 }
 
-function openCapture(id){
-  const record=[...board.rows,...board.activeRows||[]].find(row=>row.id===id);
+function openCapture(id,{readOnly=false}={}){
+  const record=[...board.rows,...board.activeRows||[],...board.riskEvidence||[]].find(row=>row.id===id);
   if(!record||!logic.captureKinds(record).length)return;
   $('#capture-student').textContent=record.student+' · '+record.date;
   $('#capture-review-copy').hidden=true;
-  bindCapture(record,$('#capture-dialog-body'));
+  bindCapture(record,$('#capture-dialog-body'),undefined,{readOnly});
   $('#capture-dialog').showModal();
 }
 
@@ -1506,6 +1740,14 @@ $('#teachers').addEventListener('click',e=>{const b=e.target.closest('[data-teac
 $('#view-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){if(b.dataset.view==='admin'){openAdmin();return;}if((ownStudentView()||inspectedTeacher)&&!['schedule','roster'].includes(b.dataset.view))return;lessonConsoleRoute='';view=b.dataset.view;render();}});
 $('#date').addEventListener('change',()=>{date=$('#date').value;render();});$('#search').addEventListener('input',render);$('#previous').addEventListener('click',()=>{date=board.dates[board.dates.indexOf(date)-1]||date;render();});$('#next').addEventListener('click',()=>{date=board.dates[board.dates.indexOf(date)+1]||date;render();});$('#refresh').addEventListener('click',()=>config.admin&&globalThis.PTSheets?refreshWebsite(['payments','lms','feeds']):loadBoard());
 $('#close-capture').addEventListener('click',()=>$('#capture-dialog').close());
+$('#capture-dialog').addEventListener('close',()=>{
+  if(view==='schedule')renderLessonStudent();
+  if(returnRiskOnCaptureClose){
+    const id=returnRiskOnCaptureClose;
+    returnRiskOnCaptureClose='';
+    openRiskWork(id);
+  }
+});
 $('#capture-file').addEventListener('change',e=>selectFile(e.target.files[0]));
 $('#capture-kind').addEventListener('change',()=>{syncCaptureDraft();showCaptures();});
 document.addEventListener('paste',e=>{
@@ -1655,6 +1897,43 @@ $('#admin-capture-list').addEventListener('click',event=>{
   renderAdminCaptures();
   $('#admin-capture-list').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
 });
+function moveAdminCapture(step){
+  const nav=$('#admin-capture-nav'), hadNavFocus=nav.contains(document.activeElement);
+  const index=adminCaptureGroup.findIndex(item=>item.capture.id===adminCaptureId);
+  const next=adminCaptureGroup[index+step];
+  if(index<0||!next)return;
+  adminCaptureId=next.capture.id;
+  renderAdminCaptures();
+  if(!matchMedia('(max-width:760px)').matches){
+    $('#admin-capture-list [aria-pressed="true"]')?.scrollIntoView({block:'nearest'});
+  }
+  if(hadNavFocus&&(!nav.contains(document.activeElement)||document.activeElement.disabled))nav.querySelector('button:not([disabled])')?.focus();
+}
+
+$('#admin-capture-nav').addEventListener('click',event=>{
+  const step=event.target.closest('[data-audit-step]');
+  if(step)moveAdminCapture(Number(step.dataset.auditStep));
+});
+$('#admin-capture-viewer').addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight'].includes(event.key)||event.altKey||event.ctrlKey||event.metaKey||
+    event.target.closest('input,textarea,select,[contenteditable]'))return;
+  event.preventDefault();
+  moveAdminCapture(event.key==='ArrowLeft'?-1:1);
+});
+let auditTouch;
+$('#admin-capture-detail').addEventListener('touchstart',event=>{
+  auditTouch=event.touches.length===1&&event.target.closest('#admin-audit-image')?event.touches[0]:null;
+},{passive:true});
+$('#admin-capture-detail').addEventListener('touchend',event=>{
+  const end=event.changedTouches[0];
+  if(!auditTouch||!end)return;
+  const dx=end.clientX-auditTouch.clientX,dy=end.clientY-auditTouch.clientY;
+  auditTouch=null;
+  if(Math.abs(dx)>=50&&Math.abs(dx)>1.5*Math.abs(dy))moveAdminCapture(dx<0?1:-1);
+},{passive:true});
+$('#admin-capture-detail').addEventListener('input',event=>{
+  if(event.target.id==='review-note')adminReviewDrafts.set(adminCaptureId,event.target.value);
+});
 $('#admin-capture-detail').addEventListener('click',async event=>{
   const verdict=event.target.closest('[data-capture-verdict]');
   if(verdict){
@@ -1665,7 +1944,8 @@ $('#admin-capture-detail').addEventListener('click',async event=>{
     try{
       const response=await post('/api/capture-review',{id,status,note});
       (board.captureReviews??={})[id]=response.value;
-      if(view==='admin'&&adminSection==='captures')renderAdminCaptures();
+      adminReviewDrafts.delete(id);
+      if(view==='admin'&&adminSection==='captures'&&adminCaptureId===id)renderAdminCaptures();
       toast(status==='revise'?'담당 선생님의 남은 일에 보완 요청을 추가했습니다.':'캡처 검수를 완료했습니다.');
     }catch(error){toast(error.message);buttons.forEach(button=>button.disabled=false);}
     return;
@@ -1830,7 +2110,9 @@ function openRosterDetail(row){
     ['기존 수업 메모',row.legacyNote&&row.legacyNoteDate+' · '+row.legacyNote],
   ];
   $('#roster-detail-fields').innerHTML=`<dl class="roster-detail-fields">${entries.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${rosterText(value)}</dd></div>`).join('')}</dl>${studentExamSchedule(row)}${calendar?`<a class="button roster-lms" href="${calendar}" target="_blank" rel="noopener noreferrer">LMS 일정 · 피드 열기 ↗</a>`:''}
-    ${logic.captureKinds(latest||{}).length?'<button type="button" class="button" data-roster-captures>수행 캡처 관리</button>':''}`;
+    ${logic.captureKinds(latest||{}).length?'<button type="button" class="button" data-roster-captures>수행 캡처 관리</button>':''}
+    ${config.sheetMode&&row.studentId?'<button type="button" class="button" data-write-feedback>피드백 작성</button>':''}
+    ${lessonRiskNotice(row)}`;
   const editor=$('#roster-note-form');
   editor.hidden=!row.noteKey||!(config.sheetMode||config.rosterPreview);
   $('#roster-note').value=board.notes?.[row.noteKey]||'';
@@ -2137,26 +2419,75 @@ function feedbackKey(item){
   return JSON.stringify([item.record.id,item.kind]);
 }
 
+function needsFeedbackCheck(item){
+  return !item.done&&!item.acknowledged;
+}
+
 function feedbackState(item){
   if(item.checkOnly)return item.done?'확인 완료':'확인 필요';
-  return item.done?'기록 완료':item.acknowledged?'확인함 · 캡처 필요':'캡처 필요';
+  return item.done?'기록 완료':item.acknowledged?'확인함 · 캡처 필요':'확인 필요';
 }
 
 function lessonStatus(row,{showEmpty=false}={}){
+  const check=row.feedbackItems.filter(needsFeedbackCheck).length;
   const capture=row.feedbackItems.filter(item=>!item.done&&!item.checkOnly).length;
-  const check=row.feedbackItems.filter(item=>!item.done&&item.checkOnly).length;
-  if(capture||check)return `<span class="lesson-status pending">${[capture?'캡처 필요 '+capture+'건':'',check?'확인 필요 '+check+'건':''].filter(Boolean).join(' · ')}</span>`;
+  if(check||capture)return `<span class="lesson-status-group">
+    ${check?`<span class="lesson-status pending">확인 필요 ${check}건</span>`:''}
+    ${capture?`<span class="lesson-status capture-pending">캡처 필요 ${capture}건</span>`:''}
+  </span>`;
   if(row.feedbackItems.length)return '<span class="lesson-status done">기록 완료</span>';
   return showEmpty?'<span class="lesson-status muted">피드백 없음</span>':'';
 }
 
-function lessonFeedbackCopy(item){
-  return `<section class="lesson-feedback-copy"><div><h3>${kindNames[item.kind]} 피드백</h3><time datetime="${esc(item.record.date)}">${esc(item.record.date)}</time></div><p>${esc(item.text)}</p></section>`;
+const classFeedbackGuidance={
+  '알림':['수업 점검에 안내나 알림을 확인할 항목이 기록됐습니다.','학생에게 전달할 안내가 있는지 확인하고, 필요한 내용을 짧고 구체적으로 알려 주세요.'],
+  '불편 표현':['학생이 불편함을 표현한 내용이 기록됐습니다.','어떤 부분이 불편했는지 먼저 물어보고, 설명 속도나 수업 방식에서 조정할 부분을 학생과 확인해 주세요.'],
+  '풀이 확인':['학생의 풀이를 확인할 항목이 기록됐습니다.','학생이 세운 식과 풀이 순서를 정답과 함께 확인해 주세요. 막힌 단계가 있다면 그 부분부터 함께 짚어 주세요.'],
+  '약속 누락':['지난 수업에서 약속한 내용 중 확인할 항목이 기록됐습니다.','지난 수업 기록을 열어 약속한 내용을 확인하고, 아직 처리하지 않은 항목은 이번 수업에서 안내하거나 진행해 주세요.'],
+  '요청 누락':['학생 요청 중 처리 여부를 확인할 항목이 기록됐습니다.','학생이 어떤 요청을 했는지 확인하고, 이번 수업에 반영할 내용과 이후 안내할 내용을 학생에게 알려 주세요.'],
+};
+
+function lessonFeedbackOverview(item){
+  let found, advice;
+  if(item.kind==='gap'){
+    found=['이전 수업 점검에서 수업 중 공백이 기록됐습니다.'];
+    advice=['수업 중 공백에 신경 써 주세요. 학생이 기다리는 동안에는 무엇을 하면 되는지 먼저 안내해 주세요. 풀이를 마쳤거나 진행이 멈춘 학생에게는 이해한 부분과 다음 단계도 짧게 확인해 주세요.'];
+  }else if(item.kind==='class'){
+    const notes=(item.record.issues||[]).map(text=>String(text).trim()).filter(text=>text&&text!=='-'&&text!=='공백');
+    const distinct=[...new Set(notes.length?notes:[item.text])];
+    found=distinct.map(text=>Object.hasOwn(classFeedbackGuidance,text)?classFeedbackGuidance[text][0]:text);
+    advice=[...new Set(distinct.map(text=>Object.hasOwn(classFeedbackGuidance,text)?classFeedbackGuidance[text][1]:
+      '수업 중 위 점검 내용을 학생과 확인하고, 필요한 설명이나 안내를 바로 진행해 주세요.'))];
+  }else if(item.kind==='riskAction'){
+    found=[item.record.reason||'이탈 위험 판단이 기록됐습니다.'];
+    advice=[item.text];
+  }else if(item.kind==='written'){
+    found=[item.record.author?item.record.author+'님이 등록한 피드백입니다.':'담당자가 등록한 피드백입니다.'];
+    advice=[item.text];
+  }else if(item.kind==='request'){
+    found=[item.text];
+    advice=['학생이 요청한 내용을 확인하고 이번 수업에 반영해 주세요. 바로 진행하기 어려우면 언제 어떻게 처리할지 학생에게 안내해 주세요.'];
+  }else{
+    found=[item.kind==='pre'?'개강 전 상담 내용을 바탕으로 남긴 피드백입니다.':'첫 수업 후 소통 내용을 바탕으로 남긴 피드백입니다.'];
+    advice=[item.text];
+  }
+  const paragraphs=items=>items.map(text=>`<p>${esc(text)}</p>`).join('');
+  return `<div class="lesson-feedback-flow">
+    <section class="lesson-feedback-step">
+      <header><h3><span class="lesson-step-number" aria-hidden="true">1</span> 발견한 내용</h3>
+        <span class="lesson-feedback-origin">${esc(kindNames[item.kind]||'피드백')} · <time datetime="${esc(item.record.date)}">${esc(item.record.date)}</time></span></header>
+      ${paragraphs(found)}
+    </section>
+    <section class="lesson-feedback-step lesson-feedback-guidance">
+      <h3><span class="lesson-step-number" aria-hidden="true">2</span> 피드백</h3>
+      ${paragraphs(advice)}
+    </section>
+  </div>`;
 }
 
 function renderFeedbackCheck(host,item){
   const readOnly=config.admin||!!inspectedTeacher;
-  if(readOnly&&!item.checkOnly)return;
+  if(readOnly&&!item.checkOnly){host.replaceChildren();return;}
   host.innerHTML=readOnly
     ? `<span class="lesson-status ${item.done?'done':'pending'}">${feedbackState(item)}</span>`
     : `<label class="lesson-feedback-check"><input type="checkbox" data-feedback-check ${(item.checkOnly?item.done:item.acknowledged)?'checked':''}> ${item.checkOnly?'수업 중 공백 확인':'피드백 확인'}</label>`;
@@ -2176,31 +2507,182 @@ function studentExamSchedule(row){
 }
 function renderLessonStudent(){
   const row=rosterSelection.find(student=>student.key===lessonStudentKey&&student.scheduledStart===lessonStudentStart);
-  const host=$('#lesson-capture-host');
+  const upload=$('#lesson-capture-host'), action=$('#lesson-action-step'), extras=$('#lesson-student-extras');
   if(!row){
     $('#lesson-student-copy').innerHTML='<p class="lesson-empty">'+(ownStudentView()&&!teacherContext()?'담당 명단 연결이 필요합니다.':'시간대에 수업 예정 학생이 없습니다.')+'</p>';
-    host.hidden=true;
+    upload.hidden=true;
+    action.hidden=true;
+    extras.replaceChildren();
     return;
   }
   const items=row.feedbackItems;
-  const selected=items.find(item=>feedbackKey(item)===lessonFeedbackKey)||items.find(item=>!item.done)||items[0];
+  const selected=items.find(item=>feedbackKey(item)===lessonFeedbackKey)||items.find(needsFeedbackCheck)||items.find(item=>!item.done)||items[0];
   lessonFeedbackKey=selected?feedbackKey(selected):'';
-  const choices=items.length>1?items.map((item,index)=>`<button class="lesson-feedback-option" type="button" data-lesson-feedback="${index}" aria-pressed="${item===selected}"><strong>${kindNames[item.kind]}</strong><time>${esc(item.record.date.slice(5))}</time><span class="lesson-status ${item.done?'done':'pending'}">${feedbackState(item)}</span></button>`).join(''):'';
-  const studentContext=[['학생 특징',row.trait],['학생 요청',row.request]]
+  const choices=items.length>1?items.map((item,index)=>`<button class="lesson-feedback-option" type="button" data-lesson-feedback="${index}" aria-pressed="${item===selected}"><strong>${kindNames[item.kind]}</strong><time datetime="${esc(item.record.date)}">${esc(item.record.date.slice(5))}</time><span class="lesson-status ${item.done?'done':'pending'}">${feedbackState(item)}</span></button>`).join(''):'';
+  const context=[['학생 특징',row.trait],['학생 요청',row.request]]
     .filter(([label,value])=>value&&value!=='-'&&!(label==='학생 요청'&&selected?.kind==='request'&&value===selected.text));
   const risk=logic.risky(row.risk)?row.risk.signals.filter(Boolean).join(' · '):'';
   const note=rosterNote(row);
   $('#lesson-student-copy').innerHTML=`
-    <div class="lesson-student-heading"><div><h2>${esc(row.student)}</h2><p>${esc([row.teacher,row.grade,row.scheduledStart+' 시작'].filter(Boolean).join(' · '))}</p></div>${lessonStatus(row,{showEmpty:true})}</div>
-    ${studentContext.length||risk?`<div class="lesson-student-context">${studentContext.map(([label,value])=>`<p><strong>${label}</strong> ${esc(value)}</p>`).join('')}${risk?`<p><strong>이탈 위험신호</strong> ${esc(risk)}</p>`:''}</div>`:''}
+    <div class="lesson-student-heading"><div><h2>${esc(row.student)}</h2><p>${esc([row.teacher,row.grade,row.scheduledStart+' 시작'].filter(Boolean).join(' · '))}</p></div>
+      <div class="lesson-detail-actions">${lessonStatus(row,{showEmpty:true})}
+        ${config.sheetMode&&row.studentId&&(config.admin||ownStudentView())?'<button type="button" class="button" data-write-feedback>피드백 작성</button>':''}</div></div>
+    ${lessonRiskNotice(row)}
+    ${items.length?`${choices?`<div class="lesson-feedback-options" aria-label="피드백 선택">${choices}</div>`:''}${lessonFeedbackOverview(selected)}<div id="lesson-feedback-control"></div>`:'<p class="lesson-empty">이 학생에게 등록된 피드백이 없습니다.</p>'}`;
+  extras.innerHTML=`
+    ${context.length||risk?`<div class="lesson-student-context">${context.map(([label,value])=>`<p><strong>${label}</strong> ${esc(value)}</p>`).join('')}${risk?`<p><strong>이탈 위험신호</strong> ${esc(risk)}</p>`:''}</div>`:''}
     ${studentExamSchedule(row)}
-    ${items.length?`${choices?`<div class="lesson-feedback-options" aria-label="피드백 선택">${choices}</div>`:''}${lessonFeedbackCopy(selected)}`:'<p class="lesson-empty">이 학생에게 등록된 피드백이 없습니다.</p>'}
-    ${selected?'<div id="lesson-feedback-control"></div>':''}
     ${note?`<details class="lesson-context"><summary>기존 수업 메모</summary><p>${esc(note)}</p></details>`:''}`;
-  host.hidden=!selected||selected.checkOnly;
-  if(selected)renderFeedbackCheck($('#lesson-feedback-control'),selected);
-  if(selected&&!selected.checkOnly)bindCapture(selected.record,host,selected.kind,{readOnly:!!inspectedTeacher});
+  action.hidden=!selected;
+  upload.hidden=!selected||selected.checkOnly;
+  $('#lesson-gap-check').replaceChildren();
+  if(!selected)return;
+  $('#lesson-action-heading').textContent=selected.checkOnly?'액션 확인':'액션 업로드';
+  $('#lesson-action-instruction').textContent=selected.checkOnly?
+    '수업 중 공백을 확인한 뒤 체크해 주세요. 이 항목은 확인 체크로 완료됩니다.':
+    '피드백에 맞춰 조치한 뒤, 조치한 내용이 보이는 캡처를 올려 주세요.';
+  const check=selected.checkOnly?$('#lesson-gap-check'):$('#lesson-feedback-control');
+  renderFeedbackCheck(check,selected);
+  if(!selected.checkOnly&&!$('#capture-dialog').open)bindCapture(selected.record,upload,selected.kind,{readOnly:!!inspectedTeacher});
 }
+
+let writtenStudent, activeRiskId='',returnRiskOnCaptureClose='';
+const riskStatus=item=>item.approved?'승인 완료':item.proof.length?'승인 대기':item.reply?'캡처 필요':item.guidance?'대응 기록 필요':'대응 피드백 필요';
+const riskCaseReason=item=>item.guidance?.reason||item.risk.reason||item.risk.signals?.filter(signal=>signal&&signal!=='위험 신호'&&signal!=='-').join(' · ')||'기록된 판단 사유가 없습니다.';
+function lessonRiskNotice(row){
+  if(!row.riskCases?.length)return '';
+  return `<section class="lesson-risk-notice" aria-label="이탈 위험 대응">
+    ${row.riskCases.map(item=>`<article><strong${item.approved?' data-approved':''}>이탈 위험 · ${riskStatus(item)}</strong><p>${esc(riskCaseReason(item))}</p>
+      ${item.guidance?.text?`<p><b>대응 피드백</b> ${esc(item.guidance.text)}</p>`:''}
+      ${config.sheetMode?`<button type="button" class="button" data-open-risk="${esc(item.risk.id)}">대응 기록 보기</button>`:''}</article>`).join('')}
+  </section>`;
+}
+function openWrittenFeedback(row){
+  writtenStudent=row;
+  $('#written-feedback-student').textContent=row.student+' · '+row.teacher;
+  $('#written-feedback-status').textContent='';
+  $('#written-feedback-form').reset();
+  $('#written-feedback-dialog').showModal();
+}
+$('#written-feedback-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!writtenStudent)return;
+  const form=event.currentTarget,button=form.querySelector('[type="submit"]');
+  button.disabled=true;
+  try{
+    const {value}=await post('/api/written-feedback',{studentId:writtenStudent.studentId,teacher:writtenStudent.teacher,text:form.elements.text.value});
+    board.rows.push(value);
+    $('#written-feedback-dialog').close();
+    lessonFeedbackKey=JSON.stringify([value.id,'written']);
+    render();
+    toast('학생에게 피드백을 등록했습니다.');
+  }catch(error){$('#written-feedback-status').textContent=error.message;}
+  finally{button.disabled=false;}
+});
+
+function renderAdminRisk(){
+  const cases=logic.rosterForDate(board,todayInKorea()).flatMap(row=>row.riskHistory||[]);
+  const teacher=$('#admin-risk-teacher'), prior=teacher.value;
+  const names=[...new Set(cases.map(item=>item.risk.teacher))].sort((a,b)=>a.localeCompare(b,'ko'));
+  teacher.innerHTML='<option value="">전체 선생님</option>'+names.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
+  teacher.value=names.includes(prior)?prior:'';
+  const filter=$('#admin-risk-filter').value;
+  const scoped=cases.filter(item=>!teacher.value||item.risk.teacher===teacher.value);
+  const awaiting=scoped.filter(item=>!item.approved&&item.proof.length).length;
+  const rows=scoped.filter(item=>filter==='all'||filter==='done'&&item.approved||filter==='open'&&!item.approved||filter==='review'&&!item.approved&&item.proof.length)
+    .sort((a,b)=>Number(b.proof.length>0&&!b.approved)-Number(a.proof.length>0&&!a.approved)||(b.risk.date||'').localeCompare(a.risk.date||''));
+  $('#admin-risk-count').textContent=`미완료 ${scoped.filter(item=>!item.approved).length}건 · 승인 대기 ${awaiting}건`;
+  $('#admin-risk-rows').innerHTML=rows.map(item=>`<article class="admin-risk-row">
+    <div><strong>${esc(item.risk.student)}</strong><small>${esc(item.risk.teacher)} · ${esc(item.risk.date||'')}</small></div>
+    <p>${esc(riskCaseReason(item))}</p><span class="lesson-status ${item.approved?'done':'pending'}">${riskStatus(item)}</span>
+    <button type="button" class="button" data-open-risk="${esc(item.risk.id)}">대응 기록 보기</button>
+  </article>`).join('')||'<p class="lesson-empty">조건에 맞는 이탈 위험 대응 기록이 없습니다.</p>';
+}
+
+function openRiskWork(id){
+  const risk=(board.risk||[]).find(row=>row.id===id&&logic.risky(row));
+  if(!risk)return;
+  activeRiskId=id;
+  const item=logic.riskCase(board,risk);
+  const writeTeacher=!config.admin&&ownStudentView();
+  const admin=!!config.admin;
+  const body=$('#risk-work-body');
+  $('#risk-work-meta').textContent=[risk.student,risk.teacher,risk.date,riskStatus(item)].filter(Boolean).join(' · ');
+  const latestProof=item.proof[0];
+  body.innerHTML=`<section class="lesson-feedback-step"><h3>위험 판단 사유</h3><p>${esc(riskCaseReason(item))}</p></section>
+    ${admin?`<form class="risk-work-form" data-risk-form="guide">
+      <label class="field">위험 판단 사유<textarea name="reason" maxlength="2000" rows="2" required>${esc(item.guidance?.reason||risk.reason||'')}</textarea></label>
+      <label class="field">선생님에게 전달할 대응 피드백<textarea name="text" maxlength="2000" rows="3" required>${esc(item.guidance?.text||'')}</textarea></label>
+      <button type="submit" class="button primary">피드백 저장</button>
+    </form>`:`<section class="lesson-feedback-step lesson-feedback-guidance"><h3>관리자 대응 피드백</h3><p>${esc(item.guidance?.text||'아직 등록된 대응 피드백이 없습니다.')}</p></section>`}
+    <section class="lesson-feedback-step"><h3>선생님 대응 기록</h3>
+      ${item.reply?`<p>${esc(item.reply.text)}</p>`:'<p>아직 제출된 대응 기록이 없습니다.</p>'}
+      ${item.previousReply?`<details><summary>이전 피드백에 대한 대응 기록</summary><p>${esc(item.previousReply.text)}</p></details>`:''}
+      ${writeTeacher&&!item.approved?`<form class="risk-work-form" data-risk-form="reply">
+        <label class="field">실제로 진행한 대응<textarea name="text" maxlength="2000" rows="3" required>${esc(item.reply?.text||'')}</textarea></label>
+        <button type="submit" class="button">${item.reply?'수정해서 다시 제출':'대응 기록 제출'}</button></form>`:''}
+    </section>
+    ${item.record?`<section class="lesson-feedback-step"><h3>대응 캡처</h3>
+      ${writeTeacher&&!item.approved?`<button class="button primary risk-upload-button" type="button" data-risk-capture>${latestProof?'캡처 보기 · 추가':'대응 캡처 올리기'}</button>`:''}
+      ${latestProof?`<p id="risk-image-state" role="status">캡처를 불러오는 중입니다…</p><img id="risk-proof-image" alt="이탈 위험 대응 캡처" hidden>`:admin?'<p>선생님이 대응 캡처를 올리면 승인할 수 있습니다.</p>':''}
+      ${admin&&latestProof&&!item.approved?`<form class="risk-work-form risk-approval" data-risk-form="approve" data-proof="${esc(latestProof.id)}"><label><input type="checkbox" required> 대응 기록과 캡처를 확인했습니다</label><button type="submit" class="button primary" disabled>대응 승인</button></form>`:''}
+    </section>`:''}<p id="risk-work-status" role="status"></p>`;
+  if(latestProof){
+    const image=$('#risk-proof-image'), status=$('#risk-image-state');
+    void captureSource(latestProof).then(source=>{
+      if(!image.isConnected)return;
+      image.onload=()=>{
+        image.hidden=false;status.hidden=true;
+        body.querySelector('[data-risk-form="approve"] button')?.removeAttribute('disabled');
+      };
+      image.onerror=()=>{status.textContent='캡처 이미지를 표시할 수 없습니다.';};
+      image.src=source;
+    }).catch(error=>{if(image.isConnected)status.textContent=error.message;});
+  }
+  if(!$('#risk-work-dialog').open)$('#risk-work-dialog').showModal();
+}
+
+for(const id of ['#admin-risk-teacher','#admin-risk-filter'])$(id).addEventListener('change',renderAdminRisk);
+$('#admin-risk-rows').addEventListener('click',event=>{
+  const button=event.target.closest('[data-open-risk]');
+  if(button)openRiskWork(button.dataset.openRisk);
+});
+$('#risk-work-body').addEventListener('click',event=>{
+  if(!event.target.closest('[data-risk-capture]'))return;
+  const risk=board.risk.find(row=>row.id===activeRiskId);
+  const item=risk&&logic.riskCase(board,risk);
+  if(!item?.record)return;
+  returnRiskOnCaptureClose=risk.id;
+  $('#risk-work-dialog').close();
+  openCapture(item.record.id);
+});
+$('#risk-work-body').addEventListener('submit',async event=>{
+  const form=event.target;
+  if(!form.matches('[data-risk-form]'))return;
+  event.preventDefault();
+  const id=activeRiskId,risk=board.risk.find(row=>row.id===id);
+  if(!risk)return;
+  const item=logic.riskCase(board,risk),action=form.dataset.riskForm,button=form.querySelector('button');
+  button.disabled=true;
+  try{
+    const {value}=await post('/api/risk-action',{id,action,reason:form.elements.reason?.value,text:form.elements.text?.value,
+      guidanceId:item.guidance?.id||'',replyId:item.reply?.id,proofId:form.dataset.proof});
+    if(action==='guide')(board.riskGuidance??={})[id]=value;
+    if(action==='reply'){
+      (board.riskReplies??={})[id]=value;
+      const evidence=board.riskEvidence??=[];
+      if(!evidence.some(record=>record.id===value.record.id))evidence.push(value.record);
+    }
+    if(action==='approve')(board.riskApprovals??={})[item.reply.id]=value;
+    render();
+    if($('#risk-work-dialog').open&&activeRiskId===id)openRiskWork(id);
+    toast(action==='approve'?'이탈 위험 대응을 승인했습니다.':action==='reply'?'대응 기록을 제출했습니다. 이어서 캡처를 올려 주세요.':'대응 피드백을 저장했습니다.');
+  }catch(error){
+    const status=$('#risk-work-status');
+    if(status)status.textContent=error.message;
+    button.disabled=false;
+  }
+});
 
 function lessonAccessExpiry(end,today){
   const left=logic.expiryDays(end,today);
@@ -2227,15 +2709,14 @@ function renderLessonSplit(groups){
   if(selected!==previous)lessonFeedbackKey='';
   lessonStudentKey=selected?.key||'';
   lessonStudentStart=selected?.scheduledStart||'';
-  const pending=new Set(students.filter(row=>row.feedbackItems.some(item=>!item.done)).map(row=>row.key)).size;
-  const hasChecks=students.some(row=>row.feedbackItems.some(item=>item.checkOnly&&!item.done));
-  $('#lesson-pending-count').textContent=pending?`${hasChecks?'대응 필요':'캡처 필요'} ${pending}명`:'';
+  const confirmationIds=new Set(students.flatMap(row=>row.feedbackItems.filter(needsFeedbackCheck).map(item=>item.id)));
+  $('#lesson-pending-count').textContent=confirmationIds.size?`확인 필요 ${confirmationIds.size}건`:'';
   let index=0;
   const today=todayInKorea();
   $('#lesson-student-list').innerHTML=groups.map(group=>`<section class="lesson-slot-group"><h3>${group.slot}<span>${group.students.length}명</span></h3>${group.students.map(row=>{
     const active=row===selected;
     const attendance=row.attendanceTime?'출석 '+row.attendanceTime:'';
-    return `<button type="button" class="lesson-student-select" data-lesson-student="${index++}" aria-pressed="${active}"><span><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,attendance].filter(Boolean).join(' · '))}</small>${lessonAccessExpiry(row.end,today)}${firstLessonContact(row,today)}</span>${lessonStatus(row)}</button>`;
+    return `<button type="button" class="lesson-student-select" data-lesson-student="${index++}" aria-pressed="${active}"><span><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,attendance].filter(Boolean).join(' · '))}</small>${lessonAccessExpiry(row.end,today)}${firstLessonContact(row,today)}</span>${row.riskCases?.some(item=>!item.approved)?`<span class="lesson-status-group"><span class="lesson-status risk-pending">이탈 위험 대응</span>${lessonStatus(row)}</span>`:lessonStatus(row)}</button>`;
   }).join('')}</section>`).join('')||'<p class="lesson-empty">조건에 맞는 수업이 없습니다.</p>';
   renderLessonStudent();
 }
@@ -2276,7 +2757,7 @@ $('#my-work-panel').addEventListener('click',async event=>{
     if(!record)return;
     $('#capture-student').textContent=record.student+' · '+record.date;
     const revise=item.revision?`<section class="lesson-feedback-copy"><h3>보완 요청</h3><p>${esc(item.revision.note||'기존 대응 캡처를 확인하고 보완해 주세요.')}</p></section>`:'';
-    $('#capture-review-copy').innerHTML=lessonFeedbackCopy({record,kind:item.kind,text:item.detail})+revise;
+    $('#capture-review-copy').innerHTML=lessonFeedbackOverview({record,kind:item.kind,text:item.detail})+revise;
     $('#capture-review-copy').hidden=false;
     bindCapture(record,$('#capture-dialog-body'),item.kind,{readOnly:item.done||config.admin});
     $('#capture-dialog').showModal();
@@ -2342,8 +2823,9 @@ $('#lesson-student-list').addEventListener('click',event=>{
   lessonFeedbackKey='';
   $('#lesson-student-list').querySelectorAll('[data-lesson-student]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
   renderLessonStudent();
+  if(matchMedia('(max-width:760px)').matches)$('#lesson-student-detail').scrollIntoView({block:'start'});
 });
-$('#lesson-student-copy').addEventListener('change',async event=>{
+$('#lesson-student-detail').addEventListener('change',async event=>{
   const check=event.target.closest('[data-feedback-check]');
   if(!check)return;
   const row=rosterSelection.find(student=>student.key===lessonStudentKey&&student.scheduledStart===lessonStudentStart);
@@ -2352,7 +2834,7 @@ $('#lesson-student-copy').addEventListener('change',async event=>{
   check.disabled=true;
   try{
     await saveWorkStatus(item.checkOnly?item.id:item.readId,check.checked?'done':'open');
-    $('#lesson-feedback-control [data-feedback-check]')?.focus();
+    $('#lesson-student-detail [data-feedback-check]')?.focus({preventScroll:true});
   }catch(error){
     check.checked=item.checkOnly?item.done:item.acknowledged;
     check.disabled=false;
@@ -2360,6 +2842,14 @@ $('#lesson-student-copy').addEventListener('change',async event=>{
   }
 });
 $('#lesson-student-copy').addEventListener('click',event=>{
+  const write=event.target.closest('[data-write-feedback]');
+  if(write){
+    const row=rosterSelection.find(student=>student.key===lessonStudentKey&&student.scheduledStart===lessonStudentStart);
+    if(row)openWrittenFeedback(row);
+    return;
+  }
+  const risk=event.target.closest('[data-open-risk]');
+  if(risk){openRiskWork(risk.dataset.openRisk);return;}
   const button=event.target.closest('[data-lesson-feedback]');
   if(!button)return;
   const row=rosterSelection.find(student=>student.key===lessonStudentKey&&student.scheduledStart===lessonStudentStart);
@@ -2382,7 +2872,7 @@ $('#lesson-other-list').addEventListener('click',event=>{
   const item=row?.feedbackItems[Number(button.dataset.reviewFeedback)];
   if(!item)return;
   $('#capture-student').textContent=row.student+' · '+row.scheduledStart+' 수업';
-  $('#capture-review-copy').innerHTML=lessonFeedbackCopy(item);
+  $('#capture-review-copy').innerHTML=lessonFeedbackOverview(item);
   $('#capture-review-copy').hidden=false;
   bindCapture(item.record,$('#capture-dialog-body'),item.kind,{readOnly:true});
   $('#capture-dialog').showModal();
@@ -2462,9 +2952,12 @@ $('#roster-rows').addEventListener('click',event=>{
 });
 $('#roster-detail-close').addEventListener('click',()=>$('#roster-detail').close());
 $('#roster-detail-fields').addEventListener('click',event=>{
-  if(!event.target.closest('[data-roster-captures]')||!rosterDetailEntry?.latest)return;
+  const risk=event.target.closest('[data-open-risk]'), write=event.target.closest('[data-write-feedback]');
+  if(!risk&&!write&&!event.target.closest('[data-roster-captures]'))return;
   $('#roster-detail').close();
-  openCapture(rosterDetailEntry.latest.id);
+  if(risk)openRiskWork(risk.dataset.openRisk);
+  else if(write&&rosterDetailEntry)openWrittenFeedback(rosterDetailEntry);
+  else if(rosterDetailEntry?.latest)openCapture(rosterDetailEntry.latest.id);
 });
 $('#roster-response-form').addEventListener('submit',async event=>{
   event.preventDefault();

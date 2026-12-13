@@ -8,7 +8,7 @@ globalThis.PTBoard=(()=>{
    if(kind==='class')return issues.filter(value=>present(value)&&!gapIssue(value)).join(' · ');
    return row[kind];
  }
- const kinds=row=>['pre','first','class','gap','request'].filter(kind=>present(feedbackText(row,kind)));
+ const kinds=row=>['pre','first','class','gap','request','written','riskAction'].filter(kind=>present(feedbackText(row,kind)));
  const captureKinds=row=>kinds(row).filter(kind=>kind!=='gap');
  const missing=(row,captures=[])=>captureKinds(row).filter(k=>!captures.some(c=>c.record===row.id&&c.kind===k));
  const actionKey=(record,kind)=>JSON.stringify([record,kind]);
@@ -38,6 +38,7 @@ globalThis.PTBoard=(()=>{
    for(const row of rows){
      if(!row.id||!row.student||!row.teacher||(teacher&&row.teacher!==teacher)||(date&&row.date>date))continue;
      for(const kind of kinds(row)){
+       if(kind==='riskAction')continue;
        const id=actionKey(row.id,kind),done=feedbackDone(id,kind,complete,board.taskDone);
        if(!done||includeDone){
          const revision=revised.get(id);
@@ -55,6 +56,17 @@ globalThis.PTBoard=(()=>{
    return [...result.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
  }
  const risky=r=>r?.signals?.includes('위험 신호')||false;
+ function riskCase(board,risk,captures){
+   const guidance=board.riskGuidance?.[risk.id];
+   const saved=board.riskReplies?.[risk.id];
+   const reply=saved?.guidanceId===(guidance?.id||'')?saved:undefined;
+   const candidates=captures||reviewedCaptures(board.captures,board.captureReviews).valid;
+   const record=reply?.record;
+   const proof=record?candidates.filter(item=>item.record===record.id&&item.kind==='riskAction'):[];
+   const approval=reply&&board.riskApprovals?.[reply.id];
+   const approved=!!approval&&proof.some(item=>item.id===approval.proofId);
+   return {risk,guidance,reply,previousReply:reply?undefined:saved,record,proof,approved};
+ }
  const riskFor=(row,risks=[])=>risks.filter(r=>(row.studentId&&r.studentId?r.studentId===row.studentId:r.teacher===row.teacher&&r.student===row.student)&&(!r.date||r.date<=row.date)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
  const compare=(a,b)=>typeof a==='number'&&typeof b==='number'?a-b:String(a??'').localeCompare(String(b??''),'ko',{numeric:true});
  function sorted(rows,key,direction='asc',value=(r,k)=>r[k]){return rows.map((r,i)=>({r,i})).sort((a,b)=>{const av=value(a.r,key),bv=value(b.r,key);const empty=x=>x===null||x===undefined||x==='';if(empty(av)||empty(bv))return empty(av)&&empty(bv)?a.i-b.i:empty(av)?1:-1;return compare(av,bv)*(direction==='desc'?-1:1)||a.i-b.i;}).map(x=>x.r);}
@@ -211,22 +223,28 @@ globalThis.PTBoard=(()=>{
    function matchingEntry(row){
      return row.studentId?byId.get(studentIdKey(row.studentId)):byName.get(JSON.stringify([row.teacher,row.student]));
    }
-   const feedbackByStudent=new Map(), riskByStudent=new Map(), lmsByStudent=new Map(), attendanceByStudent=new Map(), capturesByRecord=new Map();
-   for(const item of reviewedCaptures(board.captures,board.captureReviews).valid){
+   const feedbackByStudent=new Map(), riskByStudent=new Map(), flaggedByStudent=new Map(), lmsByStudent=new Map(), attendanceByStudent=new Map(), capturesByRecord=new Map();
+   const validCaptures=reviewedCaptures(board.captures,board.captureReviews).valid;
+   for(const item of validCaptures){
      const items=capturesByRecord.get(item.record)||[];
      items.push(item);
      capturesByRecord.set(item.record,items);
    }
    for(const item of board.rows||[]){
      const entry=matchingEntry(item);
-     if(!entry||!item.date||item.date>date)continue;
+     if(!entry||item.teacher!==entry.teacher||!item.date||item.date>date)continue;
      const items=feedbackByStudent.get(entry)||[];
      items.push(item);
      feedbackByStudent.set(entry,items);
    }
    for(const item of board.risk||[]){
      const entry=matchingEntry(item);
-     if(!entry||(item.date&&item.date>date))continue;
+     if(!entry||item.teacher!==entry.teacher||(item.date&&item.date>date))continue;
+     if(risky(item)&&item.id){
+       const byId=flaggedByStudent.get(entry)||new Map();
+       if(!byId.has(item.id))byId.set(item.id,riskCase(board,item,validCaptures));
+       flaggedByStudent.set(entry,byId);
+     }
      const previous=riskByStudent.get(entry);
      if(!previous||(item.date||'')>(previous.date||'')||
        ((item.date||'')===(previous.date||'')&&risky(item)))riskByStudent.set(entry,item);
@@ -247,19 +265,24 @@ globalThis.PTBoard=(()=>{
    return entries.map(entry=>{
      const records=(feedbackByStudent.get(entry)||[]).sort((a,b)=>b.date.localeCompare(a.date));
      const latest=records[0], sameDay=records.find(row=>row.date===date);
-     const newestByKind=new Map();
+     const closedByKind=new Map(), pendingFeedback=[];
      for(const record of records){
        for(const kind of kinds(record)){
-         if(newestByKind.has(kind))continue;
+         if(kind==='riskAction')continue;
          const captures=(capturesByRecord.get(record.id)||[]).filter(item=>item.kind===kind);
          const id=actionKey(record.id,kind),checkOnly=kind==='gap';
          const done=checkOnly?board.taskDone?.[id]?.status==='done':captures.length>0;
          const readId=feedbackReadKey(record.id,kind);
          const acknowledged=board.taskDone?.[readId]?.status==='done';
-         newestByKind.set(kind,{id,readId,record,kind,text:feedbackText(record,kind),captures,checkOnly,done,acknowledged});
+         const item={id,readId,record,kind,text:feedbackText(record,kind),captures,checkOnly,done,acknowledged};
+         if(!done)pendingFeedback.push(item);
+         else if(!closedByKind.has(kind))closedByKind.set(kind,item);
        }
      }
-     const feedbackItems=[...newestByKind.values()];
+     const feedbackItems=[...pendingFeedback,...closedByKind.values()];
+     const cases=[...(flaggedByStudent.get(entry)?.values()||[])].sort((a,b)=>(b.risk.date||'').localeCompare(a.risk.date||''));
+     const unresolved=cases.filter(item=>!item.approved);
+     const riskCases=unresolved.length?unresolved:cases.slice(0,1);
      const lms=lmsByStudent.get(entry), risk=riskByStudent.get(entry);
      const weeklyDay=day>=1&&day<=4;
      const start=weeklyDay?entry.times?.[day-1]:'';
@@ -280,14 +303,14 @@ globalThis.PTBoard=(()=>{
      const time=redashWeek?scheduledStarts.join(' / '):lms?[...lms].sort().join(' / '):recorded||weekly;
      const timeSource=redashWeek?scheduledSource:lms||recorded&&sameDay?.timeSource==='lms-redash'?
        'LMS 정규시간':recorded?'코다 정규시간':weekly?'정규 예정':'';
-     const captureMissing=missing(latest||{},capturesByRecord.get(latest?.id)||[]).length;
+     const captureMissing=pendingFeedback.filter(item=>!item.checkOnly).length;
      const noteKey=rosterNoteKey(entry);
      const legacyRecord=records.find(record=>Object.hasOwn(board.notes||{},record.id));
-     return {...entry,key:studentKey(entry),noteKey,time,timeSource,scheduledStarts,scheduledSource,attendanceTime:attendanceByStudent.get(entry)||'',onlyHellRoom:!!lms&&!time,risk,latest,captureMissing,feedbackItems,
+     return {...entry,key:studentKey(entry),noteKey,time,timeSource,scheduledStarts,scheduledSource,attendanceTime:attendanceByStudent.get(entry)||'',onlyHellRoom:!!lms&&!time,risk,riskCases,riskHistory:cases,latest,captureMissing,feedbackItems,
        trait:records.find(record=>present(record.trait))?.trait||'',
        request:records.find(record=>present(record.request))?.request||'',
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {reviewedCaptures,remainingWork,kinds,captureKinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups,expiryDays,feedbackReadKey};
+ return {reviewedCaptures,remainingWork,riskCase,kinds,captureKinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups,expiryDays,feedbackReadKey};
 })();
