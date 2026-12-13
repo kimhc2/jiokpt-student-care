@@ -45,8 +45,6 @@ function renderWorkspaceAccess(admin){
   if($('#workspace-account').parentElement!==accountLayout)accountLayout.append($('#workspace-account'));
   const name=teacherContext(), myWork=$('#my-work-open');
   myWork.hidden=admin||!name;
-  $('#class-push').hidden=admin||!own||!name||!board.classPushPublicKey||!board.lessonMonitorEnabled||
-    !globalThis.PushManager||!globalThis.Notification;
   myWork.textContent=name?'남은 일 '+logic.remainingWork(board,{teacher:name,date:todayInKorea()}).length+'건':'남은 일';
   $('#roster-search').placeholder=own?'학생 이름':'이름 또는 담당 선생님';
   $('#roster-search').setAttribute('aria-label',own?'학생 이름 검색':'이름 또는 담당 선생님 검색');
@@ -461,7 +459,7 @@ function fillIntegration(){const s=integrationStatus[$('#integration-kind').valu
 $('#integration-open').addEventListener('click',()=>{adminSection='overview';openAdmin();});$('#teacher-workspace').addEventListener('click',()=>{inspectedTeacher='';lessonConsoleRoute='';view='schedule';render();});$('#integration-close').addEventListener('click',()=>$('#integration-dialog').close());$('#integration-kind').addEventListener('change',fillIntegration);
 async function saveIntegration(fresh){const kind=$('#integration-kind').value;let input;try{input={queryUrl:$('#query-url').value,apiKey:$('#query-key').value,keyType:$('#query-key-type').value,userApiKey:$('#query-user-key').value,clearUserKey:$('#query-clear-user-key').checked,autoRefresh:$('#query-auto').checked,intervalMinutes:Number($('#query-interval').value),mapping:JSON.parse($('#query-mapping').value||'{}'),parameters:JSON.parse($('#query-parameters').value||'{}'),activeValue:$('#query-active').value};}catch{return toast('열 연결·파라미터 JSON을 확인해 주세요.');}const buttons=[...$('#integration-form').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{$('#integration-state').textContent='연결 저장 중…';integrationStatus=await post('/api/integrations/'+kind,input);$('#query-key').value='';$('#query-user-key').value='';$('#integration-dialog').close();selectedSource=kind;await refreshSource(kind,fresh);}catch(e){$('#query-key').value='';$('#query-user-key').value='';$('#integration-state').textContent=e.message;}finally{buttons.forEach(b=>b.disabled=false);}}
 $('#integration-form').addEventListener('submit',e=>{e.preventDefault();saveIntegration(true);});$('#query-cache').addEventListener('click',()=>saveIntegration(false));
-async function start(){try{try{const p=JSON.parse(localStorage.getItem('pt-view')||'{}');teacher=p.teacher||teacher;date=p.date||date;}catch{}const startup=await api('/api/bootstrap');const initialBoard=startup.board;const {board:unused,...settings}=startup;config=settings;if(!config.user)return showLogin();if(!config.admin&&view==='admin')view='schedule';$('#login').hidden=true;$('#app').hidden=false;$('#mode').textContent=config.preview?'이 컴퓨터 미리보기':'회사 계정으로 이용 중';$('#account').textContent=config.user.name;$('#logout').hidden=config.preview;$('#integration-open').hidden=!config.admin;$('#refresh').textContent=config.admin&&globalThis.PTSheets?'Redash 최신화':'자료 새로고침';$('#refresh-progress').textContent='';if(initialBoard){board=initialBoard;if(!teacher)teacher=board.preferredTeacher||'';render();}else await loadBoard();$('#startup').hidden=true;if(!config.offline&&globalThis.navigator?.serviceWorker)navigator.serviceWorker.register('./sw.js').then(syncPushButton).catch(()=>{});startActivityUpdates();if(config.admin&&!config.offline)setTimeout(()=>updateIntegrationStatus(),0);const setup=new URLSearchParams(location.search).get('setup');if(config.admin&&!config.offline&&['payments','lms'].includes(setup)){selectedSource=setup;adminSection='data';await openAdmin();$('#integration-kind').value=setup;fillIntegration();$('#integration-dialog').showModal();}}catch(e){$('#startup').hidden=true;$('#login').hidden=false;$('#login-message').textContent='화면을 불러오지 못했습니다. 서버 연결을 확인해 주세요.';}}
+async function start(){try{try{const p=JSON.parse(localStorage.getItem('pt-view')||'{}');teacher=p.teacher||teacher;date=p.date||date;}catch{}const startup=await api('/api/bootstrap');const initialBoard=startup.board;const {board:unused,...settings}=startup;config=settings;if(!config.user)return showLogin();if(!config.admin&&view==='admin')view='schedule';$('#login').hidden=true;$('#app').hidden=false;$('#mode').textContent=config.preview?'이 컴퓨터 미리보기':'회사 계정으로 이용 중';$('#account').textContent=config.user.name;$('#logout').hidden=config.preview;$('#integration-open').hidden=!config.admin;$('#refresh').textContent=config.admin&&globalThis.PTSheets?'Redash 최신화':'자료 새로고침';$('#refresh-progress').textContent='';if(initialBoard){board=initialBoard;if(!teacher)teacher=board.preferredTeacher||'';render();}else await loadBoard();$('#startup').hidden=true;if(!config.offline&&globalThis.navigator?.serviceWorker)navigator.serviceWorker.register('./sw.js').catch(()=>{});if(config.admin&&!config.offline)setTimeout(()=>updateIntegrationStatus(),0);const setup=new URLSearchParams(location.search).get('setup');if(config.admin&&!config.offline&&['payments','lms'].includes(setup)){selectedSource=setup;adminSection='data';await openAdmin();$('#integration-kind').value=setup;fillIntegration();$('#integration-dialog').showModal();}}catch(e){$('#startup').hidden=true;$('#login').hidden=false;$('#login-message').textContent='화면을 불러오지 못했습니다. 서버 연결을 확인해 주세요.';}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;const state=sortState[b.dataset.sort];state.direction=state.key===b.dataset.key&&state.direction==='asc'?'desc':'asc';state.key=b.dataset.key;render();});
 $('#admin-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-admin]');if(b){adminSection=b.dataset.admin;$('#admin-user-key').value='';renderDashboard();}});
 $('#admin-date').addEventListener('change',()=>{adminDate=$('#admin-date').value;renderDashboard();});
@@ -604,8 +602,6 @@ function renderRoster(){
   $('#roster-source').textContent=`${source} · ${scheduled?'요일별 정규 시간표 · 날짜별 LMS 예정 시간이 있으면 우선 표시':'정규반 LMS 출석 기록만 집계'}`;
   $('#roster-scroll').hidden=scheduled;
   $('#lesson-split').hidden=view!=='schedule';
-  $('#live-class-status').hidden=view!=='schedule';
-  if(view==='schedule')renderLiveClassStatus(scoped);
   $('#lesson-other').hidden=view!=='prepare'&&view!=='review';
   $('#my-work-panel').hidden=view!=='review';
   if(scheduled){
@@ -652,7 +648,7 @@ function openRosterDetail(row){
     ['이탈 위험신호',risk?.signals?.filter(Boolean).join(' · ')],
     ['기존 수업 메모',row.legacyNote&&row.legacyNoteDate+' · '+row.legacyNote],
   ];
-  $('#roster-detail-fields').innerHTML=`<dl class="roster-detail-fields">${entries.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${rosterText(value)}</dd></div>`).join('')}</dl>${studentScheduleExtras(row)}${calendar?`<a class="button roster-lms" href="${calendar}" target="_blank" rel="noopener noreferrer">LMS 일정 · 피드 열기 ↗</a>`:''}
+  $('#roster-detail-fields').innerHTML=`<dl class="roster-detail-fields">${entries.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${rosterText(value)}</dd></div>`).join('')}</dl>${studentExamSchedule(row)}${calendar?`<a class="button roster-lms" href="${calendar}" target="_blank" rel="noopener noreferrer">LMS 일정 · 피드 열기 ↗</a>`:''}
     ${logic.kinds(latest||{}).length?'<button type="button" class="button" data-roster-captures>수행 캡처 관리</button>':''}`;
   const editor=$('#roster-note-form');
   editor.hidden=!row.noteKey||!(config.sheetMode||config.rosterPreview);
@@ -972,90 +968,12 @@ function lessonFeedbackCopy(item){
   return `<section class="lesson-feedback-copy"><div><h3>${kindNames[item.kind]} 피드백</h3><time datetime="${esc(item.record.date)}">${esc(item.record.date)}</time></div><p>${esc(item.text)}</p></section>`;
 }
 
-function studentActivity(row){
-  const studentId=String(row.studentId||'').trim().toLowerCase();
-  const now=Date.now();
-  return (board.lessonActivity||[]).filter(event=>event.kind==='absence'&&event.studentId===studentId&&event.teacher===row.teacher&&event.date<=rosterDate)
-    .map(event=>({...event,active:event.active&&event.warning&&event.date===rosterDate&&Date.parse(event.observedAt)>=now-150000&&Date.parse(event.endsAt)>now}))
-    .filter(event=>event.recordedAt||event.active)
-    .sort((a,b)=>String(b.since).localeCompare(String(a.since)));
-}
-function studentScheduleExtras(row){
-  const items=studentActivity(row);
+function studentExamSchedule(row){
   const id=String(row.studentId||'').trim().toLowerCase();
   const exams=id?(board.examSchedules||[]).filter(exam=>String(exam.studentId||'').trim().toLowerCase()===id
     &&/^\d{4}-\d{2}-\d{2}$/.test(exam.start||'')&&(exam.end||exam.start)>=rosterDate):[];
-  return `${items.length?`<section class="student-activity"><h3>수업 특이사항</h3><ul>${items.map(item=>`<li><strong class="${item.active?'state-urgent':''}">미접속</strong> <span>${esc(captureTime(item.since))}${item.active?'부터 계속 중':item.endedAt?'부터 · '+esc(captureTime(item.endedAt))+'에 해소':''}</span></li>`).join('')}</ul></section>`:''}
-    ${exams.length?`<section class="student-activity"><h3>학교 시험 일정</h3><ul>${exams.map(exam=>`<li><strong>${esc(exam.title||'학교 시험')}</strong> · ${esc(exam.start)}${exam.end&&exam.end!==exam.start?' ~ '+esc(exam.end):''}</li>`).join('')}</ul></section>`:''}`;
+  return exams.length?`<section class="student-activity"><h3>학교 시험 일정</h3><ul>${exams.map(exam=>`<li><strong>${esc(exam.title||'학교 시험')}</strong> · ${esc(exam.start)}${exam.end&&exam.end!==exam.start?' ~ '+esc(exam.end):''}</li>`).join('')}</ul></section>`:'';
 }
-let visibleActivityStudents=[];
-function renderLiveClassStatus(students){
-  visibleActivityStudents=students.filter(row=>studentActivity(row).some(item=>item.active));
-  const panel=$('#live-class-status');
-  panel.hidden=!visibleActivityStudents.length;
-  panel.innerHTML=visibleActivityStudents.map((row,index)=>`
-    <button class="button" type="button" data-activity-student="${index}"><strong>${esc(row.student)}</strong> 미접속</button>`).join('');
-}
-$('#live-class-status').addEventListener('click',event=>{
-  const button=event.target.closest('[data-activity-student]');
-  const row=button&&visibleActivityStudents[Number(button.dataset.activityStudent)];
-  if(row)openRosterDetail(row);
-});
-
-function pushPublicBytes(value){
-  const padded=value.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(value.length/4)*4,'=');
-  return Uint8Array.from(atob(padded),char=>char.charCodeAt(0));
-}
-async function currentPushSubscription(){
-  const registration=await navigator.serviceWorker.getRegistration();
-  return registration?registration.pushManager.getSubscription():null;
-}
-function syncPushButton(){
-  if($('#class-push').hidden)return;
-  void currentPushSubscription().then(sub=>{
-    $('#class-push').textContent=sub?'수업 알림 끄기':'수업 알림 켜기';
-  }).catch(()=>{});
-}
-$('#class-push').addEventListener('click',async()=>{
-  const button=$('#class-push');
-  button.disabled=true;
-  try{
-    const current=await currentPushSubscription();
-    if(current){
-      await post('/api/lesson-push',{endpoint:current.endpoint,active:false});
-      await current.unsubscribe();
-      toast('이 기기의 수업 알림을 껐습니다.');
-    }else{
-      const permission=await Notification.requestPermission();
-      if(permission!=='granted')throw Error('브라우저에서 알림을 허용해 주세요.');
-      const registration=await navigator.serviceWorker.ready;
-      const sub=await registration.pushManager.subscribe({
-        userVisibleOnly:true,applicationServerKey:pushPublicBytes(board.classPushPublicKey)
-      });
-      try{await post('/api/lesson-push',{endpoint:sub.endpoint,active:true});}
-      catch(error){await sub.unsubscribe();throw error;}
-      toast('이 기기에서 수업 알림을 받습니다.');
-    }
-  }catch(error){toast(error.message);}
-  finally{button.disabled=false;syncPushButton();}
-});
-
-let activityTimer,activityBusy=false;
-function startActivityUpdates(){
-  clearInterval(activityTimer);
-  if(!config.sheetMode||!board.lessonMonitorEnabled)return;
-  activityTimer=setInterval(async()=>{
-    if(activityBusy||document.hidden||$('#app').hidden)return;
-    activityBusy=true;
-    try{
-      const data=await api('/api/lesson-activity');
-      board.lessonActivity=data;
-      if(view==='schedule'&&!document.querySelector('dialog[open]'))renderRoster();
-    }catch{}
-    finally{activityBusy=false;}
-  },45000);
-}
-
 function renderLessonStudent(){
   const row=rosterSelection.find(student=>student.key===lessonStudentKey&&student.scheduledStart===lessonStudentStart);
   const host=$('#lesson-capture-host');
@@ -1075,7 +993,7 @@ function renderLessonStudent(){
   $('#lesson-student-copy').innerHTML=`
     <div class="lesson-student-heading"><div><h2>${esc(row.student)}</h2><p>${esc([row.teacher,row.grade,row.scheduledStart+' 시작'].filter(Boolean).join(' · '))}</p></div>${lessonStatus(row,{showEmpty:true})}</div>
     ${studentContext.length||risk?`<div class="lesson-student-context">${studentContext.map(([label,value])=>`<p><strong>${label}</strong> ${esc(value)}</p>`).join('')}${risk?`<p><strong>이탈 위험신호</strong> ${esc(risk)}</p>`:''}</div>`:''}
-    ${studentScheduleExtras(row)}
+    ${studentExamSchedule(row)}
     ${items.length?`${choices?`<div class="lesson-feedback-options" aria-label="피드백 선택">${choices}</div>`:''}${lessonFeedbackCopy(selected)}`:'<p class="lesson-empty">이 학생에게 등록된 피드백이 없습니다.</p>'}
     ${note?`<details class="lesson-context"><summary>기존 수업 메모</summary><p>${esc(note)}</p></details>`:''}`;
   host.hidden=!selected;
@@ -1095,8 +1013,7 @@ function renderLessonSplit(groups){
   $('#lesson-student-list').innerHTML=groups.map(group=>`<section class="lesson-slot-group"><h3>${group.slot}<span>${group.students.length}명</span></h3>${group.students.map(row=>{
     const active=row===selected;
     const attendance=row.attendanceTime?'출석 '+row.attendanceTime:'';
-    const alert=studentActivity(row).find(item=>item.active);
-    return `<button type="button" class="lesson-student-select" data-lesson-student="${index++}" aria-pressed="${active}"><span><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,attendance].filter(Boolean).join(' · '))}</small></span>${alert?`<span class="lesson-status urgent">미접속</span>`:lessonStatus(row)}</button>`;
+    return `<button type="button" class="lesson-student-select" data-lesson-student="${index++}" aria-pressed="${active}"><span><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,attendance].filter(Boolean).join(' · '))}</small></span>${lessonStatus(row)}</button>`;
   }).join('')}</section>`).join('')||'<p class="lesson-empty">조건에 맞는 수업이 없습니다.</p>';
   renderLessonStudent();
 }
@@ -1176,7 +1093,7 @@ function renderLessonOther(groups){
       const detail=review?relevant.map(item=>`<div class="review-item"><span><strong>${esc(item.record.date.slice(5))} · ${kindNames[item.kind]}</strong><br>${esc(item.text)}</span><span class="lesson-status ${item.captures.length?'done':'pending'}">${item.captures.length?'캡처 '+item.captures.length+'장':'미등록'}</span><button class="button" type="button" data-review-student="${position}" data-review-feedback="${row.feedbackItems.indexOf(item)}" aria-label="${esc(row.student)} ${kindNames[item.kind]} 캡처 확인">확인</button></div>`).join('')
         :[row.trait,row.request].filter(Boolean).map(value=>`<p>${esc(value)}</p>`).join('');
       const action=!review&&calendar?`<a class="button roster-lms" href="${calendar}" target="_blank" rel="noopener noreferrer">LMS 일정·피드 ↗</a>`:'';
-      return `<article class="lesson-other-row${review?' review-row':''}"><div><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,row.teacher].filter(Boolean).join(' · '))}</small></div><div>${detail}${!review?studentScheduleExtras(row):''}</div>${action}</article>`;
+      return `<article class="lesson-other-row${review?' review-row':''}"><div><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,row.teacher].filter(Boolean).join(' · '))}</small></div><div>${detail}${!review?studentExamSchedule(row):''}</div>${action}</article>`;
     }).join('');
     return body?`<section class="lesson-slot-group"><h3>${group.slot}</h3>${body}</section>`:'';
   }).join('');

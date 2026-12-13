@@ -445,11 +445,5 @@
 .student-activity h3 { margin:0; font-size:13px; }
 .student-activity ul { margin:3px 0; padding-left:18px; }
 .student-activity li { padding:2px 0; }
-.state-urgent,.lesson-status.urgent { color:#9c2121; }
-.lesson-status.urgent { background:#ffedee; }
 @media(max-width:600px){ .work-item { grid-template-columns:1fr; gap:4px; } .work-item .button { justify-self:start; } }
 
-#class-push { margin:0 5px 6px 0; }
-.live-class-status { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-.live-class-status[hidden] { display:none; }
-.live-class-status .button { color:#9c2121; background:#ffedee; border-color:#f4cdcf; }
