@@ -1,10 +1,19 @@
 'use strict';
 globalThis.PTBoard=(()=>{
  const present=v=>typeof v==='string'&&v.trim()!==''&&v.trim()!=='-';
- const feedbackText=(row,kind)=>kind==='class'?(row.issues||[]).filter(present).join(' · '):row[kind];
- const kinds=row=>['pre','first','class','request'].filter(k=>present(feedbackText(row,k)));
- const missing=(row,captures=[])=>kinds(row).filter(k=>!captures.some(c=>c.record===row.id&&c.kind===k));
+ const gapIssue=value=>present(value)&&value.trim()==='공백';
+ function feedbackText(row,kind){
+   const issues=row.issues||[];
+   if(kind==='gap')return issues.some(gapIssue)?'수업 중 공백에 신경 써 주세요':'';
+   if(kind==='class')return issues.filter(value=>present(value)&&!gapIssue(value)).join(' · ');
+   return row[kind];
+ }
+ const kinds=row=>['pre','first','class','gap','request'].filter(kind=>present(feedbackText(row,kind)));
+ const captureKinds=row=>kinds(row).filter(kind=>kind!=='gap');
+ const missing=(row,captures=[])=>captureKinds(row).filter(k=>!captures.some(c=>c.record===row.id&&c.kind===k));
  const actionKey=(record,kind)=>JSON.stringify([record,kind]);
+ const feedbackReadKey=(record,kind)=>JSON.stringify([record,kind,'read']);
+ const feedbackDone=(id,kind,captured,taskDone)=>kind==='gap'?taskDone?.[id]?.status==='done':captured.has(id);
  function reviewedCaptures(captures=[],reviews={}){
    const revised=new Map();
    for(const capture of captures){
@@ -29,10 +38,10 @@ globalThis.PTBoard=(()=>{
    for(const row of rows){
      if(!row.id||!row.student||!row.teacher||(teacher&&row.teacher!==teacher)||(date&&row.date>date))continue;
      for(const kind of kinds(row)){
-       const id=actionKey(row.id,kind),done=complete.has(id);
+       const id=actionKey(row.id,kind),done=feedbackDone(id,kind,complete,board.taskDone);
        if(!done||includeDone){
          const revision=revised.get(id);
-         result.set(id,{id,record:row.id,kind,student:row.student,studentId:row.studentId,teacher:row.teacher,date:row.date,
+         result.set(id,{id,record:row.id,kind,checkOnly:kind==='gap',student:row.student,studentId:row.studentId,teacher:row.teacher,date:row.date,
            detail:feedbackText(row,kind),done,revision:!done&&revision?board.captureReviews[revision.id]:null});
        }
      }
@@ -49,7 +58,7 @@ globalThis.PTBoard=(()=>{
  const riskFor=(row,risks=[])=>risks.filter(r=>(row.studentId&&r.studentId?r.studentId===row.studentId:r.teacher===row.teacher&&r.student===row.student)&&(!r.date||r.date<=row.date)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
  const compare=(a,b)=>typeof a==='number'&&typeof b==='number'?a-b:String(a??'').localeCompare(String(b??''),'ko',{numeric:true});
  function sorted(rows,key,direction='asc',value=(r,k)=>r[k]){return rows.map((r,i)=>({r,i})).sort((a,b)=>{const av=value(a.r,key),bv=value(b.r,key);const empty=x=>x===null||x===undefined||x==='';if(empty(av)||empty(bv))return empty(av)&&empty(bv)?a.i-b.i:empty(av)?1:-1;return compare(av,bv)*(direction==='desc'?-1:1)||a.i-b.i;}).map(x=>x.r);}
- function metrics(rows,captures=[]){
+ function metrics(rows,captures=[],taskDone={}){
    const itemKey=(record,kind)=>JSON.stringify([record,kind]);
    const completed=new Set(captures.map(capture=>itemKey(capture.record,capture.kind)));
    const seen=new Set(), byTeacher=new Map();
@@ -65,7 +74,7 @@ globalThis.PTBoard=(()=>{
        if(seen.has(item))continue;
        seen.add(item);
        group.total++;
-       if(completed.has(item))group.done++;
+       if(feedbackDone(item,kind,completed,taskDone))group.done++;
        else student.pending.push({record:row.id,kind,date:row.date,text:feedbackText(row,kind)});
      }
    }
@@ -243,7 +252,11 @@ globalThis.PTBoard=(()=>{
        for(const kind of kinds(record)){
          if(newestByKind.has(kind))continue;
          const captures=(capturesByRecord.get(record.id)||[]).filter(item=>item.kind===kind);
-         newestByKind.set(kind,{record,kind,text:feedbackText(record,kind),captures});
+         const id=actionKey(record.id,kind),checkOnly=kind==='gap';
+         const done=checkOnly?board.taskDone?.[id]?.status==='done':captures.length>0;
+         const readId=feedbackReadKey(record.id,kind);
+         const acknowledged=board.taskDone?.[readId]?.status==='done';
+         newestByKind.set(kind,{id,readId,record,kind,text:feedbackText(record,kind),captures,checkOnly,done,acknowledged});
        }
      }
      const feedbackItems=[...newestByKind.values()];
@@ -276,5 +289,5 @@ globalThis.PTBoard=(()=>{
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {reviewedCaptures,remainingWork,kinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups,expiryDays};
+ return {reviewedCaptures,remainingWork,kinds,captureKinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups,expiryDays,feedbackReadKey};
 })();

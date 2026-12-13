@@ -36,12 +36,16 @@ function scopeBoard(data,siteSettings){
     roster:data.roster&&{...data.roster,students:data.roster.students.filter(row=>isOwn({teacher:row[2]}))},
     contracts:data.contracts.filter(isOwn), rows, activeRows, risk,
     lmsRegularWeek:data.lmsRegularWeek.filter(([id])=>studentIds.has(id)),
+    firstLessonContacts:select(data.firstLessonContacts,studentIds),
     lmsRows:data.lmsRows.filter(row=>studentIds.has(String(row.studentId).trim().toLowerCase())),
     notes:select(data.notes,noteIds),riskResponses:select(data.riskResponses,riskIds),
     captures:data.captures.filter(row=>recordIds.has(row.record)),
     captureReviews:select(data.captureReviews,new Set(data.captures.filter(row=>recordIds.has(row.record)).map(row=>row.id))),
     lessonTasks:data.lessonTasks.filter(row=>isOwn(row)&&studentIds.has(String(row.studentId).trim().toLowerCase())),
-    taskDone:select(data.taskDone,new Set(data.lessonTasks.filter(isOwn).map(row=>row.id))),
+    taskDone:select(data.taskDone,new Set([
+      ...data.lessonTasks.filter(isOwn).map(row=>row.id),
+      ...rows.flatMap(row=>[JSON.stringify([row.id,'gap']),...PTBoard.captureKinds(row).map(kind=>PTBoard.feedbackReadKey(row.id,kind))]),
+    ])),
     examSchedules:data.examSchedules.filter(row=>studentIds.has(String(row.studentId).trim().toLowerCase())),
     feedRequirements:Object.fromEntries(Object.entries(data.feedRequirements).map(([day,items])=>[day,select(items,studentIds)])),
     counts:{},
@@ -110,7 +114,7 @@ function readSettingList(key){
     return Array.isArray(items)?items:[];
   });
 }
-const isWorkSetting=key=>typeof key==='string'&&(key.startsWith('captureReview:')||key.startsWith('lessonTask:')||key==='consoleLessonTasks'||key.startsWith('consoleLessonTasks:'));
+const isWorkSetting=key=>typeof key==='string'&&(key.startsWith('captureReview:')||key.startsWith('lessonTask:')||key==='consoleLessonTasks'||key.startsWith('consoleLessonTasks:')||key==='codaFirstLessonContacts'||key==='codaFirstLessonStatus');
 let workWrites=0,workVersion=0;
 async function writeWork(action){
   workWrites++;
@@ -136,7 +140,7 @@ async function readWork(){
     ...rows(settings.values).filter(row=>isWorkSetting(row.key)),
   ];
   const data=board();
-  return {captures:data.captures,captureReviews:data.captureReviews,lessonTasks:data.lessonTasks,taskDone:data.taskDone};
+  return {captures:data.captures,captureReviews:data.captureReviews,lessonTasks:data.lessonTasks,taskDone:data.taskDone,firstLessonContacts:data.firstLessonContacts,codaFirstLessonStatus:data.codaFirstLessonStatus};
 }
 async function saveLessonAction(path,input){
   const data=board();
@@ -148,8 +152,16 @@ async function saveLessonAction(path,input){
     key='captureReview:'+input.id;
     value={status:input.status,note:String(input.note||'').trim().slice(0,500),at};
   }else{
-    const task=PTBoard.remainingWork(data,{teacher:scopedTeacher,includeDone:true}).find(row=>!row.record&&row.id===input.id);
-    if(isAdmin()||!scopedTeacher||!task||!['done','open'].includes(input.status))throw Error('담당 학생의 남은 일만 처리할 수 있습니다.');
+    const task=PTBoard.remainingWork(data,{teacher:scopedTeacher,includeDone:true}).find(row=>(!row.record||row.checkOnly)&&row.id===input.id);
+    let feedback=false;
+    try{
+      const parts=JSON.parse(input.id);
+      if(Array.isArray(parts)&&parts.length===3&&parts[2]==='read'){
+        const [id,kind]=parts;
+        feedback=data.rows.some(row=>row.id===id&&row.teacher===scopedTeacher&&PTBoard.captureKinds(row).includes(kind));
+      }
+    }catch{}
+    if(isAdmin()||!scopedTeacher||!(task||feedback)||!['done','open'].includes(input.status))throw Error('담당 학생의 남은 일만 처리할 수 있습니다.');
     key='lessonTask:'+input.id;
     value={status:input.status,at};
   }
@@ -161,7 +173,7 @@ async function saveLessonAction(path,input){
 function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),contracts:parse(r.contracts,[])});const s=settings();return scopeBoard({
   captureReviews:savedActions('captureReview:'),taskDone:savedActions('lessonTask:'),
   lessonTasks:readSettingList('consoleLessonTasks'),
-  examSchedules:readSettingList('lmsExamSchedules'),feedRequirements:parse(s.feedRequirements,{})||{},roster:currentRoster(),contracts:db['계약원본'].map(({studentId,student,teacher,stage,active,product,start,end})=>({studentId,student,teacher,stage,active,product,start,end})),lmsRegularWeek:parse(s.lmsRegularWeek,[]),lmsRows:db['LMS원본'].map(({studentId,date,time,attendanceTime,classLabel,groupName,title,type})=>({studentId,date,time,attendanceTime,classLabel,groupName,title,type})),rows:db['학생참고'].map(decode),activeRows:db['관리진행'].map(decode),risk:db['이탈위험'].map(decode),dates:parse(s.dates,[]),sources:parse(s.sources,{}),counts:parse(s.counts,{}),notes:Object.fromEntries(db['선생님메모'].map(r=>[r.record,r.text])),riskResponses:Object.fromEntries(db['선제대응'].map(r=>[r.record,r.text])),captures:db['수행캡처'].map(r=>({...r,chunks:Number(r.chunks)})).reverse()},s);}
+  examSchedules:readSettingList('lmsExamSchedules'),feedRequirements:parse(s.feedRequirements,{})||{},roster:currentRoster(),contracts:db['계약원본'].map(({studentId,student,teacher,stage,active,product,start,end})=>({studentId,student,teacher,stage,active,product,start,end})),lmsRegularWeek:parse(s.lmsRegularWeek,[]),firstLessonContacts:parse(s.codaFirstLessonContacts,{})||{},codaFirstLessonStatus:parse(s.codaFirstLessonStatus,{}),lmsRows:db['LMS원본'].map(({studentId,date,time,attendanceTime,classLabel,groupName,title,type})=>({studentId,date,time,attendanceTime,classLabel,groupName,title,type})),rows:db['학생참고'].map(decode),activeRows:db['관리진행'].map(decode),risk:db['이탈위험'].map(decode),dates:parse(s.dates,[]),sources:parse(s.sources,{}),counts:parse(s.counts,{}),notes:Object.fromEntries(db['선생님메모'].map(r=>[r.record,r.text])),riskResponses:Object.fromEntries(db['선제대응'].map(r=>[r.record,r.text])),captures:db['수행캡처'].map(r=>({...r,chunks:Number(r.chunks)})).reverse()},s);}
 const cachedImport=r=>r?.keyType==='script-user'&&!!r.queryUrl;
 function status(){return Object.fromEntries(db['연결설정'].map(r=>[r.kind,{...r,apiKey:undefined,userApiKey:undefined,configured:!!r.apiKey||cachedImport(r),cacheOnly:cachedImport(r),hasUserKey:!!r.userApiKey,autoRefresh:bool(r.autoRefresh),intervalMinutes:Number(r.intervalMinutes)||30,mapping:parse(r.mapping,{}),parameters:parse(r.parameters,{}),lastRows:r.lastRows===''?null:Number(r.lastRows),running:['queued','requesting','running','fetching','importing','retrying-user-key'].includes(r.phase),requiresUserKey:r.phase==='user-key-required'}]));}
 async function append(table,values){return (await google(url('/values/'+encodeURIComponent("'"+table+"'!B6")+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({values})})).json();}

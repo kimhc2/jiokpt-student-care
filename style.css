@@ -186,6 +186,21 @@
   font-size:11px;
   font-variant-numeric:tabular-nums;
 }
+.lesson-feedback-check {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:fit-content;
+  margin:4px 0 12px;
+  padding:8px 10px;
+  border:1px solid #d5def0;
+  border-radius:6px;
+  color:#22364e;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+.lesson-feedback-check input { width:16px; height:16px; accent-color:#425bc0; }
 .lesson-student-select .lesson-access-expiry {
   color:#465977;
 }
@@ -193,6 +208,9 @@
 .lesson-access-expiry[data-days-left="1"],
 .lesson-access-expiry[data-days-left="2"],
 .lesson-access-expiry[data-days-left="3"] { color:#8b3d13; font-weight:600; }
+.lesson-student-select .first-lesson-contact { font-weight:700; }
+.lesson-student-select .first-lesson-contact.due { color:#a2262d; }
+.lesson-student-select .first-lesson-contact.done { color:#1b6e43; }
 .lesson-status {
   display:inline-block;
   flex-shrink:0;
