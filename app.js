@@ -972,11 +972,10 @@ function lessonFeedbackCopy(item){
   return `<section class="lesson-feedback-copy"><div><h3>${kindNames[item.kind]} 피드백</h3><time datetime="${esc(item.record.date)}">${esc(item.record.date)}</time></div><p>${esc(item.text)}</p></section>`;
 }
 
-const activityTitles={absence:'미접속',focus:'지옥방 포커스 아웃'};
 function studentActivity(row){
   const studentId=String(row.studentId||'').trim().toLowerCase();
   const now=Date.now();
-  return (board.lessonActivity||[]).filter(event=>event.studentId===studentId&&event.teacher===row.teacher&&event.date<=rosterDate)
+  return (board.lessonActivity||[]).filter(event=>event.kind==='absence'&&event.studentId===studentId&&event.teacher===row.teacher&&event.date<=rosterDate)
     .map(event=>({...event,active:event.active&&event.warning&&event.date===rosterDate&&Date.parse(event.observedAt)>=now-150000&&Date.parse(event.endsAt)>now}))
     .filter(event=>event.recordedAt||event.active)
     .sort((a,b)=>String(b.since).localeCompare(String(a.since)));
@@ -986,7 +985,7 @@ function studentScheduleExtras(row){
   const id=String(row.studentId||'').trim().toLowerCase();
   const exams=id?(board.examSchedules||[]).filter(exam=>String(exam.studentId||'').trim().toLowerCase()===id
     &&/^\d{4}-\d{2}-\d{2}$/.test(exam.start||'')&&(exam.end||exam.start)>=rosterDate):[];
-  return `${items.length?`<section class="student-activity"><h3>수업 특이사항</h3><ul>${items.map(item=>`<li><strong class="${item.active?'state-urgent':''}">${esc(activityTitles[item.kind]||'수업 상태')}</strong> <span>${esc(captureTime(item.since))}${item.active?'부터 계속 중':item.endedAt?'부터 · '+esc(captureTime(item.endedAt))+'에 해소':''}</span></li>`).join('')}</ul></section>`:''}
+  return `${items.length?`<section class="student-activity"><h3>수업 특이사항</h3><ul>${items.map(item=>`<li><strong class="${item.active?'state-urgent':''}">미접속</strong> <span>${esc(captureTime(item.since))}${item.active?'부터 계속 중':item.endedAt?'부터 · '+esc(captureTime(item.endedAt))+'에 해소':''}</span></li>`).join('')}</ul></section>`:''}
     ${exams.length?`<section class="student-activity"><h3>학교 시험 일정</h3><ul>${exams.map(exam=>`<li><strong>${esc(exam.title||'학교 시험')}</strong> · ${esc(exam.start)}${exam.end&&exam.end!==exam.start?' ~ '+esc(exam.end):''}</li>`).join('')}</ul></section>`:''}`;
 }
 let visibleActivityStudents=[];
@@ -994,10 +993,8 @@ function renderLiveClassStatus(students){
   visibleActivityStudents=students.filter(row=>studentActivity(row).some(item=>item.active));
   const panel=$('#live-class-status');
   panel.hidden=!visibleActivityStudents.length;
-  panel.innerHTML=visibleActivityStudents.map((row,index)=>{
-    const labels=[...new Set(studentActivity(row).filter(item=>item.active).map(item=>activityTitles[item.kind]))];
-    return `<button class="button" type="button" data-activity-student="${index}"><strong>${esc(row.student)}</strong> ${esc(labels.join(' · '))}</button>`;
-  }).join('');
+  panel.innerHTML=visibleActivityStudents.map((row,index)=>`
+    <button class="button" type="button" data-activity-student="${index}"><strong>${esc(row.student)}</strong> 미접속</button>`).join('');
 }
 $('#live-class-status').addEventListener('click',event=>{
   const button=event.target.closest('[data-activity-student]');
@@ -1099,7 +1096,7 @@ function renderLessonSplit(groups){
     const active=row===selected;
     const attendance=row.attendanceTime?'출석 '+row.attendanceTime:'';
     const alert=studentActivity(row).find(item=>item.active);
-    return `<button type="button" class="lesson-student-select" data-lesson-student="${index++}" aria-pressed="${active}"><span><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,attendance].filter(Boolean).join(' · '))}</small></span>${alert?`<span class="lesson-status urgent">${esc(activityTitles[alert.kind]||'수업 상태')}</span>`:lessonStatus(row)}</button>`;
+    return `<button type="button" class="lesson-student-select" data-lesson-student="${index++}" aria-pressed="${active}"><span><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,attendance].filter(Boolean).join(' · '))}</small></span>${alert?`<span class="lesson-status urgent">미접속</span>`:lessonStatus(row)}</button>`;
   }).join('')}</section>`).join('')||'<p class="lesson-empty">조건에 맞는 수업이 없습니다.</p>';
   renderLessonStudent();
 }
