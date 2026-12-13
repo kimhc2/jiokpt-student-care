@@ -538,7 +538,7 @@ globalThis.addEventListener?.('message',event=>{
 });
 
 let presetFeedSnapshot,presetFeedRequest,presetFeedError='',presetFeedSession=0;
-let presetFeedTeacher='',presetFeedGrade='',presetFeedEntries=[];
+let presetFeedTeacher=null,presetFeedGrade='',presetFeedEntries=[];
 const presetDateLabel=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',weekday:'short'});
 
 function presetFeedShift(date,days){
@@ -557,7 +557,7 @@ function clearPresetFeeds(){
   presetFeedRequest=null;
   presetFeedError='';
   presetFeedEntries=[];
-  presetFeedTeacher='';
+  presetFeedTeacher=null;
   presetFeedGrade='';
   $('#preset-feed-search').value='';
   $('#preset-feed-grid').replaceChildren();
@@ -628,6 +628,10 @@ function renderPresetFeeds(){
   const teacherSelect=$('#preset-feed-teacher'), gradeSelect=$('#preset-feed-grade');
   teacherSelect.innerHTML='<option value="">전체 선생님</option>'+names.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
   gradeSelect.innerHTML='<option value="">전체 학년</option>'+grades.map(grade=>`<option value="${esc(grade)}">${esc(grade)}</option>`).join('');
+  if(presetFeedTeacher===null){
+    const accountName=String(config.user?.name||'').trim();
+    presetFeedTeacher=[accountName,rosterTeacher].find(name=>names.includes(name))||'';
+  }
   teacherSelect.value=names.includes(presetFeedTeacher)?presetFeedTeacher:'';
   gradeSelect.value=grades.includes(presetFeedGrade)?presetFeedGrade:'';
   const term=$('#preset-feed-search').value.trim().toLocaleLowerCase('ko');
@@ -650,6 +654,17 @@ function renderPresetFeeds(){
   const selected=totals.get(rosterDate), fridayTotal=totals.get(friday);
   const wrongValue=!covered(friday)?'—':snapshot.source.hasWrongType?fridayTotal.wrong+'건':fridayTotal.wrong?fridayTotal.wrong+'건 확인':'확인 불가';
   const hasReservations=snapshot.source.hasReservationStatus;
+  const canCheckFriday=covered(friday)&&hasReservations&&snapshot.source.hasWrongType;
+  const missingFriday=new Map();
+  if(canCheckFriday&&teacherSelect.value){
+    for(const {id} of presetFeedEntries){
+      const counts=presetFeedCounts(indexByDay.get(friday).get(id)||[]);
+      const missing=[];
+      if(!counts.formative)missing.push('형성평가');
+      if(!counts.wrong)missing.push('오답');
+      if(missing.length)missingFriday.set(id,missing.join('·')+' 미세팅');
+    }
+  }
   const weekdayName=presetFeedDayLabel(rosterDate);
   const value=(day,count)=>covered(day)?count+'건':'—';
   metrics.innerHTML=[
@@ -661,20 +676,24 @@ function renderPresetFeeds(){
   ].map(([label,count])=>`<div><span>${esc(label)}</span><strong>${count}</strong></div>`).join('');
   status.textContent=presetFeedError?'조회 실패 · 마지막으로 가져온 결과를 표시합니다. '+presetFeedError:
     !covered(rosterDate)?'선택한 날짜는 가져온 조회 기간 밖입니다.':
-    hasReservations?'학습 예정일 기준입니다. 날짜 칸을 누르면 커리 제목과 예약 발송 시각을 볼 수 있습니다.':
+    hasReservations?(canCheckFriday
+      ?(teacherSelect.value?'주황색은 금요일 발송·예약 기록에서 비어 있는 항목입니다. 날짜 칸을 누르면 피드 상세를 볼 수 있습니다.':'선생님을 선택하면 담당 학생의 금요일 미세팅 항목이 주황색으로 표시됩니다.')
+      :'학습 예정일 기준입니다. 날짜 칸을 누르면 커리 제목과 예약 발송 시각을 볼 수 있습니다.'):
     '이전 조회분에는 예약 상태가 없습니다. 날짜 칸을 누르면 피드 제목을 볼 수 있습니다.';
   grid.innerHTML=`<table class="preset-feed-table"><thead><tr><th scope="col">학생 ${filtered.length}명</th>${days.map(day=>`<th scope="col" ${day===rosterDate?'class="current"':''}><button type="button" data-feed-date="${day}" aria-pressed="${day===rosterDate}">${presetFeedDayLabel(day)}</button></th>`).join('')}</tr></thead>
-    <tbody>${presetFeedEntries.map(({row,id},index)=>`<tr><th scope="row"><strong>${esc(row.student)}</strong><small>${esc([row.grade,row.teacher].filter(Boolean).join(' · '))}</small></th>
+    <tbody>${presetFeedEntries.map(({row,id},index)=>`<tr${missingFriday.has(id)?' class="preset-feed-needs-setup"':''}><th scope="row"><strong>${esc(row.student)}</strong><small>${esc([row.grade,row.teacher].filter(Boolean).join(' · '))}</small></th>
     ${days.map(day=>{
       if(!covered(day))return '<td class="preset-feed-muted">—</td>';
       const entries=indexByDay.get(day).get(id)||[];
       const counts=presetFeedCounts(entries);
       const scheduled=schedules.get(day).has(id);
-      return `<td class="${scheduled?'preset-feed-scheduled':''} ${day===rosterDate?'current':''}">
+      const warning=day===friday?missingFriday.get(id):'';
+      return `<td class="${scheduled?'preset-feed-scheduled':''} ${day===rosterDate?'current':''} ${warning?'preset-feed-missing':''}">
         ${entries.length?`<button type="button" class="preset-feed-cell" data-feed-student="${index}" data-feed-day="${day}" aria-label="${esc(row.student)} ${presetFeedDayLabel(day)} 피드 ${counts.all}건">
           <strong>${counts.all}건</strong><span class="preset-feed-kinds">${counts.regular?`<span class="regular">정규 ${counts.regular}</span>`:''}${counts.hell?`<span class="hell">지옥방 ${counts.hell}</span>`:''}</span>
           ${counts.reserved?`<small class="preset-feed-reserved">예약 ${counts.reserved}건</small>`:''}
           ${counts.formative||counts.wrong?`<small>${counts.formative?'형성평가 '+counts.formative:''}${counts.formative&&counts.wrong?' · ':''}${counts.wrong?'오답 '+counts.wrong:''}</small>`:''}</button>`:`<span class="preset-feed-muted">${scheduled?'조회 0건':'—'}</span>`}
+        ${warning?`<small class="preset-feed-warning">${esc(warning)}</small>`:''}
       </td>`;
     }).join('')}</tr>`).join('')||`<tr><td colspan="8" class="lesson-empty">조건에 맞는 학생이 없습니다.</td></tr>`}</tbody>
     <tfoot><tr><th scope="row">합계</th>${days.map(day=>`<td>${value(day,totals.get(day).all)}</td>`).join('')}</tr></tfoot></table>`;

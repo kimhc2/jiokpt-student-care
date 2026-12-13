@@ -410,3 +410,9 @@
 .preset-feed-cell .preset-feed-reserved { border-radius:3px; font-weight:700; }
 .preset-feed-kind.sent { color:#285643; background:#e6f4ec; }
 @media(max-width:760px) { .preset-feed-tools .roster-date-controls { flex-wrap:wrap; } }
+
+.preset-feed-table .preset-feed-needs-setup > th,
+.preset-feed-table .preset-feed-missing { background:#fff0df; }
+.preset-feed-table .preset-feed-needs-setup > th { border-left:3px solid #d37823; }
+.preset-feed-table .preset-feed-missing .preset-feed-cell { border-color:#e5b889; }
+.preset-feed-warning { display:block; margin-top:4px; color:#7c3b0c; font-size:11px; font-weight:700; }
