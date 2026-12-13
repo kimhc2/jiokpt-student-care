@@ -104,7 +104,7 @@ globalThis.PTBoard=(()=>{
 
  function rosterEntries(board){
    const entries=new Map();
-   if(board.roster?.students?.length){
+   if(board.roster?.students?.length||board.teacherForAccount!==undefined&&board.roster){
      for(const [studentId,student,teacher,grade,...times] of board.roster.students){
        const row={studentId,student,teacher,grade,times};
        entries.set(studentKey(row),row);
