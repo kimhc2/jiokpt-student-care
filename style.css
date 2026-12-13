@@ -241,6 +241,22 @@
 .lesson-feedback-origin { color:#50667e; font-size:11px; }
 .lesson-feedback-step p { margin:7px 0 0; color:#293d56; font-size:13px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
 .lesson-feedback-step p+p { margin-top:5px; }
+.evidence-observation + .evidence-observation { margin-top:12px; padding-top:11px; border-top:1px solid #e0e7f1; }
+.evidence-observation:first-of-type { margin-top:10px; }
+.evidence-observation header strong { font-size:13px; color:#304769; }
+.evidence-observation header span,.evidence-session { color:#566b82; font-size:12px; }
+.evidence-quote { margin:8px 0 5px; padding:7px 10px; border-left:3px solid #90a7c8; border-radius:0 5px 5px 0; background:#f5f8fc; }
+.evidence-quote figcaption { margin-bottom:4px; color:#516883; font-size:11px; font-weight:700; }
+.evidence-quote blockquote { margin:0; color:#31445a; font-size:12px; line-height:1.5; overflow-wrap:anywhere; white-space:pre-wrap; }
+.evidence-quote details { margin-top:5px; color:#365c88; font-size:12px; }
+.evidence-quote summary { cursor:pointer; }
+.evidence-link { display:inline-block; margin-top:4px; color:#315c9c; font-size:12px; text-underline-offset:2px; }
+.evidence-notes { margin:6px 0 0; padding-left:20px; color:#31445a; line-height:1.55; }
+.risk-evidence-list { display:grid; gap:8px; margin:9px 0; padding-left:18px; color:#8d2e39; font-size:13px; }
+.risk-option[aria-pressed="true"] { border-color:#bd6871; background:#fff2f4; color:#8d2e39; }
+#lesson-risk-reply:empty { display:none; }
+#lesson-risk-reply > .button { margin-top:9px; }
+#lesson-risk-reply .risk-work-form { padding-top:0; }
 .lesson-feedback-guidance { border-color:#cbd8ee; background:#f2f6fd; }
 #lesson-feedback-control:not(:empty) { margin:8px 0 0; }
 #lesson-action-step { margin-top:8px; }
@@ -472,16 +488,39 @@
 .admin-risk-row { display:grid; grid-template-columns:minmax(100px,18%) minmax(0,1fr) auto auto; align-items:center; gap:9px 12px; padding:10px 8px; border-top:1px solid #e0e7f3; }
 .admin-risk-row p,.admin-risk-row small { display:block; margin:3px 0; color:#536984; overflow-wrap:anywhere; }
 #risk-work-dialog,#written-feedback-dialog { width:min(680px,94vw); }
+#risk-work-dialog:has(.risk-admin-form) { width:min(1060px,94vw); }
+.risk-admin-layout { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:10px; align-items:start; }
+@media(max-width:760px){ .risk-admin-layout { grid-template-columns:minmax(0,1fr); } }
 #risk-work-body > *+* { margin-top:8px; }
 .risk-work-form { padding:10px 12px; border:1px solid #dfe6f2; border-radius:7px; }
 .lesson-feedback-step .risk-work-form { margin-top:9px; padding:8px 0 0; border:0; }
 .risk-work-form .field { margin-top:6px; }
 .risk-approval { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.risk-work-form h3 { margin:0 0 8px; color:#263e5b; font-size:15px; }
+.risk-source-prompt { padding:8px 10px; border-radius:6px; background:#eef4fb; color:#314962; font-size:13px; line-height:1.55; }
+.risk-work-form .field,#written-feedback-form .field,#capture-response-field { display:grid; gap:5px; }
+.risk-work-form textarea,#written-feedback-form textarea,#capture-response-field textarea {
+  box-sizing:border-box;
+  width:100%;
+  padding:8px 10px;
+  border:1px solid #bdc9dc;
+  border-radius:6px;
+  background:#fff;
+  color:#22364e;
+  font:inherit;
+  line-height:1.5;
+  resize:vertical;
+}
+.risk-form-actions { display:flex; align-items:center; justify-content:flex-end; gap:9px; }
+.risk-form-actions span:not(:empty) { color:#9a3037; }
+.admin-risk-evidence-summary { min-width:0; }
+.admin-risk-evidence-summary strong { color:#374e70; }
+#capture-response-field { margin:0 0 8px; }
 #risk-proof-image { display:block; max-width:100%; max-height:55dvh; object-fit:contain; margin:8px auto; }
 .risk-upload-button { margin-top:7px; }
 @media(max-width:650px){
   .admin-risk-row { grid-template-columns:1fr auto; }
-  .admin-risk-row p { grid-column:1 / -1; grid-row:2; }
+  .admin-risk-evidence-summary { grid-column:1 / -1; grid-row:2; }
 }
 .preset-feeds { padding:14px; color:#253951; }
 .preset-feed-heading,.preset-feed-tools,.preset-feed-kinds { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Osiuwelpyo+40zXTtv+8k7ngm+tqRsBQg2jgV5XnYuM=' https://accounts.google.com/gsi/client; connect-src 'self' https://sheets.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com chrome-extension://eniemhopphfblgfpbkaghdnldiejpkoj; img-src 'self' blob: data:; style-src 'self' 'sha256-M3nJkoVZCCdFW9zp0nfyCrVJ4rDbMa4CyXRUuBaFAS8=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지옥PT · 학생 관리</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#222d3b;background:#f5f6f8;font-size:13px;--muted:#7b8593;--line:#e5e8ed;--accent:#315ce4}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #315ce4;outline-offset:2px}[hidden]{display:none!important}button{background:white;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 10px}button:disabled{opacity:.45;cursor:default}#app{display:flex;min-height:100vh}aside{width:150px;flex-shrink:0;background:white;border-right:1px solid var(--line);padding:25px 13px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;padding:0 6px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}.brand-mark{display:inline-grid;place-items:center;width:31px;height:34px;background:#222d3b;color:white;font-size:13px;border-radius:7px;font-weight:800}.nav-label{margin:42px 11px 10px;color:#929aa7;font-size:10px;font-weight:700;letter-spacing:1px}nav{display:flex;flex-direction:column;gap:5px}nav button{border:0;text-align:left;padding:10px 12px;background:transparent;font-weight:600;color:#66717f;display:flex;justify-content:space-between;align-items:center}nav button.selected{background:#edf1ff;color:#315ce4}nav button span{font-size:10px;border-radius:4px;background:#f0f2f6;padding:2px 5px;color:#7c8696}nav button.selected span{background:#e0e8ff;color:#315ce4}.side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:13px;padding:10px 5px;color:#6d7787;font-size:11px}.side-bottom small{font-size:10px;overflow-wrap:anywhere;color:#929aa7}.text-button{border:0;padding:0;text-align:left;background:transparent;color:#7b8593;font-size:11px}main{min-width:0;flex:1;padding:28px 24px 20px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:10px}.eyebrow{color:#8a94a3;font-size:11px}h1{font-size:23px;letter-spacing:-.8px;margin:6px 0 0}h2{font-size:20px;letter-spacing:-.5px;margin:5px 0 0}.top-right{display:flex;align-items:center;gap:12px}.mode{font-size:10px;color:#87909e}.button{padding:8px 12px;font-size:12px;font-weight:600}.primary{background:var(--accent);border-color:var(--accent);color:white}.board{border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.date-controls{display:flex;gap:8px;align-items:center;white-space:nowrap}.date-controls button{border:0;padding:2px 5px;font-size:18px;color:#7f8998}.date-controls select{border:0;background:transparent;font-weight:700;color:#2f3948;padding:4px 1px;font-size:13px}.separator{width:1px;height:14px;background:var(--line);margin:0 3px}.quiet{color:var(--muted);font-size:12px}.search{border:1px solid var(--line);border-radius:6px;display:flex;gap:6px;align-items:center;padding:6px 9px;color:#8c96a5}.search input{border:0;outline:none;width:115px;font-size:12px}.table-scroll{overflow:auto;max-height:calc(100vh - 234px);min-height:300px}table{width:100%;min-width:1130px;table-layout:fixed;border-collapse:separate;border-spacing:0}.c-time{width:76px}.c-student{width:74px}.c-trait{width:158px}.c-request{width:135px}.c-pre,.c-first{width:141px}.c-issue{width:88px}.c-note{width:132px}.c-capture{width:94px}th{text-align:left;background:#f7f8fa;position:sticky;top:0;z-index:3;padding:11px 10px;font-size:11px;color:#7e8896;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:9px 10px;border-bottom:1px solid #eef0f4;vertical-align:middle;line-height:1.5;font-size:12px;white-space:pre-line;overflow-wrap:anywhere;background:white}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.time{font-size:11px;color:#7c8795;white-space:normal}.time small{font-size:10px;color:#9aa3ae}.student{font-weight:750;font-size:13px;color:#273241;white-space:nowrap}.dash{color:#b5bcc6}.request:not(.dash){color:#8a601d}.pill{display:inline-block;font-size:10px;background:#fff3de;color:#a17631;border-radius:4px;padding:1px 5px;white-space:nowrap;margin:2px 3px 2px 0}.note{width:100%;min-height:28px;height:28px;max-height:76px;resize:none;border:1px solid transparent;border-radius:5px;background:transparent;line-height:1.5;padding:4px;color:#465165;font-size:12px;display:block;overflow:auto}.note:hover{border-color:#e0e5ed}.note:focus{outline:1px solid #93aafd;border-color:#93aafd}.note::placeholder{color:#b3bbc6}.capture-button{font-size:11px;padding:5px 7px;border-color:#dfe5ef;background:white;color:#65738a;white-space:nowrap}.capture-button.has{color:#315ce4;background:#f1f4ff;border-color:#dbe4ff}.board-foot{display:flex;justify-content:space-between;padding:10px 15px;font-size:10px;color:#929ba8;border-top:1px solid var(--line);gap:10px}footer{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#9aa2ae;padding:13px 2px}.empty{padding:70px 15px;text-align:center;color:#8c96a3}dialog{border:1px solid var(--line);border-radius:14px;padding:0;width:600px;max-width:calc(100vw - 28px);max-height:90vh;box-shadow:0 20px 80px #1327482b}dialog::backdrop{background:#16233866}.dialog-top{display:flex;justify-content:space-between;padding:22px 25px 18px;border-bottom:1px solid var(--line)}.close{border:0;font-size:25px;color:#8b95a2;padding:0 4px}.dialog-body{padding:18px 25px 25px;max-height:72vh;overflow:auto}.field{display:block;font-size:12px;font-weight:600;margin-top:16px}.field input,.field select{width:100%;display:block;border:1px solid #dce2eb;border-radius:6px;padding:10px;background:white;margin-top:7px;color:#455367}.drop{border:1px dashed #bfcce6;border-radius:8px;background:#f8faff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:110px;margin-top:18px;padding:18px;cursor:pointer;color:#5272bd}.drop small{font-size:10px;color:#929daf;text-align:center}.drop.dragging{background:#edf2ff;outline:2px solid #aac0ff}.drop img{max-height:180px;max-width:100%;border-radius:5px}.capture-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:#8290a6}.history-heading{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:23px;padding-top:15px}.history-heading h3{font-size:12px}.history-heading a{font-size:10px;color:#657ca9}.capture-item{border:1px solid var(--line);border-radius:7px;padding:11px;margin:8px 0}.capture-item>div{display:flex;justify-content:space-between;font-size:10px;color:#8b96a7;gap:10px}.capture-item img{display:block;max-width:100%;max-height:260px;margin-top:10px;border-radius:4px}.capture-item p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}.small{font-size:10px;line-height:1.6}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#26364f;color:white;padding:11px 18px;border-radius:8px;box-shadow:0 5px 25px #22334425;font-size:12px;z-index:20}.login{min-height:100vh;display:grid;place-items:center}.login-box{background:white;border:1px solid var(--line);border-radius:14px;padding:38px;width:390px;max-width:90vw}.login-box h1{margin-top:22px}.login-box p{color:#8390a4;font-size:12px;line-height:1.7;margin:13px 0 20px}.login-box #login-message{font-size:11px;color:#a66c44}th:nth-child(1),td:nth-child(1){position:sticky;left:0;z-index:1}th:nth-child(2),td:nth-child(2){position:sticky;left:76px;z-index:1;border-right:1px solid var(--line)}th:nth-child(1),th:nth-child(2){z-index:4}@media(max-width:760px){#app{display:block}aside{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:14px;white-space:nowrap}.brand-mark{width:26px;height:28px;font-size:11px}.brand small,.nav-label,.side-bottom{display:none}nav{flex-direction:row;overflow:auto;gap:2px}nav button{white-space:nowrap;padding:7px 9px;font-size:11px;gap:5px}nav button span{display:none}main{padding:20px 12px}header{margin-bottom:17px}h1{font-size:21px}.mode{max-width:95px;text-align:right}.toolbar{padding:11px 10px;flex-wrap:wrap}.date-controls{gap:5px}.search{margin-left:auto}.search input{width:90px}.table-scroll{max-height:70vh}.board-foot,footer{flex-wrap:wrap}.dialog-body{padding:15px 18px}.dialog-top{padding:18px}}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IjyqoxIc2NNe8wvzVyNNXSA0da0F82sg6P7ancNB8PA=' https://accounts.google.com/gsi/client; connect-src 'self' https://sheets.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com chrome-extension://eniemhopphfblgfpbkaghdnldiejpkoj; img-src 'self' blob: data:; style-src 'self' 'sha256-uRaY860G+B6lozHvQ+n+D9RLaHZF51LW1r1hyYbUQnw=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지옥PT · 학생 관리</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#222d3b;background:#f5f6f8;font-size:13px;--muted:#7b8593;--line:#e5e8ed;--accent:#315ce4}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #315ce4;outline-offset:2px}[hidden]{display:none!important}button{background:white;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 10px}button:disabled{opacity:.45;cursor:default}#app{display:flex;min-height:100vh}aside{width:150px;flex-shrink:0;background:white;border-right:1px solid var(--line);padding:25px 13px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;padding:0 6px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}.brand-mark{display:inline-grid;place-items:center;width:31px;height:34px;background:#222d3b;color:white;font-size:13px;border-radius:7px;font-weight:800}.nav-label{margin:42px 11px 10px;color:#929aa7;font-size:10px;font-weight:700;letter-spacing:1px}nav{display:flex;flex-direction:column;gap:5px}nav button{border:0;text-align:left;padding:10px 12px;background:transparent;font-weight:600;color:#66717f;display:flex;justify-content:space-between;align-items:center}nav button.selected{background:#edf1ff;color:#315ce4}nav button span{font-size:10px;border-radius:4px;background:#f0f2f6;padding:2px 5px;color:#7c8696}nav button.selected span{background:#e0e8ff;color:#315ce4}.side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:13px;padding:10px 5px;color:#6d7787;font-size:11px}.side-bottom small{font-size:10px;overflow-wrap:anywhere;color:#929aa7}.text-button{border:0;padding:0;text-align:left;background:transparent;color:#7b8593;font-size:11px}main{min-width:0;flex:1;padding:28px 24px 20px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:10px}.eyebrow{color:#8a94a3;font-size:11px}h1{font-size:23px;letter-spacing:-.8px;margin:6px 0 0}h2{font-size:20px;letter-spacing:-.5px;margin:5px 0 0}.top-right{display:flex;align-items:center;gap:12px}.mode{font-size:10px;color:#87909e}.button{padding:8px 12px;font-size:12px;font-weight:600}.primary{background:var(--accent);border-color:var(--accent);color:white}.board{border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.date-controls{display:flex;gap:8px;align-items:center;white-space:nowrap}.date-controls button{border:0;padding:2px 5px;font-size:18px;color:#7f8998}.date-controls select{border:0;background:transparent;font-weight:700;color:#2f3948;padding:4px 1px;font-size:13px}.separator{width:1px;height:14px;background:var(--line);margin:0 3px}.quiet{color:var(--muted);font-size:12px}.search{border:1px solid var(--line);border-radius:6px;display:flex;gap:6px;align-items:center;padding:6px 9px;color:#8c96a5}.search input{border:0;outline:none;width:115px;font-size:12px}.table-scroll{overflow:auto;max-height:calc(100vh - 234px);min-height:300px}table{width:100%;min-width:1130px;table-layout:fixed;border-collapse:separate;border-spacing:0}.c-time{width:76px}.c-student{width:74px}.c-trait{width:158px}.c-request{width:135px}.c-pre,.c-first{width:141px}.c-issue{width:88px}.c-note{width:132px}.c-capture{width:94px}th{text-align:left;background:#f7f8fa;position:sticky;top:0;z-index:3;padding:11px 10px;font-size:11px;color:#7e8896;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:9px 10px;border-bottom:1px solid #eef0f4;vertical-align:middle;line-height:1.5;font-size:12px;white-space:pre-line;overflow-wrap:anywhere;background:white}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.time{font-size:11px;color:#7c8795;white-space:normal}.time small{font-size:10px;color:#9aa3ae}.student{font-weight:750;font-size:13px;color:#273241;white-space:nowrap}.dash{color:#b5bcc6}.request:not(.dash){color:#8a601d}.pill{display:inline-block;font-size:10px;background:#fff3de;color:#a17631;border-radius:4px;padding:1px 5px;white-space:nowrap;margin:2px 3px 2px 0}.note{width:100%;min-height:28px;height:28px;max-height:76px;resize:none;border:1px solid transparent;border-radius:5px;background:transparent;line-height:1.5;padding:4px;color:#465165;font-size:12px;display:block;overflow:auto}.note:hover{border-color:#e0e5ed}.note:focus{outline:1px solid #93aafd;border-color:#93aafd}.note::placeholder{color:#b3bbc6}.capture-button{font-size:11px;padding:5px 7px;border-color:#dfe5ef;background:white;color:#65738a;white-space:nowrap}.capture-button.has{color:#315ce4;background:#f1f4ff;border-color:#dbe4ff}.board-foot{display:flex;justify-content:space-between;padding:10px 15px;font-size:10px;color:#929ba8;border-top:1px solid var(--line);gap:10px}footer{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#9aa2ae;padding:13px 2px}.empty{padding:70px 15px;text-align:center;color:#8c96a3}dialog{border:1px solid var(--line);border-radius:14px;padding:0;width:600px;max-width:calc(100vw - 28px);max-height:90vh;box-shadow:0 20px 80px #1327482b}dialog::backdrop{background:#16233866}.dialog-top{display:flex;justify-content:space-between;padding:22px 25px 18px;border-bottom:1px solid var(--line)}.close{border:0;font-size:25px;color:#8b95a2;padding:0 4px}.dialog-body{padding:18px 25px 25px;max-height:72vh;overflow:auto}.field{display:block;font-size:12px;font-weight:600;margin-top:16px}.field input,.field select{width:100%;display:block;border:1px solid #dce2eb;border-radius:6px;padding:10px;background:white;margin-top:7px;color:#455367}.drop{border:1px dashed #bfcce6;border-radius:8px;background:#f8faff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:110px;margin-top:18px;padding:18px;cursor:pointer;color:#5272bd}.drop small{font-size:10px;color:#929daf;text-align:center}.drop.dragging{background:#edf2ff;outline:2px solid #aac0ff}.drop img{max-height:180px;max-width:100%;border-radius:5px}.capture-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:#8290a6}.history-heading{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:23px;padding-top:15px}.history-heading h3{font-size:12px}.history-heading a{font-size:10px;color:#657ca9}.capture-item{border:1px solid var(--line);border-radius:7px;padding:11px;margin:8px 0}.capture-item>div{display:flex;justify-content:space-between;font-size:10px;color:#8b96a7;gap:10px}.capture-item img{display:block;max-width:100%;max-height:260px;margin-top:10px;border-radius:4px}.capture-item p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}.small{font-size:10px;line-height:1.6}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#26364f;color:white;padding:11px 18px;border-radius:8px;box-shadow:0 5px 25px #22334425;font-size:12px;z-index:20}.login{min-height:100vh;display:grid;place-items:center}.login-box{background:white;border:1px solid var(--line);border-radius:14px;padding:38px;width:390px;max-width:90vw}.login-box h1{margin-top:22px}.login-box p{color:#8390a4;font-size:12px;line-height:1.7;margin:13px 0 20px}.login-box #login-message{font-size:11px;color:#a66c44}th:nth-child(1),td:nth-child(1){position:sticky;left:0;z-index:1}th:nth-child(2),td:nth-child(2){position:sticky;left:76px;z-index:1;border-right:1px solid var(--line)}th:nth-child(1),th:nth-child(2){z-index:4}@media(max-width:760px){#app{display:block}aside{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:14px;white-space:nowrap}.brand-mark{width:26px;height:28px;font-size:11px}.brand small,.nav-label,.side-bottom{display:none}nav{flex-direction:row;overflow:auto;gap:2px}nav button{white-space:nowrap;padding:7px 9px;font-size:11px;gap:5px}nav button span{display:none}main{padding:20px 12px}header{margin-bottom:17px}h1{font-size:21px}.mode{max-width:95px;text-align:right}.toolbar{padding:11px 10px;flex-wrap:wrap}.date-controls{gap:5px}.search{margin-left:auto}.search input{width:90px}.table-scroll{max-height:70vh}.board-foot,footer{flex-wrap:wrap}.dialog-body{padding:15px 18px}.dialog-top{padding:18px}}
 
 .view-tabs{display:flex;gap:6px;margin-bottom:8px}.view-tabs button{border:0;background:transparent;color:#7b8593;padding:8px 12px;font-weight:600}.view-tabs .selected{color:#315ce4;background:#eaf0ff}.source-status{font-size:11px;color:#8b95a5;line-height:1.6;margin:8px 0 14px}.mapping-details{margin-top:16px;font-size:11px;color:#788597}.mapping-details textarea{width:100%;border:1px solid #dce2eb;border-radius:6px;padding:8px;margin-top:7px;font:11px monospace}.risk-note{color:#7e899a;font-size:11px}.risk-signal{color:#a47629}.table-scroll:has(#risk-table:not([hidden])){max-height:calc(100vh - 300px)}#risk-table{min-width:1050px}#risk-table th:nth-child(1),#risk-table td:nth-child(1),#risk-table th:nth-child(2),#risk-table td:nth-child(2){position:static}#risk-table th:nth-child(1),#risk-table th:nth-child(2){position:sticky}#risk-table th:nth-child(7){width:28%}@media(max-width:760px){.view-tabs{overflow:auto;white-space:nowrap}.view-tabs button{font-size:11px;padding:8px}.source-status{font-size:10px}}
 
@@ -241,6 +241,22 @@
 .lesson-feedback-origin { color:#50667e; font-size:11px; }
 .lesson-feedback-step p { margin:7px 0 0; color:#293d56; font-size:13px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
 .lesson-feedback-step p+p { margin-top:5px; }
+.evidence-observation + .evidence-observation { margin-top:12px; padding-top:11px; border-top:1px solid #e0e7f1; }
+.evidence-observation:first-of-type { margin-top:10px; }
+.evidence-observation header strong { font-size:13px; color:#304769; }
+.evidence-observation header span,.evidence-session { color:#566b82; font-size:12px; }
+.evidence-quote { margin:8px 0 5px; padding:7px 10px; border-left:3px solid #90a7c8; border-radius:0 5px 5px 0; background:#f5f8fc; }
+.evidence-quote figcaption { margin-bottom:4px; color:#516883; font-size:11px; font-weight:700; }
+.evidence-quote blockquote { margin:0; color:#31445a; font-size:12px; line-height:1.5; overflow-wrap:anywhere; white-space:pre-wrap; }
+.evidence-quote details { margin-top:5px; color:#365c88; font-size:12px; }
+.evidence-quote summary { cursor:pointer; }
+.evidence-link { display:inline-block; margin-top:4px; color:#315c9c; font-size:12px; text-underline-offset:2px; }
+.evidence-notes { margin:6px 0 0; padding-left:20px; color:#31445a; line-height:1.55; }
+.risk-evidence-list { display:grid; gap:8px; margin:9px 0; padding-left:18px; color:#8d2e39; font-size:13px; }
+.risk-option[aria-pressed="true"] { border-color:#bd6871; background:#fff2f4; color:#8d2e39; }
+#lesson-risk-reply:empty { display:none; }
+#lesson-risk-reply > .button { margin-top:9px; }
+#lesson-risk-reply .risk-work-form { padding-top:0; }
 .lesson-feedback-guidance { border-color:#cbd8ee; background:#f2f6fd; }
 #lesson-feedback-control:not(:empty) { margin:8px 0 0; }
 #lesson-action-step { margin-top:8px; }
@@ -472,16 +488,39 @@
 .admin-risk-row { display:grid; grid-template-columns:minmax(100px,18%) minmax(0,1fr) auto auto; align-items:center; gap:9px 12px; padding:10px 8px; border-top:1px solid #e0e7f3; }
 .admin-risk-row p,.admin-risk-row small { display:block; margin:3px 0; color:#536984; overflow-wrap:anywhere; }
 #risk-work-dialog,#written-feedback-dialog { width:min(680px,94vw); }
+#risk-work-dialog:has(.risk-admin-form) { width:min(1060px,94vw); }
+.risk-admin-layout { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:10px; align-items:start; }
+@media(max-width:760px){ .risk-admin-layout { grid-template-columns:minmax(0,1fr); } }
 #risk-work-body > *+* { margin-top:8px; }
 .risk-work-form { padding:10px 12px; border:1px solid #dfe6f2; border-radius:7px; }
 .lesson-feedback-step .risk-work-form { margin-top:9px; padding:8px 0 0; border:0; }
 .risk-work-form .field { margin-top:6px; }
 .risk-approval { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.risk-work-form h3 { margin:0 0 8px; color:#263e5b; font-size:15px; }
+.risk-source-prompt { padding:8px 10px; border-radius:6px; background:#eef4fb; color:#314962; font-size:13px; line-height:1.55; }
+.risk-work-form .field,#written-feedback-form .field,#capture-response-field { display:grid; gap:5px; }
+.risk-work-form textarea,#written-feedback-form textarea,#capture-response-field textarea {
+  box-sizing:border-box;
+  width:100%;
+  padding:8px 10px;
+  border:1px solid #bdc9dc;
+  border-radius:6px;
+  background:#fff;
+  color:#22364e;
+  font:inherit;
+  line-height:1.5;
+  resize:vertical;
+}
+.risk-form-actions { display:flex; align-items:center; justify-content:flex-end; gap:9px; }
+.risk-form-actions span:not(:empty) { color:#9a3037; }
+.admin-risk-evidence-summary { min-width:0; }
+.admin-risk-evidence-summary strong { color:#374e70; }
+#capture-response-field { margin:0 0 8px; }
 #risk-proof-image { display:block; max-width:100%; max-height:55dvh; object-fit:contain; margin:8px auto; }
 .risk-upload-button { margin-top:7px; }
 @media(max-width:650px){
   .admin-risk-row { grid-template-columns:1fr auto; }
-  .admin-risk-row p { grid-column:1 / -1; grid-row:2; }
+  .admin-risk-evidence-summary { grid-column:1 / -1; grid-row:2; }
 }
 .preset-feeds { padding:14px; color:#253951; }
 .preset-feed-heading,.preset-feed-tools,.preset-feed-kinds { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
@@ -660,6 +699,7 @@
           <h3><span class="lesson-step-number" aria-hidden="true">3</span> <span id="lesson-action-heading">액션 업로드</span></h3>
           <p id="lesson-action-instruction"></p>
           <div id="lesson-gap-check"></div>
+          <div id="lesson-risk-reply"></div>
           <div id="lesson-capture-host" hidden></div>
         </section>
         <div id="lesson-student-extras"></div>
@@ -717,6 +757,7 @@
 <dialog id="written-feedback-dialog" aria-labelledby="written-feedback-title">
   <div class="dialog-top"><div><p class="eyebrow" id="written-feedback-student"></p><h2 id="written-feedback-title">학생 피드백 작성</h2></div><form method="dialog"><button type="submit" class="button">닫기</button></form></div>
   <form id="written-feedback-form" class="dialog-body">
+    <label class="field">발견한 내용<textarea name="finding" required maxlength="2000" rows="3" placeholder="수업·대화에서 확인한 상황이나 학생의 요청을 적어 주세요."></textarea></label>
     <label class="field">수업에서 확인하거나 조치할 내용<textarea name="text" required maxlength="2000" rows="5"></textarea></label>
     <p class="quiet">담당 선생님은 수업 중 화면에서 이 내용을 보고 대응 캡처를 올릴 수 있습니다.</p>
     <div class="capture-actions"><span id="written-feedback-status" role="status"></span><button type="submit" class="button primary">피드백 등록</button></div>
@@ -729,6 +770,7 @@
     <div id="capture-workspace">
       <form id="capture-form">
         <label id="capture-kind-field" class="field">피드백 항목<select id="capture-kind"></select></label>
+        <label class="field" id="capture-response-field">실제로 한 조치 (선택)<textarea id="capture-response-text" rows="2" maxlength="2000" placeholder="진행한 조치와 학생의 반응을 짧게 남길 수 있습니다."></textarea></label>
         <div class="capture-input">
           <input id="capture-file" type="file" accept="image/png,image/jpeg,image/webp" class="visually-hidden" aria-label="대응 캡처 이미지 파일">
           <label class="drop" id="drop" for="capture-file"><strong>대응 캡처 올리기</strong><small>파일을 선택하거나 이미지를 붙여넣고 캡처 저장을 누르세요.</small><img id="pending-image" alt="저장 전 선택한 대응 캡처" hidden></label>
@@ -1230,7 +1272,7 @@ async function saveWrittenFeedback(input){
   if(!target||!written||(!isAdmin()&&target.teacher!==scopedTeacher))throw Error('담당 학생과 피드백 내용을 확인해 주세요.');
   const id='written-'+crypto.randomUUID();
   const value={id,studentId:target.studentId,student:target.student,teacher:target.teacher,date:currentDay(),
-    written,author:String(user.name||'담당자'),at:new Date().toISOString()};
+    written,finding:workText(input.finding),author:String(user.name||'담당자'),at:new Date().toISOString()};
   return appendWorkSetting('writtenFeedback:'+id,value);
 }
 
@@ -1302,7 +1344,7 @@ async function saveLessonAction(path,input){
   }
   return appendWorkSetting(key,value);
 }
-function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),contracts:parse(r.contracts,[])});const s=settings();const riskEvidence=db['사이트설정'].filter(row=>row.key.startsWith('riskReply:')).map(row=>parse(row.value,{})?.record).filter(Boolean);return scopeBoard({
+function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),evidence:parse(r.evidence,null),contracts:parse(r.contracts,[])});const s=settings();const riskEvidence=db['사이트설정'].filter(row=>row.key.startsWith('riskReply:')).map(row=>parse(row.value,{})?.record).filter(Boolean);return scopeBoard({
   riskGuidance:savedActions('riskGuidance:'),riskReplies:savedActions('riskReply:'),riskApprovals:savedActions('riskApproval:'),riskEvidence,
   captureReviews:savedActions('captureReview:'),taskDone:savedActions('lessonTask:'),
   lessonTasks:readSettingList('consoleLessonTasks'),
@@ -1348,7 +1390,7 @@ async function websiteRefreshStatus(id){
 }
 
 async function capture(id){if(imageUrls.has(id))return imageUrls.get(id);const meta=board().captures.find(r=>r.id===id);if(!meta)throw Error('캡처 기록이 없습니다.');const res=await google(url('/values/'+encodeURIComponent("'캡처내용'!B6:D")+'?valueRenderOption=UNFORMATTED_VALUE'));const values=(await res.json()).values||[];const chunks=values.filter(row=>row[0]===id).sort((a,b)=>Number(a[1])-Number(b[1]));if(chunks.length!==Number(meta.chunks))throw Error('캡처 자료를 모두 읽지 못했습니다.');const binary=atob(chunks.map(c=>c[2]).join('')),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));const image=URL.createObjectURL(new Blob([bytes],{type:meta.mime}));imageUrls.set(id,image);return image;}
-async function upload(b){if(!['image/jpeg','image/png','image/webp'].includes(b.mime)||typeof b.data!=='string'||b.data.length>1400000)throw Error('캡처는 1MB 이하로 올려주세요. 이미지를 작게 저장한 뒤 다시 선택해 주세요.');const id=crypto.randomUUID(),chunks=[];for(let i=0;i<b.data.length;i+=40000)chunks.push([id,chunks.length,b.data.slice(i,i+40000)]);await append('캡처내용',chunks);const meta={id,record:b.record,kind:b.kind,text:b.text,mime:b.mime,at:new Date().toISOString(),chunks:chunks.length};await append('수행캡처',Object.values(meta).length?[['id','record','kind','text','mime','at','chunks'].map(k=>meta[k])]:[]);db['수행캡처'].push(meta);return {id};}
+async function upload(b){if(!['image/jpeg','image/png','image/webp'].includes(b.mime)||typeof b.data!=='string'||b.data.length>1400000)throw Error('캡처는 1MB 이하로 올려주세요. 이미지를 작게 저장한 뒤 다시 선택해 주세요.');const id=crypto.randomUUID(),chunks=[];for(let i=0;i<b.data.length;i+=40000)chunks.push([id,chunks.length,b.data.slice(i,i+40000)]);await append('캡처내용',chunks);const meta={id,record:b.record,kind:b.kind,text:workText(b.text),mime:b.mime,at:new Date().toISOString(),chunks:chunks.length};await append('수행캡처',Object.values(meta).length?[['id','record','kind','text','mime','at','chunks'].map(k=>meta[k])]:[]);db['수행캡처'].push(meta);return {id};}
 async function route(path,options){if(path==='/api/bootstrap'||path==='/api/config')return {preview:false,offline:false,sheetMode:true,clientId:cfg.clientId||'',user,domain,admin:!!user&&user.email===settings().adminEmail,...(user&&db&&path==='/api/bootstrap'?{board:board()}:{})};if(path==='/api/logout'){clear();return {ok:true};}if(!user||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('회사 Google 계정으로 로그인해 주세요.');}const b=options.body?JSON.parse(options.body):{};if(path==='/api/website-refresh'||path.startsWith('/api/website-refresh/')){if(!isAdmin())throw Error('관리자 전용입니다.');return path==='/api/website-refresh'&&options.method==='POST'?queueWebsiteRefresh(b):websiteRefreshStatus(path.split('/').at(-1));}if(path==='/api/board')return load();if(path==='/api/lesson-work'&&options.method!=='POST')return readWork();if(options.method==='POST'&&path==='/api/written-feedback')return writeWork(()=>saveWrittenFeedback(b));if(options.method==='POST'&&path==='/api/risk-action')return writeWork(()=>saveRiskAction(b));if(options.method==='POST'&&['/api/capture-review','/api/lesson-task'].includes(path))return writeWork(()=>saveLessonAction(path,b));if(path==='/api/preset-feeds')return presetFeeds();if(path==='/api/roster'&&options.method==='POST')return saveRoster(b);if(path==='/api/integrations'){if(!isAdmin())throw Error('관리자 전용입니다.');if(db['연결설정'].some(r=>['queued','requesting','running','fetching','importing'].includes(r.phase))){const response=await google(url('/values/'+encodeURIComponent("'연결설정'!B5:R")+'?valueRenderOption=UNFORMATTED_VALUE'));db['연결설정']=rows((await response.json()).values);}return status();}if(path==='/api/notes'||path==='/api/risk-response'){if(typeof b.text!=='string'||b.text.length>2000)throw Error('내용은 2,000자까지 입력해 주세요.');const data=board(),allowed=path==='/api/notes'?[...data.rows,...data.activeRows]:data.risk;const rosterMatch=path==='/api/notes'&&typeof b.record==='string'&&b.record.startsWith('roster:')&&PTBoard.rosterEntries(data).some(r=>PTBoard.rosterNoteKey(r)===b.record);if(!rosterMatch&&!allowed.some(r=>r.id===b.record))throw Error('학생 기록을 찾을 수 없습니다.');const name=path==='/api/notes'?'선생님메모':'선제대응';const row={record:b.record,text:b.text,user:user.email,at:new Date().toISOString()};await append(name,[[row.record,row.text,row.user,row.at]]);db[name].push(row);return {ok:true};}if(path==='/api/captures'){const allowed=board();const riskProof=b.kind==='riskAction'&&!isAdmin()&&allowed.risk.some(r=>scopedTeacher&&r.teacher===scopedTeacher&&PTBoard.rosterEntries(allowed).some(row=>row.teacher===r.teacher&&sameStudent(row,r))&&PTBoard.riskCase(allowed,r).record?.id===b.record);const written=b.kind==='written'&&allowed.rows.some(r=>r.id===b.record&&r.written);const legacy=['pre','first','class','request'].includes(b.kind)&&[...allowed.rows,...allowed.activeRows].some(r=>r.id===b.record);if(!riskProof&&!written&&!legacy)throw Error('학생·피드백을 확인해 주세요.');return writeWork(()=>upload(b));}const match=path.match(/^\/api\/integrations\/(payments|lms)(\/refresh)?$/);if(match){if(user.email!==settings().adminEmail)throw Error('사이트에서 연결 변경은 관리자 화면을 이용해 주세요.');return match[2]?queueRefresh(match[1],b.fresh===true):saveConnection(match[1],b);}throw Error('지원하지 않는 요청입니다.');}
 globalThis.fetch=async(input,options={})=>{if(typeof input!=='string'||!input.startsWith('/api/'))return originalFetch(input,options);try{return new Response(JSON.stringify(await route(input,options)),{status:200,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}catch(e){return new Response(JSON.stringify({error:e.message}),{status:400,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}};
 const PTSheets=globalThis.PTSheets={refreshUrl:cfg.refreshUrl||'',onLogin:null,onExpired:null,captureUrl:capture,signOut:clear,showLogin(){const target=document.getElementById('google-signin');target.replaceChildren();const button=document.createElement('button');button.type='button';button.className='button primary';button.textContent='회사 Google 계정으로 로그인';button.disabled=!cfg.clientId||!cfg.spreadsheetId;target.append(button);document.getElementById('login-message').textContent=button.disabled?'회사 Google 로그인 연결을 준비 중입니다. 학생 자료는 공개되어 있지 않습니다.':'';button.addEventListener('click',async()=>{button.disabled=true;try{if(!loadingLogin)loadingLogin=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=resolve;script.onerror=()=>{loadingLogin=null;reject(Error('Google 로그인 연결을 확인해 주세요.'));};document.head.append(script);});await loadingLogin;if(!loginClient)loginClient=globalThis.google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope:'openid email profile https://www.googleapis.com/auth/spreadsheets',hd:domain,callback:async response=>{try{if(response.error)throw Error('Google 로그인을 완료해 주세요.');token=response.access_token;expires=Date.now()+(Number(response.expires_in)-30)*1000;const r=await google('https://openidconnect.googleapis.com/v1/userinfo'),info=await r.json();if(info.hd!==domain||info.email_verified!==true||!info.email?.endsWith('@'+domain))throw Error('회사 Google 계정만 이용할 수 있습니다.');user={email:info.email,name:info.name||info.email};await load();PTSheets.onLogin?.();}catch(e){clear();document.getElementById('login-message').textContent=e.message;}finally{button.disabled=false;}},error_callback:()=>{button.disabled=false;document.getElementById('login-message').textContent='로그인 창을 닫았습니다. 다시 로그인해 주세요.';}});loginClient.requestAccessToken({prompt:''});}catch(e){document.getElementById('login-message').textContent=e.message;button.disabled=false;}});}};
@@ -1564,7 +1606,7 @@ function renderAdminCaptures(){
       </div>
       <div class="admin-audit-feedback">
         ${text?lessonFeedbackOverview({record,kind:capture.kind,text}):'<p class="lesson-empty">연결된 원래 피드백을 찾을 수 없습니다.</p>'}
-        ${record?.responseText?`<section class="lesson-feedback-step admin-proof-response"><h3>선생님 대응 기록</h3><p>${esc(record.responseText)}</p></section>`:''}
+        ${record?.responseText||capture.text?`<section class="lesson-feedback-step admin-proof-response"><h3>선생님 대응 기록</h3><p>${esc(record?.responseText||capture.text)}</p></section>`:''}
         <div class="capture-verdict">
           <label for="review-note">보완할 내용 <span class="quiet">(선택)</span></label>
           <input id="review-note" maxlength="500" value="${esc(adminReviewDrafts.get(capture.id)??review?.note??'')}">
@@ -1632,7 +1674,7 @@ async function loadBoard(){
   finally{button.disabled=!!websiteRefresh;}
 }
 async function saveNote(id){const text=drafts.get(id);if(text===undefined)return;$('#save-status').textContent='메모 저장 중…';try{await post('/api/notes',{record:id,text});board.notes[id]=text;if(drafts.get(id)===text)drafts.delete(id);$('#save-status').textContent=drafts.size?'메모 저장 중…':'메모 저장됨';}catch(e){$('#save-status').textContent='저장 실패 · 입력 내용은 화면에 남아 있습니다.';toast(e.message);throw e;}}
-const captureDrafts=new Map();
+const captureDrafts=new Map(), captureResponseDrafts=new Map();
 let activeRecord,captureSaving=false,captureReadVersion=0,captureSession=0;
 function captureSelection(){
   const kind=$('#capture-kind').value;
@@ -1648,7 +1690,7 @@ function showCaptures(){
   const entries=selected?board.captures.filter(c=>c.record===selected.record&&c.kind===selected.kind):[];
   $('#captures').innerHTML=entries.length?entries.map(c=>{
     const date=Number.isNaN(Date.parse(c.at))?'':new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(c.at));
-    return `<article class="capture-item"><div><span>${esc(kindNames[c.kind])}</span><span class="capture-item-tools"><time>${esc(date)}</time><button type="button" data-enlarge-capture aria-expanded="false">크게 보기</button></span></div><img data-capture-image="${esc(c.id)}" alt="등록된 대응 캡처" loading="lazy">${c.text&&!$('#capture-kind-field').hidden?'<p>'+esc(c.text)+'</p>':''}</article>`;
+    return `<article class="capture-item"><div><span>${esc(kindNames[c.kind])}</span><span class="capture-item-tools"><time>${esc(date)}</time><button type="button" data-enlarge-capture aria-expanded="false">크게 보기</button></span></div><img data-capture-image="${esc(c.id)}" alt="등록된 대응 캡처" loading="lazy">${c.text?'<p>'+esc(c.text)+'</p>':''}</article>`;
   }).join(''):'<p class="quiet small">등록된 캡처가 없습니다.</p>';
   $('#captures').querySelectorAll('[data-capture-image]').forEach(async img=>{
     const entry=entries.find(c=>c.id===img.dataset.captureImage);
@@ -1678,6 +1720,8 @@ function bindCapture(record,host,kind,{readOnly=false}={}){
     if(recordId===record.id&&options.includes(previousKind))$('#capture-kind').value=previousKind;
   }
   $('#capture-form').hidden=readOnly;
+  $('#capture-response-field').hidden=$('#capture-kind').value==='riskAction';
+  $('#capture-response-text').value=captureResponseDrafts.get(captureSelection()?.key)||'';
   $('#capture-kind-field').hidden=!!kind;
   if($('#capture-workspace').parentElement!==host)host.append($('#capture-workspace'));
   if(before!==captureSelection()?.key)$('#capture-file').value='';
@@ -1749,7 +1793,16 @@ $('#capture-dialog').addEventListener('close',()=>{
   }
 });
 $('#capture-file').addEventListener('change',e=>selectFile(e.target.files[0]));
-$('#capture-kind').addEventListener('change',()=>{syncCaptureDraft();showCaptures();});
+$('#capture-kind').addEventListener('change',()=>{
+  $('#capture-response-field').hidden=$('#capture-kind').value==='riskAction';
+  $('#capture-response-text').value=captureResponseDrafts.get(captureSelection()?.key)||'';
+  syncCaptureDraft();
+  showCaptures();
+});
+$('#capture-response-text').addEventListener('input',event=>{
+  const key=captureSelection()?.key;
+  if(key)captureResponseDrafts.set(key,event.target.value);
+});
 document.addEventListener('paste',e=>{
   const dialog=document.querySelector('dialog[open]');
   const panelVisible=dialog
@@ -1779,10 +1832,12 @@ $('#capture-form').addEventListener('submit',async e=>{
   let message='';
   try{
     const {record,kind}=selected, {data,mime}=draft;
-    const saved=await post('/api/captures',{record,kind,data,mime,text:''});
+    const text=kind==='riskAction'?'':(captureResponseDrafts.get(selected.key)||'').trim();
+    const saved=await post('/api/captures',{record,kind,data,mime,text});
     if(session!==captureSession)return;
-    board.captures.unshift({id:saved.id,record,kind,mime,at:new Date().toISOString(),...(config.offline?{url:draft.preview}:{})});
+    board.captures.unshift({id:saved.id,record,kind,mime,text,at:new Date().toISOString(),...(config.offline?{url:draft.preview}:{})});
     if(captureDrafts.get(selected.key)===draft)captureDrafts.delete(selected.key);
+    if((captureResponseDrafts.get(selected.key)||'').trim()===text)captureResponseDrafts.delete(selected.key);
     render();
     if($('#capture-dialog').open)showCaptures();
     message='대응 캡처를 저장했습니다.';
@@ -2439,50 +2494,83 @@ function lessonStatus(row,{showEmpty=false}={}){
   return showEmpty?'<span class="lesson-status muted">피드백 없음</span>':'';
 }
 
-const classFeedbackGuidance={
-  '알림':['수업 점검에 안내나 알림을 확인할 항목이 기록됐습니다.','학생에게 전달할 안내가 있는지 확인하고, 필요한 내용을 짧고 구체적으로 알려 주세요.'],
-  '불편 표현':['학생이 불편함을 표현한 내용이 기록됐습니다.','어떤 부분이 불편했는지 먼저 물어보고, 설명 속도나 수업 방식에서 조정할 부분을 학생과 확인해 주세요.'],
-  '풀이 확인':['학생의 풀이를 확인할 항목이 기록됐습니다.','학생이 세운 식과 풀이 순서를 정답과 함께 확인해 주세요. 막힌 단계가 있다면 그 부분부터 함께 짚어 주세요.'],
-  '약속 누락':['지난 수업에서 약속한 내용 중 확인할 항목이 기록됐습니다.','지난 수업 기록을 열어 약속한 내용을 확인하고, 아직 처리하지 않은 항목은 이번 수업에서 안내하거나 진행해 주세요.'],
-  '요청 누락':['학생 요청 중 처리 여부를 확인할 항목이 기록됐습니다.','학생이 어떤 요청을 했는지 확인하고, 이번 수업에 반영할 내용과 이후 안내할 내용을 학생에게 알려 주세요.'],
-};
+const classFeedbackGuidance=Object.assign(Object.create(null),{
+  '알림 무대응':'학습 시간 초과 알림이 뜨면 학생이 막힌 단계부터 확인해 주세요. 이어서 필요한 도움이나 추가 풀이 시간을 바로 안내해 주세요.',
+  '알림':'수업 중 학습 시간 초과나 진행 관련 알림이 오면 학생의 상태를 확인하고, 다음에 할 일을 알려 주세요.',
+  '부정적 감정':'학생이 어렵다고 말한 문제부터 같이 확인해 주세요. 쉽게 시작할 수 있는 한 단계로 나누고, 설명 속도나 난이도를 학생과 조율해 주세요.',
+  '불편 표현':'어떤 부분이 불편했는지 학생에게 물어보고, 수업에서 바로 조정할 부분을 정해 주세요.',
+  '확인 후 칭찬':'채점 결과를 먼저 확인하세요. 정답인 풀이와 고칠 문항을 짚은 뒤, 잘한 풀이 습관을 구체적으로 말해 주세요.',
+  '풀이 확인':'학생이 세운 식과 풀이 순서를 정답과 함께 확인하세요. 막힌 단계부터 함께 짚어 주세요.',
+  '약속 미이행':'학생과 함께 보기로 했던 문항이나 안내를 먼저 확인해 주세요. 이번 수업에서 처리하고, 남은 부분은 언제 볼지 학생에게 알려 주세요.',
+  '약속 누락':'지난 수업에서 약속한 내용과 처리 여부를 확인하고, 남은 항목을 이번 수업에서 진행해 주세요.',
+  '요구사항 기억 안 됨':'학생이 처음에 요청한 설명 범위를 확인해 주세요. 학생이 어느 부분까지 이해했는지 묻고, 요청한 순서대로 안내해 주세요.',
+  '요청 누락':'학생 요청을 이번 수업에 어떻게 반영할지 확인하고, 처리할 내용과 시간을 학생에게 알려 주세요.',
+});
+const gapGuidance='수업을 다시 시작할 때 학생에게 풀 문항, 예상 시간, 제출 기준을 먼저 알려 주세요. 진행이 길어지면 풀이가 어디까지 됐는지 물어보고, 막혔다면 다음 한 단계를 안내해 주세요.';
+const classGenericGuidance='위 기록에 나온 상황을 학생과 확인한 뒤, 막힌 부분이나 약속한 내용을 이번 수업에서 처리해 주세요.';
+function sourceLink(url,label='원본 열기'){
+  try{
+    const parsed=new URL(url);
+    if(parsed.protocol==='https:'&&['docs.google.com','docs.superhuman.com','coda.io'].includes(parsed.hostname))
+      return `<a class="evidence-link" href="${esc(parsed.href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+  }catch{}
+  return '';
+}
+function excerptMarkup(value){
+  if(!value)return '';
+  const lines=String(value).trim().split(/\r?\n/);
+  const lead=lines.slice(0,2).join('\n');
+  const rest=lines.slice(2).join('\n');
+  return `<figure class="evidence-quote"><figcaption>대화 원문 발췌</figcaption><blockquote>${esc(lead)}</blockquote>
+    ${rest?`<details><summary>발췌 이어서 보기</summary><blockquote>${esc(rest)}</blockquote></details>`:''}</figure>`;
+}
+function observationMarkup(item){
+  const meta=[item.time?item.time+' 기록':'',item.status].filter(Boolean).join(' · ');
+  return `<article class="evidence-observation">
+    <header><strong>${esc(item.category)}</strong> <span>${esc(meta)}</span></header>
+    <p>${esc(item.detail)}</p>${excerptMarkup(item.excerpt)}${sourceLink(item.url,'원본 기록 열기')}
+  </article>`;
+}
+function lessonStage(title,step,body,{meta='',guidance=false}={}){
+  return `<section class="lesson-feedback-step${guidance?' lesson-feedback-guidance':''}">
+    <header><h3><span class="lesson-step-number" aria-hidden="true">${step}</span> ${title}</h3>${meta?`<span class="lesson-feedback-origin">${meta}</span>`:''}</header>
+    ${body}</section>`;
+}
 
 function lessonFeedbackOverview(item){
-  let found, advice;
-  if(item.kind==='gap'){
-    found=['이전 수업 점검에서 수업 중 공백이 기록됐습니다.'];
-    advice=['수업 중 공백에 신경 써 주세요. 학생이 기다리는 동안에는 무엇을 하면 되는지 먼저 안내해 주세요. 풀이를 마쳤거나 진행이 멈춘 학생에게는 이해한 부분과 다음 단계도 짧게 확인해 주세요.'];
+  const observations=(Array.isArray(item.record.evidence)?item.record.evidence:[]).filter(entry=>entry.kind===item.kind);
+  let original='', advice=[];
+  if(observations.length){
+    original=observations.map(observationMarkup).join('');
+    if(item.kind==='gap')advice=[gapGuidance];
+    else if(item.kind==='class'||item.kind==='request')advice=[...new Set(observations.map(entry=>classFeedbackGuidance[entry.category]||
+      (item.kind==='request'?'학생이 요청한 내용과 처리할 시점을 학생과 확인해 주세요.':classGenericGuidance)))];
+    else advice=[...new Set(observations.map(entry=>entry.advice||item.text).filter(Boolean))];
+  }else if(item.kind==='gap'){
+    original='<p>수업 중 공백이 기록됐습니다. 공백 시각과 대화 발췌는 연결되지 않았습니다.</p>';
+    advice=[gapGuidance];
   }else if(item.kind==='class'){
     const notes=(item.record.issues||[]).map(text=>String(text).trim()).filter(text=>text&&text!=='-'&&text!=='공백');
     const distinct=[...new Set(notes.length?notes:[item.text])];
-    found=distinct.map(text=>Object.hasOwn(classFeedbackGuidance,text)?classFeedbackGuidance[text][0]:text);
-    advice=[...new Set(distinct.map(text=>Object.hasOwn(classFeedbackGuidance,text)?classFeedbackGuidance[text][1]:
-      '수업 중 위 점검 내용을 학생과 확인하고, 필요한 설명이나 안내를 바로 진행해 주세요.'))];
+    original=`<ul class="evidence-notes">${distinct.map(text=>`<li>${esc(text)}</li>`).join('')}</ul>`;
+    advice=[...new Set(distinct.map(text=>classFeedbackGuidance[text]||classGenericGuidance))];
+  }else if(item.kind==='request'){
+    original=`<p>${esc(item.text)}</p>`;
+    advice=['학생 요청을 이번 수업에 어떻게 반영할지 확인해 주세요. 처리가 필요한 내용은 바로 진행하거나 가능한 시간을 안내해 주세요.'];
   }else if(item.kind==='riskAction'){
-    found=[item.record.reason||'이탈 위험 판단이 기록됐습니다.'];
+    original=`<p>${esc(item.record.reason||'위험 판단 근거는 이탈 위험 대응 메뉴에서 확인할 수 있습니다.')}</p>`;
     advice=[item.text];
   }else if(item.kind==='written'){
-    found=[item.record.author?item.record.author+'님이 등록한 피드백입니다.':'담당자가 등록한 피드백입니다.'];
-    advice=[item.text];
-  }else if(item.kind==='request'){
-    found=[item.text];
-    advice=['학생이 요청한 내용을 확인하고 이번 수업에 반영해 주세요. 바로 진행하기 어려우면 언제 어떻게 처리할지 학생에게 안내해 주세요.'];
+    original=`<p>${esc(item.record.finding||item.text)}</p>`;
+    advice=item.record.finding?[item.text]:['등록된 내용에 따라 조치하고 실제 대응을 남겨 주세요.'];
   }else{
-    found=[item.kind==='pre'?'개강 전 상담 내용을 바탕으로 남긴 피드백입니다.':'첫 수업 후 소통 내용을 바탕으로 남긴 피드백입니다.'];
-    advice=[item.text];
+    original=`<p>${esc(item.text)}</p>${sourceLink(item.record.coda,'관련 코다 기록 열기')}`;
+    advice=['관련 기록에서 확인할 부분을 짚고, 다음 수업에서 진행한 조치를 남겨 주세요.'];
   }
-  const paragraphs=items=>items.map(text=>`<p>${esc(text)}</p>`).join('');
-  return `<div class="lesson-feedback-flow">
-    <section class="lesson-feedback-step">
-      <header><h3><span class="lesson-step-number" aria-hidden="true">1</span> 발견한 내용</h3>
-        <span class="lesson-feedback-origin">${esc(kindNames[item.kind]||'피드백')} · <time datetime="${esc(item.record.date)}">${esc(item.record.date)}</time></span></header>
-      ${paragraphs(found)}
-    </section>
-    <section class="lesson-feedback-step lesson-feedback-guidance">
-      <h3><span class="lesson-step-number" aria-hidden="true">2</span> 피드백</h3>
-      ${paragraphs(advice)}
-    </section>
-  </div>`;
+  const meta=`${esc(kindNames[item.kind]||'피드백')} · <time datetime="${esc(item.record.date)}">${esc(item.record.date)}</time>`;
+  const feedback=advice.map(text=>`<p>${esc(text)}</p>`).join('');
+  return `<div class="lesson-feedback-flow">${lessonStage('발견한 내용',1,original,{meta})}
+    ${lessonStage('어떻게 대응할까요',2,feedback,{guidance:true})}</div>`;
 }
 
 function renderFeedbackCheck(host,item){
@@ -2505,9 +2593,13 @@ function studentExamSchedule(row){
     &&/^\d{4}-\d{2}-\d{2}$/.test(exam.start||'')&&(exam.end||exam.start)>=rosterDate):[];
   return exams.length?`<section class="student-activity"><h3>학교 시험 일정</h3><ul>${exams.map(exam=>`<li><strong>${esc(exam.title||'학교 시험')}</strong> · ${esc(exam.start)}${exam.end&&exam.end!==exam.start?' ~ '+esc(exam.end):''}</li>`).join('')}</ul></section>`:'';
 }
+function riskFeedbackKey(item){
+  return JSON.stringify([item.risk.id,'risk']);
+}
 function renderLessonStudent(){
   const row=rosterSelection.find(student=>student.key===lessonStudentKey&&student.scheduledStart===lessonStudentStart);
   const upload=$('#lesson-capture-host'), action=$('#lesson-action-step'), extras=$('#lesson-student-extras');
+  const riskReply=$('#lesson-risk-reply'), gapCheck=$('#lesson-gap-check');
   if(!row){
     $('#lesson-student-copy').innerHTML='<p class="lesson-empty">'+(ownStudentView()&&!teacherContext()?'담당 명단 연결이 필요합니다.':'시간대에 수업 예정 학생이 없습니다.')+'</p>';
     upload.hidden=true;
@@ -2515,40 +2607,106 @@ function renderLessonStudent(){
     extras.replaceChildren();
     return;
   }
-  const items=row.feedbackItems;
-  const selected=items.find(item=>feedbackKey(item)===lessonFeedbackKey)||items.find(needsFeedbackCheck)||items.find(item=>!item.done)||items[0];
-  lessonFeedbackKey=selected?feedbackKey(selected):'';
-  const choices=items.length>1?items.map((item,index)=>`<button class="lesson-feedback-option" type="button" data-lesson-feedback="${index}" aria-pressed="${item===selected}"><strong>${kindNames[item.kind]}</strong><time datetime="${esc(item.record.date)}">${esc(item.record.date.slice(5))}</time><span class="lesson-status ${item.done?'done':'pending'}">${feedbackState(item)}</span></button>`).join(''):'';
+  const items=row.feedbackItems, risks=row.riskCases||[];
+  let selected=items.find(item=>feedbackKey(item)===lessonFeedbackKey);
+  let selectedRisk=risks.find(item=>riskFeedbackKey(item)===lessonFeedbackKey);
+  if(!selected&&!selectedRisk){
+    selectedRisk=risks.find(item=>!item.approved);
+    if(!selectedRisk)selected=items.find(needsFeedbackCheck)||items.find(item=>!item.done)||items[0];
+    if(!selected&&!selectedRisk)selectedRisk=risks[0];
+  }
+  lessonFeedbackKey=selectedRisk?riskFeedbackKey(selectedRisk):selected?feedbackKey(selected):'';
+  const options=[
+    ...risks.map(item=>`<button class="lesson-feedback-option risk-option" type="button" data-pick-risk="${esc(item.risk.id)}" aria-pressed="${item===selectedRisk}">
+      <strong>이탈 위험</strong><time datetime="${esc(item.risk.date)}">${esc(item.risk.date?.slice(5))}</time><span class="lesson-status ${item.approved?'done':'risk-pending'}">${riskStatus(item)}</span>
+    </button>`),
+    ...items.map((item,index)=>`<button class="lesson-feedback-option" type="button" data-lesson-feedback="${index}" aria-pressed="${item===selected}">
+      <strong>${kindNames[item.kind]}</strong><time datetime="${esc(item.record.date)}">${esc(item.record.date.slice(5))}</time><span class="lesson-status ${item.done?'done':'pending'}">${feedbackState(item)}</span>
+    </button>`),
+  ];
   const context=[['학생 특징',row.trait],['학생 요청',row.request]]
     .filter(([label,value])=>value&&value!=='-'&&!(label==='학생 요청'&&selected?.kind==='request'&&value===selected.text));
-  const risk=logic.risky(row.risk)?row.risk.signals.filter(Boolean).join(' · '):'';
   const note=rosterNote(row);
+  const details=selectedRisk?`<div class="lesson-feedback-flow">
+    ${lessonStage('위험 판단 사유',1,riskEvidenceMarkup(selectedRisk),{meta:esc(selectedRisk.risk.date||'')})}
+    ${lessonStage('어떻게 대응할까요',2,riskNextMarkup(selectedRisk),{guidance:true})}</div>`:
+    selected?lessonFeedbackOverview(selected):'<p class="lesson-empty">이 학생에게 등록된 피드백이 없습니다.</p>';
   $('#lesson-student-copy').innerHTML=`
     <div class="lesson-student-heading"><div><h2>${esc(row.student)}</h2><p>${esc([row.teacher,row.grade,row.scheduledStart+' 시작'].filter(Boolean).join(' · '))}</p></div>
-      <div class="lesson-detail-actions">${lessonStatus(row,{showEmpty:true})}
+      <div class="lesson-detail-actions">${lessonStatus(row,{showEmpty:!risks.length})}
         ${config.sheetMode&&row.studentId&&(config.admin||ownStudentView())?'<button type="button" class="button" data-write-feedback>피드백 작성</button>':''}</div></div>
-    ${lessonRiskNotice(row)}
-    ${items.length?`${choices?`<div class="lesson-feedback-options" aria-label="피드백 선택">${choices}</div>`:''}${lessonFeedbackOverview(selected)}<div id="lesson-feedback-control"></div>`:'<p class="lesson-empty">이 학생에게 등록된 피드백이 없습니다.</p>'}`;
+    ${options.length>1?`<div class="lesson-feedback-options" aria-label="피드백 선택">${options.join('')}</div>`:''}${details}
+    ${selected?'<div id="lesson-feedback-control"></div>':''}`;
   extras.innerHTML=`
-    ${context.length||risk?`<div class="lesson-student-context">${context.map(([label,value])=>`<p><strong>${label}</strong> ${esc(value)}</p>`).join('')}${risk?`<p><strong>이탈 위험신호</strong> ${esc(risk)}</p>`:''}</div>`:''}
+    ${context.length?`<div class="lesson-student-context">${context.map(([label,value])=>`<p><strong>${label}</strong> ${esc(value)}</p>`).join('')}</div>`:''}
     ${studentExamSchedule(row)}
     ${note?`<details class="lesson-context"><summary>기존 수업 메모</summary><p>${esc(note)}</p></details>`:''}`;
-  action.hidden=!selected;
-  upload.hidden=!selected||selected.checkOnly;
-  $('#lesson-gap-check').replaceChildren();
+  action.hidden=!selected&&!selectedRisk;
+  upload.hidden=true;
+  gapCheck.replaceChildren();
+  riskReply.replaceChildren();
+  const instruction=$('#lesson-action-instruction'), heading=$('#lesson-action-heading');
+  if(selectedRisk){
+    heading.textContent='실제로 한 대응';
+    instruction.textContent=selectedRisk.approved?'관리자가 대응 기록과 캡처를 승인했습니다.':
+      selectedRisk.record?'대응을 보여주는 캡처를 올려 주세요. 등록되면 관리자에게 승인 대기로 표시됩니다.':
+      '학생과 확인한 내용과 실제로 한 조치를 적어 주세요. 기록을 저장하면 바로 아래에서 캡처를 올릴 수 있습니다.';
+    riskReply.innerHTML=teacherRiskForm(selectedRisk,{inline:true})+
+      (config.admin?`<button type="button" class="button" data-open-risk="${esc(selectedRisk.risk.id)}">관리자 대응·승인 열기</button>`:'');
+    if(selectedRisk.record&&(selectedRisk.proof.length||(!config.admin&&ownStudentView()))){
+      upload.hidden=false;
+      if(!$('#capture-dialog').open)bindCapture(selectedRisk.record,upload,'riskAction',{readOnly:config.admin||selectedRisk.approved});
+    }
+    return;
+  }
   if(!selected)return;
-  $('#lesson-action-heading').textContent=selected.checkOnly?'액션 확인':'액션 업로드';
-  $('#lesson-action-instruction').textContent=selected.checkOnly?
-    '수업 중 공백을 확인한 뒤 체크해 주세요. 이 항목은 확인 체크로 완료됩니다.':
-    '피드백에 맞춰 조치한 뒤, 조치한 내용이 보이는 캡처를 올려 주세요.';
-  const check=selected.checkOnly?$('#lesson-gap-check'):$('#lesson-feedback-control');
-  renderFeedbackCheck(check,selected);
+  heading.textContent=selected.checkOnly?'확인 기록':'대응 기록 및 캡처';
+  instruction.textContent=selected.checkOnly?
+    '수업 중 공백에 대한 확인이 끝났으면 체크해 주세요.':
+    '조치한 내용과 학생의 반응을 남기고, 대응을 확인할 수 있는 캡처를 올려 주세요.';
+  renderFeedbackCheck(selected.checkOnly?gapCheck:$('#lesson-feedback-control'),selected);
+  upload.hidden=selected.checkOnly;
   if(!selected.checkOnly&&!$('#capture-dialog').open)bindCapture(selected.record,upload,selected.kind,{readOnly:!!inspectedTeacher});
 }
 
 let writtenStudent, activeRiskId='',returnRiskOnCaptureClose='';
 const riskStatus=item=>item.approved?'승인 완료':item.proof.length?'승인 대기':item.reply?'캡처 필요':item.guidance?'대응 기록 필요':'대응 피드백 필요';
-const riskCaseReason=item=>item.guidance?.reason||item.risk.reason||item.risk.signals?.filter(signal=>signal&&signal!=='위험 신호'&&signal!=='-').join(' · ')||'기록된 판단 사유가 없습니다.';
+const riskLabels=['단답률 80% 이상','자발 질문·요청 없음','학생 주도 조기 종료'];
+function activeRiskSignals(risk){
+  const recorded=risk.evidence?.signals;
+  if(Array.isArray(recorded))return recorded.filter(signal=>signal.status==='위험 신호');
+  return (risk.signals||[]).flatMap((status,index)=>status==='위험 신호'&&riskLabels[index]?[{label:riskLabels[index],status}]:[]);
+}
+const usefulRiskReason=text=>text&&!/기존\s*채점.*대조/.test(text)?text:'';
+function riskCaseReason(item){
+  return usefulRiskReason(item.guidance?.reason)||activeRiskSignals(item.risk).map(signal=>signal.label).join(' · ')||
+    usefulRiskReason(item.risk.reason)||'판단 사유 미등록';
+}
+function riskEvidenceMarkup(item){
+  const {risk}=item,signals=activeRiskSignals(risk),clips=risk.evidence?.clips||[];
+  const judgment=usefulRiskReason(item.guidance?.reason);
+  return `${risk.evidence?.interval?`<p class="evidence-session">첫 정규 수업 ${esc(risk.evidence.interval)}</p>`:''}
+    ${judgment?`<p class="risk-judgment"><strong>관리자 판단</strong> ${esc(judgment)}</p>`:''}
+    ${signals.length?`<ul class="risk-evidence-list">${signals.map(signal=>`<li><strong>${esc(signal.label)}</strong>
+      ${signal.note?`<figure class="evidence-quote"><figcaption>평가 원문</figcaption><blockquote>${esc(signal.note)}</blockquote></figure>`:''}</li>`).join('')}</ul>`:
+      `<p>${esc(riskCaseReason(item))}</p>`}
+    ${clips.map(observationMarkup).join('')}
+    ${sourceLink(risk.source,'이탈 위험 평가 원본 열기')}`;
+}
+function riskNextMarkup(item){
+  const prepared=item.guidance?.text;
+  if(prepared)return `<p>${esc(prepared)}</p>`;
+  if(item.risk.next)return `<p class="evidence-session">원본 평가의 다음 확인 항목</p><p>${esc(item.risk.next)}</p>`;
+  return '<p>학생의 풀이 과정과 막힌 부분을 질문하고, 확인한 내용을 아래에 남겨 주세요.</p>';
+}
+function teacherRiskForm(item,{inline=false}={}){
+  const owns=!config.admin&&ownStudentView()&&config.sheetMode;
+  if(!owns||item.approved)return item.reply?`<p>${esc(item.reply.text)}</p>`:'';
+  return `<form class="risk-work-form" data-risk-form="reply" data-risk-id="${esc(item.risk.id)}">
+    <label class="field">실제로 진행한 대응<textarea name="text" aria-label="실제로 진행한 대응" maxlength="2000" rows="3" required placeholder="학생에게 무엇을 확인했고, 어떤 조치를 했는지 적어 주세요.">${esc(item.reply?.text||'')}</textarea></label>
+    <div class="risk-form-actions"><span role="status" data-risk-status></span><button type="submit" class="button${item.reply?'':' primary'}">${item.reply?'대응 기록 수정':inline?'대응 기록 저장':'대응 기록 제출'}</button></div>
+    </form>`;
+}
 function lessonRiskNotice(row){
   if(!row.riskCases?.length)return '';
   return `<section class="lesson-risk-notice" aria-label="이탈 위험 대응">
@@ -2570,7 +2728,7 @@ $('#written-feedback-form').addEventListener('submit',async event=>{
   const form=event.currentTarget,button=form.querySelector('[type="submit"]');
   button.disabled=true;
   try{
-    const {value}=await post('/api/written-feedback',{studentId:writtenStudent.studentId,teacher:writtenStudent.teacher,text:form.elements.text.value});
+    const {value}=await post('/api/written-feedback',{studentId:writtenStudent.studentId,teacher:writtenStudent.teacher,finding:form.elements.finding.value,text:form.elements.text.value});
     board.rows.push(value);
     $('#written-feedback-dialog').close();
     lessonFeedbackKey=JSON.stringify([value.id,'written']);
@@ -2594,7 +2752,8 @@ function renderAdminRisk(){
   $('#admin-risk-count').textContent=`미완료 ${scoped.filter(item=>!item.approved).length}건 · 승인 대기 ${awaiting}건`;
   $('#admin-risk-rows').innerHTML=rows.map(item=>`<article class="admin-risk-row">
     <div><strong>${esc(item.risk.student)}</strong><small>${esc(item.risk.teacher)} · ${esc(item.risk.date||'')}</small></div>
-    <p>${esc(riskCaseReason(item))}</p><span class="lesson-status ${item.approved?'done':'pending'}">${riskStatus(item)}</span>
+    <div class="admin-risk-evidence-summary"><strong>${esc(riskCaseReason(item))}</strong>
+      <p>${esc((activeRiskSignals(item.risk).find(signal=>signal.note)?.note||item.risk.evidence?.clips?.[0]?.detail||'').slice(0,180))}</p></div><span class="lesson-status ${item.approved?'done':'pending'}">${riskStatus(item)}</span>
     <button type="button" class="button" data-open-risk="${esc(item.risk.id)}">대응 기록 보기</button>
   </article>`).join('')||'<p class="lesson-empty">조건에 맞는 이탈 위험 대응 기록이 없습니다.</p>';
 }
@@ -2609,18 +2768,22 @@ function openRiskWork(id){
   const body=$('#risk-work-body');
   $('#risk-work-meta').textContent=[risk.student,risk.teacher,risk.date,riskStatus(item)].filter(Boolean).join(' · ');
   const latestProof=item.proof[0];
-  body.innerHTML=`<section class="lesson-feedback-step"><h3>위험 판단 사유</h3><p>${esc(riskCaseReason(item))}</p></section>
-    ${admin?`<form class="risk-work-form" data-risk-form="guide">
-      <label class="field">위험 판단 사유<textarea name="reason" maxlength="2000" rows="2" required>${esc(item.guidance?.reason||risk.reason||'')}</textarea></label>
-      <label class="field">선생님에게 전달할 대응 피드백<textarea name="text" maxlength="2000" rows="3" required>${esc(item.guidance?.text||'')}</textarea></label>
+  const defaultReason=usefulRiskReason(item.guidance?.reason)||activeRiskSignals(risk)
+    .map(signal=>[signal.label,signal.note].filter(Boolean).join(' · ')).join('\n')||usefulRiskReason(risk.reason);
+  body.innerHTML=`<div class="${admin?'risk-admin-layout':'lesson-feedback-flow'}">
+    <section class="lesson-feedback-step"><h3>위험 판단 사유 및 원본 근거</h3>${riskEvidenceMarkup(item)}</section>
+    ${admin?`<form class="risk-work-form risk-admin-form" data-risk-form="guide">
+      <h3>선생님에게 전달할 피드백</h3>
+      ${risk.next?`<p class="risk-source-prompt"><strong>원본의 다음 확인</strong> ${esc(risk.next)}</p>`:''}
+      <label class="field">판단 사유<textarea name="reason" aria-label="판단 사유" maxlength="2000" rows="2" required>${esc(defaultReason)}</textarea></label>
+      <label class="field">선생님이 할 일<textarea name="text" aria-label="선생님이 할 일" maxlength="2000" rows="3" required placeholder="이번 수업에서 확인하거나 진행할 행동을 적어 주세요.">${esc(item.guidance?.text||'')}</textarea></label>
       <button type="submit" class="button primary">피드백 저장</button>
-    </form>`:`<section class="lesson-feedback-step lesson-feedback-guidance"><h3>관리자 대응 피드백</h3><p>${esc(item.guidance?.text||'아직 등록된 대응 피드백이 없습니다.')}</p></section>`}
+    </form>`:`<section class="lesson-feedback-step lesson-feedback-guidance"><h3>어떻게 대응할까요</h3>${riskNextMarkup(item)}</section>`}
+    </div>
     <section class="lesson-feedback-step"><h3>선생님 대응 기록</h3>
       ${item.reply?`<p>${esc(item.reply.text)}</p>`:'<p>아직 제출된 대응 기록이 없습니다.</p>'}
       ${item.previousReply?`<details><summary>이전 피드백에 대한 대응 기록</summary><p>${esc(item.previousReply.text)}</p></details>`:''}
-      ${writeTeacher&&!item.approved?`<form class="risk-work-form" data-risk-form="reply">
-        <label class="field">실제로 진행한 대응<textarea name="text" maxlength="2000" rows="3" required>${esc(item.reply?.text||'')}</textarea></label>
-        <button type="submit" class="button">${item.reply?'수정해서 다시 제출':'대응 기록 제출'}</button></form>`:''}
+      ${writeTeacher&&!item.approved?teacherRiskForm(item):''}
     </section>
     ${item.record?`<section class="lesson-feedback-step"><h3>대응 캡처</h3>
       ${writeTeacher&&!item.approved?`<button class="button primary risk-upload-button" type="button" data-risk-capture>${latestProof?'캡처 보기 · 추가':'대응 캡처 올리기'}</button>`:''}
@@ -2656,11 +2819,11 @@ $('#risk-work-body').addEventListener('click',event=>{
   $('#risk-work-dialog').close();
   openCapture(item.record.id);
 });
-$('#risk-work-body').addEventListener('submit',async event=>{
+async function submitRiskForm(event){
   const form=event.target;
   if(!form.matches('[data-risk-form]'))return;
   event.preventDefault();
-  const id=activeRiskId,risk=board.risk.find(row=>row.id===id);
+  const id=form.dataset.riskId||activeRiskId,risk=board.risk.find(row=>row.id===id);
   if(!risk)return;
   const item=logic.riskCase(board,risk),action=form.dataset.riskForm,button=form.querySelector('button');
   button.disabled=true;
@@ -2676,13 +2839,16 @@ $('#risk-work-body').addEventListener('submit',async event=>{
     if(action==='approve')(board.riskApprovals??={})[item.reply.id]=value;
     render();
     if($('#risk-work-dialog').open&&activeRiskId===id)openRiskWork(id);
-    toast(action==='approve'?'이탈 위험 대응을 승인했습니다.':action==='reply'?'대응 기록을 제출했습니다. 이어서 캡처를 올려 주세요.':'대응 피드백을 저장했습니다.');
+    toast(action==='approve'?'이탈 위험 대응을 승인했습니다.':action==='reply'?'대응 기록을 저장했습니다. 캡처를 추가할 수 있습니다.':'대응 피드백을 저장했습니다.');
   }catch(error){
-    const status=$('#risk-work-status');
+    const status=form.querySelector('[data-risk-status]')||$('#risk-work-status');
     if(status)status.textContent=error.message;
     button.disabled=false;
   }
-});
+}
+
+$('#risk-work-body').addEventListener('submit',submitRiskForm);
+$('#lesson-risk-reply').addEventListener('submit',submitRiskForm);
 
 function lessonAccessExpiry(end,today){
   const left=logic.expiryDays(end,today);
@@ -2841,7 +3007,18 @@ $('#lesson-student-detail').addEventListener('change',async event=>{
     toast(error.message);
   }
 });
+$('#lesson-risk-reply').addEventListener('click',event=>{
+  const button=event.target.closest('[data-open-risk]');
+  if(button)openRiskWork(button.dataset.openRisk);
+});
 $('#lesson-student-copy').addEventListener('click',event=>{
+  const pick=event.target.closest('[data-pick-risk]');
+  if(pick){
+    lessonFeedbackKey=JSON.stringify([pick.dataset.pickRisk,'risk']);
+    renderLessonStudent();
+    $('#lesson-student-copy [data-pick-risk][aria-pressed="true"]')?.focus();
+    return;
+  }
   const write=event.target.closest('[data-write-feedback]');
   if(write){
     const row=rosterSelection.find(student=>student.key===lessonStudentKey&&student.scheduledStart===lessonStudentStart);
