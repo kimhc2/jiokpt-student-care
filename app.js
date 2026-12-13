@@ -582,14 +582,15 @@ function loadPresetFeeds(refresh=false){
 }
 
 function presetFeedCounts(items){
-  const totals={all:0,regular:0,hell:0,formative:0,wrong:0};
+  const totals={all:0,regular:0,hell:0,formative:0,wrong:0,reserved:0};
   for(const item of items){
-    const [,,kind,,,formative,wrong]=item;
+    const [,,kind,,,formative,wrong,,status]=item;
     totals.all++;
     if(kind==='정규')totals.regular++;
     if(kind==='지옥방')totals.hell++;
     if(formative)totals.formative++;
     if(wrong)totals.wrong++;
+    if(status==='예약')totals.reserved++;
   }
   return totals;
 }
@@ -648,17 +649,20 @@ function renderPresetFeeds(){
   const totals=new Map(days.map(day=>[day,presetFeedCounts(presetFeedEntries.flatMap(({id})=>indexByDay.get(day).get(id)||[]))]));
   const selected=totals.get(rosterDate), fridayTotal=totals.get(friday);
   const wrongValue=!covered(friday)?'—':snapshot.source.hasWrongType?fridayTotal.wrong+'건':fridayTotal.wrong?fridayTotal.wrong+'건 확인':'확인 불가';
+  const hasReservations=snapshot.source.hasReservationStatus;
   const weekdayName=presetFeedDayLabel(rosterDate);
   const value=(day,count)=>covered(day)?count+'건':'—';
   metrics.innerHTML=[
     [weekdayName+' 전체 피드',value(rosterDate,selected.all)],
     [weekdayName+' 정규 · 지옥방',covered(rosterDate)?selected.regular+'건 · '+selected.hell+'건':'—'],
+    [weekdayName+' 발송 · 예약',covered(rosterDate)&&hasReservations?(selected.all-selected.reserved)+'건 · '+selected.reserved+'건':'—'],
     [presetFeedDayLabel(friday)+' 형성평가',value(friday,fridayTotal.formative)],
     [presetFeedDayLabel(friday)+' 오답',wrongValue],
   ].map(([label,count])=>`<div><span>${esc(label)}</span><strong>${count}</strong></div>`).join('');
   status.textContent=presetFeedError?'조회 실패 · 마지막으로 가져온 결과를 표시합니다. '+presetFeedError:
     !covered(rosterDate)?'선택한 날짜는 가져온 조회 기간 밖입니다.':
-    '날짜 칸을 누르면 피드 제목을 볼 수 있습니다. 이 결과에는 예약 상태가 없으며 오답은 제목으로 확인되는 항목만 표시합니다.';
+    hasReservations?'학습 예정일 기준입니다. 날짜 칸을 누르면 커리 제목과 예약 발송 시각을 볼 수 있습니다.':
+    '이전 조회분에는 예약 상태가 없습니다. 날짜 칸을 누르면 피드 제목을 볼 수 있습니다.';
   grid.innerHTML=`<table class="preset-feed-table"><thead><tr><th scope="col">학생 ${filtered.length}명</th>${days.map(day=>`<th scope="col" ${day===rosterDate?'class="current"':''}><button type="button" data-feed-date="${day}" aria-pressed="${day===rosterDate}">${presetFeedDayLabel(day)}</button></th>`).join('')}</tr></thead>
     <tbody>${presetFeedEntries.map(({row,id},index)=>`<tr><th scope="row"><strong>${esc(row.student)}</strong><small>${esc([row.grade,row.teacher].filter(Boolean).join(' · '))}</small></th>
     ${days.map(day=>{
@@ -669,6 +673,7 @@ function renderPresetFeeds(){
       return `<td class="${scheduled?'preset-feed-scheduled':''} ${day===rosterDate?'current':''}">
         ${entries.length?`<button type="button" class="preset-feed-cell" data-feed-student="${index}" data-feed-day="${day}" aria-label="${esc(row.student)} ${presetFeedDayLabel(day)} 피드 ${counts.all}건">
           <strong>${counts.all}건</strong><span class="preset-feed-kinds">${counts.regular?`<span class="regular">정규 ${counts.regular}</span>`:''}${counts.hell?`<span class="hell">지옥방 ${counts.hell}</span>`:''}</span>
+          ${counts.reserved?`<small class="preset-feed-reserved">예약 ${counts.reserved}건</small>`:''}
           ${counts.formative||counts.wrong?`<small>${counts.formative?'형성평가 '+counts.formative:''}${counts.formative&&counts.wrong?' · ':''}${counts.wrong?'오답 '+counts.wrong:''}</small>`:''}</button>`:`<span class="preset-feed-muted">${scheduled?'조회 0건':'—'}</span>`}
       </td>`;
     }).join('')}</tr>`).join('')||`<tr><td colspan="8" class="lesson-empty">조건에 맞는 학생이 없습니다.</td></tr>`}</tbody>
@@ -681,10 +686,13 @@ function openPresetFeedDetail(index,day){
   const items=(presetFeedSnapshot?.days[day]||[]).filter(item=>item[1]===entry.id);
   if(!items.length)return;
   $('#preset-feed-detail-title').textContent=entry.row.student+' · '+presetFeedDayLabel(day);
-  $('#preset-feed-detail-meta').textContent=[entry.row.teacher,items.length+'건'].filter(Boolean).join(' · ');
-  $('#preset-feed-detail-body').innerHTML=`<ul class="preset-feed-detail-list">${items.map(([, ,kind,title,curriculum,formative,wrong,complete])=>`<li>
-    <div><span class="preset-feed-kind ${kind==='지옥방'?'hell':'regular'}">${esc(kind)}</span> <strong>${esc(title||'제목 없음')}</strong></div>
-    <small>${esc([curriculum,formative?'형성평가':'',wrong?'오답':'',complete?'이행률 100%':''].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>`;
+  const counts=presetFeedCounts(items);
+  const hasReservations=presetFeedSnapshot.source.hasReservationStatus;
+  const countLabel=hasReservations?`발송 ${counts.all-counts.reserved}건 · 예약 ${counts.reserved}건`:items.length+'건';
+  $('#preset-feed-detail-meta').textContent=[entry.row.teacher,countLabel].filter(Boolean).join(' · ');
+  $('#preset-feed-detail-body').innerHTML=`<ul class="preset-feed-detail-list">${items.map(([, ,kind,title,curriculum,formative,wrong,complete,status,scheduledAt])=>`<li>
+    <div><span class="preset-feed-kind ${kind==='지옥방'?'hell':'regular'}">${esc(kind)}</span> <strong>${esc(title||'제목 없음')}</strong> ${hasReservations?`<span class="preset-feed-kind ${status==='예약'?'reserved':'sent'}">${status==='예약'?'예약':'발송'}</span>`:''}</div>
+    <small>${esc([curriculum,formative?'형성평가':'',wrong?'오답':'',complete?'이행률 100%':'',status==='예약'&&scheduledAt?'발송 예정 '+captureTime(scheduledAt.replace(' ','T')+'+09:00'):''].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>`;
   $('#preset-feed-detail').showModal();
 }
 
@@ -694,6 +702,8 @@ function changePresetFeedDate(date){
   scheduleSlot='';
   renderPresetFeeds();
 }
+$('#preset-feed-prev-week').addEventListener('click',()=>changePresetFeedDate(presetFeedShift(rosterDate,-7)));
+$('#preset-feed-next-week').addEventListener('click',()=>changePresetFeedDate(presetFeedShift(rosterDate,7)));
 $('#preset-feed-prev').addEventListener('click',()=>changePresetFeedDate(presetFeedShift(rosterDate,-1)));
 $('#preset-feed-next').addEventListener('click',()=>changePresetFeedDate(presetFeedShift(rosterDate,1)));
 $('#preset-feed-today').addEventListener('click',()=>changePresetFeedDate(todayInKorea()));

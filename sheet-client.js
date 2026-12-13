@@ -23,7 +23,10 @@ async function presetFeeds(){
   const source=parse(data[0][1],null);
   if(!source?.start||!source?.end)throw Error('피드 자료의 조회 기간을 확인하지 못했습니다.');
   const days={};
-  for(const [day,chunk] of data.slice(1)){
+  for(const [storedDay,chunk] of data.slice(1)){
+    const day=typeof storedDay==='number'&&storedDay>=40000&&storedDay<80000
+      ?new Date(Date.UTC(1899,11,30)+storedDay*86400000).toISOString().slice(0,10)
+      :String(storedDay??'').replace(/^D:/,'');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(day))continue;
     const items=parse(chunk,null);
     if(!Array.isArray(items))throw Error('피드 자료 일부를 읽지 못했습니다. 다시 시도해 주세요.');
