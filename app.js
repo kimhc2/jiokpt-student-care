@@ -205,6 +205,32 @@ function renderAdminCaptures(){
 }
 
 function renderUserKey(){const s=integrationStatus[$('#user-key-kind').value]||{};$('#user-key-status').textContent=config.offline?'화면 확인용 · 실제 키를 입력하지 마세요. 로그인된 서버에서 저장할 수 있습니다.':s.hasUserKey?'User 키 저장됨 · 키는 다시 표시하지 않습니다.':s.configured?'User 키 미등록':'먼저 Redash 연결에서 기존 쿼리와 기본 키를 연결해 주세요.';$('#admin-user-key').disabled=!!config.offline;$('#save-user-key').disabled=!!config.offline||!s.configured;}
+let workReadBusy=false,workReadAt=0,workRefreshTimer;
+async function refreshLessonWork(force=false){
+  if(!globalThis.PTSheets||!config?.user||$('#app').hidden||document.hidden||workReadBusy||
+    captureSaving||websiteRefresh||$('#refresh').disabled||document.querySelector('dialog[open]')||
+    document.activeElement?.matches('input,textarea,[contenteditable="true"]'))return;
+  if(!force&&Date.now()-workReadAt<25000)return;
+  workReadBusy=true;
+  workReadAt=Date.now();
+  const currentBoard=board;
+  try{
+    const updated=await api('/api/lesson-work');
+    if(!updated||currentBoard!==board||$('#app').hidden||document.querySelector('dialog[open]')||
+      document.activeElement?.matches('input,textarea,[contenteditable="true"]'))return;
+    const changed=Object.keys(updated).some(key=>JSON.stringify(updated[key])!==JSON.stringify(board[key]));
+    if(!changed)return;
+    Object.assign(board,updated);
+    render();
+  }catch(error){
+    if(force&&!$('#app').hidden)toast(error.message);
+  }finally{workReadBusy=false;}
+}
+function startWorkRefresh(){
+  if(!globalThis.PTSheets||workRefreshTimer)return;
+  workRefreshTimer=setInterval(()=>{void refreshLessonWork();},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshLessonWork();});
+}
 async function loadBoard(){
   const button=$('#refresh');
   button.disabled=true;
@@ -381,7 +407,7 @@ const sourceNames={payments:'결제내역 Redash',lms:'LMS Redash'};
 const phaseNames={queued:'Google 스크립트 실행 대기 중',requesting:'실행 요청 중',running:'쿼리 실행 완료 대기 중',fetching:'결과 가져오는 중','retrying-user-key':'등록된 User 키로 재시도 중',importing:'학생 자료에 반영 중',done:'반영 완료',failed:'실패 · 기존 자료 유지'};
 const formatStamp=s=>s?new Date(s).toLocaleString('ko-KR'):'아직 없음';
 function renderAdmin(){const s=integrationStatus[selectedSource]||{},busy=s.running||refreshInFlight.has(selectedSource);$('#source-tabs').innerHTML=Object.entries(sourceNames).map(([kind,title])=>`<button data-source="${kind}" class="${kind===selectedSource?'selected':''}">${title}<span>${integrationStatus[kind]?.configured?'연결됨':'미연결'}</span></button>`).join('');$('#redash-detail').innerHTML=`<article class="redash-card"><h3>${sourceNames[selectedSource]}</h3><p class="redash-query">${s.queryUrl?esc(s.queryUrl):selectedSource==='lms'?'추후 전달받을 LMS 쿼리를 여기에 연결합니다.':'기존 결제내역 쿼리를 여기에 연결합니다.'}</p>${config.offline?'<p class="redash-error">화면 확인용 파일입니다. 실제 키 입력·갱신은 로그인된 서버의 관리자 탭에서 가능합니다.</p>':''}<dl class="redash-stats"><div><dt>쿼리 결과 생성 시각</dt><dd>${formatStamp(s.queryRetrievedAt)}</dd></div><div><dt>사이트 반영 시각</dt><dd>${formatStamp(s.lastSuccess)}</dd></div><div><dt>키 보관 상태</dt><dd>${s.configured?(s.keyType==='user'?'User 키':'쿼리 키')+' 저장됨'+(s.hasUserKey?' · 대체 User 키 저장됨':''):'등록 전'}</dd></div><div><dt>자동 실행 후 가져오기</dt><dd>${s.configured&&s.autoRefresh!==false?(s.intervalMinutes||30)+'분 간격':'사용 안 함'}</dd></div><div><dt>최근 반영 건수</dt><dd>${s.lastRows??'-'}</dd></div><div><dt>최근 사용한 키 종류</dt><dd>${s.lastKeyUsed==='user'?'User 키':s.lastKeyUsed==='query'?'쿼리 키':'-'}</dd></div></dl>${s.lastError?'<p class="redash-error">'+esc(s.lastError)+'</p>':''}<p class="redash-progress" role="status">${phaseNames[s.phase]||(s.configured?'연결 설정 완료':'연결 설정 필요')}</p><div class="redash-actions"><button class="button primary" data-run-source="${selectedSource}" ${!s.configured||busy||config.offline?'disabled':''}>최신 실행 후 가져오기</button><button class="button" data-cache-source="${selectedSource}" ${!s.configured||busy||config.offline?'disabled':''}>저장된 결과만 가져오기</button><button class="button" data-edit-source="${selectedSource}" ${busy||config.offline?'disabled':''}>${s.requiresUserKey?'User 키 등록 / 설정':'연결 설정 / 키 변경'}</button></div></article>`;}
-let integrationRequest;function updateIntegrationStatus(){if(config.offline)return Promise.resolve();if(integrationRequest)return integrationRequest;integrationRequest=api('/api/integrations').then(value=>{integrationStatus=value;if(view==='admin')renderDashboard();}).catch(e=>toast(e.message)).finally(()=>integrationRequest=null);return integrationRequest;}function openAdmin(){if(!config.admin)return;inspectedTeacher='';lessonConsoleRoute='';view='admin';render();void updateIntegrationStatus();}
+let integrationRequest;function updateIntegrationStatus(){if(config.offline)return Promise.resolve();if(integrationRequest)return integrationRequest;integrationRequest=api('/api/integrations').then(value=>{integrationStatus=value;if(view==='admin'&&adminSection==='data')renderDashboard();}).catch(e=>toast(e.message)).finally(()=>integrationRequest=null);return integrationRequest;}function openAdmin(){if(!config.admin)return;inspectedTeacher='';lessonConsoleRoute='';view='admin';render();void refreshLessonWork(true);void updateIntegrationStatus();}
 let websiteRefresh;
 const refreshLabels={payments:'결제',lms:'LMS 시간표',feeds:'피드'};
 
@@ -459,7 +485,7 @@ function fillIntegration(){const s=integrationStatus[$('#integration-kind').valu
 $('#integration-open').addEventListener('click',()=>{adminSection='overview';openAdmin();});$('#teacher-workspace').addEventListener('click',()=>{inspectedTeacher='';lessonConsoleRoute='';view='schedule';render();});$('#integration-close').addEventListener('click',()=>$('#integration-dialog').close());$('#integration-kind').addEventListener('change',fillIntegration);
 async function saveIntegration(fresh){const kind=$('#integration-kind').value;let input;try{input={queryUrl:$('#query-url').value,apiKey:$('#query-key').value,keyType:$('#query-key-type').value,userApiKey:$('#query-user-key').value,clearUserKey:$('#query-clear-user-key').checked,autoRefresh:$('#query-auto').checked,intervalMinutes:Number($('#query-interval').value),mapping:JSON.parse($('#query-mapping').value||'{}'),parameters:JSON.parse($('#query-parameters').value||'{}'),activeValue:$('#query-active').value};}catch{return toast('열 연결·파라미터 JSON을 확인해 주세요.');}const buttons=[...$('#integration-form').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{$('#integration-state').textContent='연결 저장 중…';integrationStatus=await post('/api/integrations/'+kind,input);$('#query-key').value='';$('#query-user-key').value='';$('#integration-dialog').close();selectedSource=kind;await refreshSource(kind,fresh);}catch(e){$('#query-key').value='';$('#query-user-key').value='';$('#integration-state').textContent=e.message;}finally{buttons.forEach(b=>b.disabled=false);}}
 $('#integration-form').addEventListener('submit',e=>{e.preventDefault();saveIntegration(true);});$('#query-cache').addEventListener('click',()=>saveIntegration(false));
-async function start(){try{try{const p=JSON.parse(localStorage.getItem('pt-view')||'{}');teacher=p.teacher||teacher;date=p.date||date;}catch{}const startup=await api('/api/bootstrap');const initialBoard=startup.board;const {board:unused,...settings}=startup;config=settings;if(!config.user)return showLogin();if(!config.admin&&view==='admin')view='schedule';$('#login').hidden=true;$('#app').hidden=false;$('#mode').textContent=config.preview?'이 컴퓨터 미리보기':'회사 계정으로 이용 중';$('#account').textContent=config.user.name;$('#logout').hidden=config.preview;$('#integration-open').hidden=!config.admin;$('#refresh').textContent=config.admin&&globalThis.PTSheets?'Redash 최신화':'자료 새로고침';$('#refresh-progress').textContent='';if(initialBoard){board=initialBoard;if(!teacher)teacher=board.preferredTeacher||'';render();}else await loadBoard();$('#startup').hidden=true;if(!config.offline&&globalThis.navigator?.serviceWorker)navigator.serviceWorker.register('./sw.js').catch(()=>{});if(config.admin&&!config.offline)setTimeout(()=>updateIntegrationStatus(),0);const setup=new URLSearchParams(location.search).get('setup');if(config.admin&&!config.offline&&['payments','lms'].includes(setup)){selectedSource=setup;adminSection='data';await openAdmin();$('#integration-kind').value=setup;fillIntegration();$('#integration-dialog').showModal();}}catch(e){$('#startup').hidden=true;$('#login').hidden=false;$('#login-message').textContent='화면을 불러오지 못했습니다. 서버 연결을 확인해 주세요.';}}
+async function start(){try{try{const p=JSON.parse(localStorage.getItem('pt-view')||'{}');teacher=p.teacher||teacher;date=p.date||date;}catch{}const startup=await api('/api/bootstrap');const initialBoard=startup.board;const {board:unused,...settings}=startup;config=settings;if(!config.user)return showLogin();if(!config.admin&&view==='admin')view='schedule';$('#login').hidden=true;$('#app').hidden=false;$('#mode').textContent=config.preview?'이 컴퓨터 미리보기':'회사 계정으로 이용 중';$('#account').textContent=config.user.name;$('#logout').hidden=config.preview;$('#integration-open').hidden=!config.admin;$('#refresh').textContent=config.admin&&globalThis.PTSheets?'Redash 최신화':'자료 새로고침';$('#refresh-progress').textContent='';if(initialBoard){board=initialBoard;if(!teacher)teacher=board.preferredTeacher||'';render();}else await loadBoard();$('#startup').hidden=true;if(!config.offline&&globalThis.navigator?.serviceWorker)navigator.serviceWorker.register('./sw.js').catch(()=>{});startWorkRefresh();if(config.admin&&!config.offline)setTimeout(()=>updateIntegrationStatus(),0);const setup=new URLSearchParams(location.search).get('setup');if(config.admin&&!config.offline&&['payments','lms'].includes(setup)){selectedSource=setup;adminSection='data';await openAdmin();$('#integration-kind').value=setup;fillIntegration();$('#integration-dialog').showModal();}}catch(e){$('#startup').hidden=true;$('#login').hidden=false;$('#login-message').textContent='화면을 불러오지 못했습니다. 서버 연결을 확인해 주세요.';}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;const state=sortState[b.dataset.sort];state.direction=state.key===b.dataset.key&&state.direction==='asc'?'desc':'asc';state.key=b.dataset.key;render();});
 $('#admin-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-admin]');if(b){adminSection=b.dataset.admin;$('#admin-user-key').value='';renderDashboard();}});
 $('#admin-date').addEventListener('change',()=>{adminDate=$('#admin-date').value;renderDashboard();});
@@ -997,7 +1023,7 @@ function renderLessonStudent(){
     ${items.length?`${choices?`<div class="lesson-feedback-options" aria-label="피드백 선택">${choices}</div>`:''}${lessonFeedbackCopy(selected)}`:'<p class="lesson-empty">이 학생에게 등록된 피드백이 없습니다.</p>'}
     ${note?`<details class="lesson-context"><summary>기존 수업 메모</summary><p>${esc(note)}</p></details>`:''}`;
   host.hidden=!selected;
-  if(selected)bindCapture(selected.record,host,selected.kind);
+  if(selected)bindCapture(selected.record,host,selected.kind,{readOnly:!!inspectedTeacher});
 }
 
 function renderLessonSplit(groups){
@@ -1030,7 +1056,7 @@ function renderMyWork(){
   const count=all.filter(item=>!item.done).length;
   panel.innerHTML=`<header><h2>남은 일 ${count}건</h2><button type="button" id="work-history" class="button" aria-pressed="${completedWorkVisible}">${completedWorkVisible?'남은 일 보기':'처리 이력 보기'}</button></header>
     ${workItems.length?workItems.map((item,index)=>`<article class="work-item"><div><strong>${esc(item.student)}</strong><small>${esc(item.date||'')}</small></div><div><strong>${esc(item.revision?'보완 요청':kindNames[item.kind]||item.title)}</strong><p>${esc(item.revision?.note||item.detail||'')}</p></div>
-      ${item.record?`<button class="button" type="button" data-work-capture="${index}">${item.done?'캡처 보기':'캡처 올리기'}</button>`:!config.admin?`<button class="button" type="button" data-work-status="${index}">${item.done?'다시 열기':'처리함'}</button>`:''}</article>`).join(''):`<p class="lesson-empty">${completedWorkVisible?'처리한 일이 없습니다.':'남은 일이 없습니다.'}</p>`}`;
+      ${item.record?`<button class="button" type="button" data-work-capture="${index}">${config.admin?'피드백 보기':item.done?'캡처 보기':'캡처 올리기'}</button>`:!config.admin?`<button class="button" type="button" data-work-status="${index}">${item.done?'다시 열기':'처리함'}</button>`:''}</article>`).join(''):`<p class="lesson-empty">${completedWorkVisible?'처리한 일이 없습니다.':'남은 일이 없습니다.'}</p>`}`;
 }
 $('#my-work-open').addEventListener('click',()=>{
   lessonConsoleRoute='';
@@ -1038,7 +1064,8 @@ $('#my-work-open').addEventListener('click',()=>{
   rosterDate=todayInKorea();
   completedWorkVisible=false;
   render();
-  $('#my-work-panel').scrollIntoView({block:'start'});
+  if(!$('#my-work-panel').hidden)$('#my-work-panel').scrollIntoView({block:'start'});
+  void refreshLessonWork(true);
 });
 $('#my-work-panel').addEventListener('click',async event=>{
   if(event.target.id==='work-history'){
@@ -1052,7 +1079,8 @@ $('#my-work-panel').addEventListener('click',async event=>{
     const item=workItems[Number(capture.dataset.workCapture)], record=board.rows.find(row=>row.id===item?.record);
     if(!record)return;
     $('#capture-student').textContent=record.student+' · '+record.date;
-    $('#capture-review-copy').innerHTML=lessonFeedbackCopy({record,kind:item.kind,text:item.detail});
+    const revise=item.revision?`<section class="lesson-feedback-copy"><h3>보완 요청</h3><p>${esc(item.revision.note||'기존 대응 캡처를 확인하고 보완해 주세요.')}</p></section>`:'';
+    $('#capture-review-copy').innerHTML=lessonFeedbackCopy({record,kind:item.kind,text:item.detail})+revise;
     $('#capture-review-copy').hidden=false;
     bindCapture(record,$('#capture-dialog-body'),item.kind,{readOnly:item.done||config.admin});
     $('#capture-dialog').showModal();
@@ -1106,6 +1134,7 @@ $('#lesson-workflow').addEventListener('click',event=>{
   view=button.dataset.lessonView;
   lessonConsoleRoute=view==='prepare'?'feed':'';
   render();
+  if(view==='review')void refreshLessonWork(true);
 });
 $('#lesson-student-list').addEventListener('click',event=>{
   const button=event.target.closest('[data-lesson-student]');
