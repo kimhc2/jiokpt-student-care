@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IAY/Edcw1v2Dx9JMa9IsauT4SsMUQ11piNoZgy5N60U=' https://accounts.google.com/gsi/client; connect-src 'self' https://sheets.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com chrome-extension://eniemhopphfblgfpbkaghdnldiejpkoj; img-src 'self' blob: data:; style-src 'self' 'sha256-T7VppWrftfGD88R9mSM/ySCdtKnKwHy250MFbpZapoY=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지옥PT · 학생 관리</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#222d3b;background:#f5f6f8;font-size:13px;--muted:#7b8593;--line:#e5e8ed;--accent:#315ce4}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #315ce4;outline-offset:2px}[hidden]{display:none!important}button{background:white;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 10px}button:disabled{opacity:.45;cursor:default}#app{display:flex;min-height:100vh}aside{width:150px;flex-shrink:0;background:white;border-right:1px solid var(--line);padding:25px 13px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;padding:0 6px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}.brand-mark{display:inline-grid;place-items:center;width:31px;height:34px;background:#222d3b;color:white;font-size:13px;border-radius:7px;font-weight:800}.nav-label{margin:42px 11px 10px;color:#929aa7;font-size:10px;font-weight:700;letter-spacing:1px}nav{display:flex;flex-direction:column;gap:5px}nav button{border:0;text-align:left;padding:10px 12px;background:transparent;font-weight:600;color:#66717f;display:flex;justify-content:space-between;align-items:center}nav button.selected{background:#edf1ff;color:#315ce4}nav button span{font-size:10px;border-radius:4px;background:#f0f2f6;padding:2px 5px;color:#7c8696}nav button.selected span{background:#e0e8ff;color:#315ce4}.side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:13px;padding:10px 5px;color:#6d7787;font-size:11px}.side-bottom small{font-size:10px;overflow-wrap:anywhere;color:#929aa7}.text-button{border:0;padding:0;text-align:left;background:transparent;color:#7b8593;font-size:11px}main{min-width:0;flex:1;padding:28px 24px 20px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:10px}.eyebrow{color:#8a94a3;font-size:11px}h1{font-size:23px;letter-spacing:-.8px;margin:6px 0 0}h2{font-size:20px;letter-spacing:-.5px;margin:5px 0 0}.top-right{display:flex;align-items:center;gap:12px}.mode{font-size:10px;color:#87909e}.button{padding:8px 12px;font-size:12px;font-weight:600}.primary{background:var(--accent);border-color:var(--accent);color:white}.board{border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.date-controls{display:flex;gap:8px;align-items:center;white-space:nowrap}.date-controls button{border:0;padding:2px 5px;font-size:18px;color:#7f8998}.date-controls select{border:0;background:transparent;font-weight:700;color:#2f3948;padding:4px 1px;font-size:13px}.separator{width:1px;height:14px;background:var(--line);margin:0 3px}.quiet{color:var(--muted);font-size:12px}.search{border:1px solid var(--line);border-radius:6px;display:flex;gap:6px;align-items:center;padding:6px 9px;color:#8c96a5}.search input{border:0;outline:none;width:115px;font-size:12px}.table-scroll{overflow:auto;max-height:calc(100vh - 234px);min-height:300px}table{width:100%;min-width:1130px;table-layout:fixed;border-collapse:separate;border-spacing:0}.c-time{width:76px}.c-student{width:74px}.c-trait{width:158px}.c-request{width:135px}.c-pre,.c-first{width:141px}.c-issue{width:88px}.c-note{width:132px}.c-capture{width:94px}th{text-align:left;background:#f7f8fa;position:sticky;top:0;z-index:3;padding:11px 10px;font-size:11px;color:#7e8896;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:9px 10px;border-bottom:1px solid #eef0f4;vertical-align:middle;line-height:1.5;font-size:12px;white-space:pre-line;overflow-wrap:anywhere;background:white}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.time{font-size:11px;color:#7c8795;white-space:normal}.time small{font-size:10px;color:#9aa3ae}.student{font-weight:750;font-size:13px;color:#273241;white-space:nowrap}.dash{color:#b5bcc6}.request:not(.dash){color:#8a601d}.pill{display:inline-block;font-size:10px;background:#fff3de;color:#a17631;border-radius:4px;padding:1px 5px;white-space:nowrap;margin:2px 3px 2px 0}.note{width:100%;min-height:28px;height:28px;max-height:76px;resize:none;border:1px solid transparent;border-radius:5px;background:transparent;line-height:1.5;padding:4px;color:#465165;font-size:12px;display:block;overflow:auto}.note:hover{border-color:#e0e5ed}.note:focus{outline:1px solid #93aafd;border-color:#93aafd}.note::placeholder{color:#b3bbc6}.capture-button{font-size:11px;padding:5px 7px;border-color:#dfe5ef;background:white;color:#65738a;white-space:nowrap}.capture-button.has{color:#315ce4;background:#f1f4ff;border-color:#dbe4ff}.board-foot{display:flex;justify-content:space-between;padding:10px 15px;font-size:10px;color:#929ba8;border-top:1px solid var(--line);gap:10px}footer{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#9aa2ae;padding:13px 2px}.empty{padding:70px 15px;text-align:center;color:#8c96a3}dialog{border:1px solid var(--line);border-radius:14px;padding:0;width:600px;max-width:calc(100vw - 28px);max-height:90vh;box-shadow:0 20px 80px #1327482b}dialog::backdrop{background:#16233866}.dialog-top{display:flex;justify-content:space-between;padding:22px 25px 18px;border-bottom:1px solid var(--line)}.close{border:0;font-size:25px;color:#8b95a2;padding:0 4px}.dialog-body{padding:18px 25px 25px;max-height:72vh;overflow:auto}.field{display:block;font-size:12px;font-weight:600;margin-top:16px}.field input,.field select{width:100%;display:block;border:1px solid #dce2eb;border-radius:6px;padding:10px;background:white;margin-top:7px;color:#455367}.drop{border:1px dashed #bfcce6;border-radius:8px;background:#f8faff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:110px;margin-top:18px;padding:18px;cursor:pointer;color:#5272bd}.drop small{font-size:10px;color:#929daf;text-align:center}.drop.dragging{background:#edf2ff;outline:2px solid #aac0ff}.drop img{max-height:180px;max-width:100%;border-radius:5px}.capture-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:#8290a6}.history-heading{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:23px;padding-top:15px}.history-heading h3{font-size:12px}.history-heading a{font-size:10px;color:#657ca9}.capture-item{border:1px solid var(--line);border-radius:7px;padding:11px;margin:8px 0}.capture-item>div{display:flex;justify-content:space-between;font-size:10px;color:#8b96a7;gap:10px}.capture-item img{display:block;max-width:100%;max-height:260px;margin-top:10px;border-radius:4px}.capture-item p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}.small{font-size:10px;line-height:1.6}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#26364f;color:white;padding:11px 18px;border-radius:8px;box-shadow:0 5px 25px #22334425;font-size:12px;z-index:20}.login{min-height:100vh;display:grid;place-items:center}.login-box{background:white;border:1px solid var(--line);border-radius:14px;padding:38px;width:390px;max-width:90vw}.login-box h1{margin-top:22px}.login-box p{color:#8390a4;font-size:12px;line-height:1.7;margin:13px 0 20px}.login-box #login-message{font-size:11px;color:#a66c44}th:nth-child(1),td:nth-child(1){position:sticky;left:0;z-index:1}th:nth-child(2),td:nth-child(2){position:sticky;left:76px;z-index:1;border-right:1px solid var(--line)}th:nth-child(1),th:nth-child(2){z-index:4}@media(max-width:760px){#app{display:block}aside{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:14px;white-space:nowrap}.brand-mark{width:26px;height:28px;font-size:11px}.brand small,.nav-label,.side-bottom{display:none}nav{flex-direction:row;overflow:auto;gap:2px}nav button{white-space:nowrap;padding:7px 9px;font-size:11px;gap:5px}nav button span{display:none}main{padding:20px 12px}header{margin-bottom:17px}h1{font-size:21px}.mode{max-width:95px;text-align:right}.toolbar{padding:11px 10px;flex-wrap:wrap}.date-controls{gap:5px}.search{margin-left:auto}.search input{width:90px}.table-scroll{max-height:70vh}.board-foot,footer{flex-wrap:wrap}.dialog-body{padding:15px 18px}.dialog-top{padding:18px}}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K+WK8ZuD2fNU4XPXTuyQo2TqdG4cNPAF1kssdGOxdBY=' https://accounts.google.com/gsi/client; connect-src 'self' https://sheets.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com chrome-extension://eniemhopphfblgfpbkaghdnldiejpkoj; img-src 'self' blob: data:; style-src 'self' 'sha256-laKQu3NboqZNMvW6iGcb1Caz5+SU+Vi1Wn/RNJLHKVQ=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지옥PT · 학생 관리</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#222d3b;background:#f5f6f8;font-size:13px;--muted:#7b8593;--line:#e5e8ed;--accent:#315ce4}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #315ce4;outline-offset:2px}[hidden]{display:none!important}button{background:white;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 10px}button:disabled{opacity:.45;cursor:default}#app{display:flex;min-height:100vh}aside{width:150px;flex-shrink:0;background:white;border-right:1px solid var(--line);padding:25px 13px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;padding:0 6px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}.brand-mark{display:inline-grid;place-items:center;width:31px;height:34px;background:#222d3b;color:white;font-size:13px;border-radius:7px;font-weight:800}.nav-label{margin:42px 11px 10px;color:#929aa7;font-size:10px;font-weight:700;letter-spacing:1px}nav{display:flex;flex-direction:column;gap:5px}nav button{border:0;text-align:left;padding:10px 12px;background:transparent;font-weight:600;color:#66717f;display:flex;justify-content:space-between;align-items:center}nav button.selected{background:#edf1ff;color:#315ce4}nav button span{font-size:10px;border-radius:4px;background:#f0f2f6;padding:2px 5px;color:#7c8696}nav button.selected span{background:#e0e8ff;color:#315ce4}.side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:13px;padding:10px 5px;color:#6d7787;font-size:11px}.side-bottom small{font-size:10px;overflow-wrap:anywhere;color:#929aa7}.text-button{border:0;padding:0;text-align:left;background:transparent;color:#7b8593;font-size:11px}main{min-width:0;flex:1;padding:28px 24px 20px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:10px}.eyebrow{color:#8a94a3;font-size:11px}h1{font-size:23px;letter-spacing:-.8px;margin:6px 0 0}h2{font-size:20px;letter-spacing:-.5px;margin:5px 0 0}.top-right{display:flex;align-items:center;gap:12px}.mode{font-size:10px;color:#87909e}.button{padding:8px 12px;font-size:12px;font-weight:600}.primary{background:var(--accent);border-color:var(--accent);color:white}.board{border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.date-controls{display:flex;gap:8px;align-items:center;white-space:nowrap}.date-controls button{border:0;padding:2px 5px;font-size:18px;color:#7f8998}.date-controls select{border:0;background:transparent;font-weight:700;color:#2f3948;padding:4px 1px;font-size:13px}.separator{width:1px;height:14px;background:var(--line);margin:0 3px}.quiet{color:var(--muted);font-size:12px}.search{border:1px solid var(--line);border-radius:6px;display:flex;gap:6px;align-items:center;padding:6px 9px;color:#8c96a5}.search input{border:0;outline:none;width:115px;font-size:12px}.table-scroll{overflow:auto;max-height:calc(100vh - 234px);min-height:300px}table{width:100%;min-width:1130px;table-layout:fixed;border-collapse:separate;border-spacing:0}.c-time{width:76px}.c-student{width:74px}.c-trait{width:158px}.c-request{width:135px}.c-pre,.c-first{width:141px}.c-issue{width:88px}.c-note{width:132px}.c-capture{width:94px}th{text-align:left;background:#f7f8fa;position:sticky;top:0;z-index:3;padding:11px 10px;font-size:11px;color:#7e8896;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:9px 10px;border-bottom:1px solid #eef0f4;vertical-align:middle;line-height:1.5;font-size:12px;white-space:pre-line;overflow-wrap:anywhere;background:white}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.time{font-size:11px;color:#7c8795;white-space:normal}.time small{font-size:10px;color:#9aa3ae}.student{font-weight:750;font-size:13px;color:#273241;white-space:nowrap}.dash{color:#b5bcc6}.request:not(.dash){color:#8a601d}.pill{display:inline-block;font-size:10px;background:#fff3de;color:#a17631;border-radius:4px;padding:1px 5px;white-space:nowrap;margin:2px 3px 2px 0}.note{width:100%;min-height:28px;height:28px;max-height:76px;resize:none;border:1px solid transparent;border-radius:5px;background:transparent;line-height:1.5;padding:4px;color:#465165;font-size:12px;display:block;overflow:auto}.note:hover{border-color:#e0e5ed}.note:focus{outline:1px solid #93aafd;border-color:#93aafd}.note::placeholder{color:#b3bbc6}.capture-button{font-size:11px;padding:5px 7px;border-color:#dfe5ef;background:white;color:#65738a;white-space:nowrap}.capture-button.has{color:#315ce4;background:#f1f4ff;border-color:#dbe4ff}.board-foot{display:flex;justify-content:space-between;padding:10px 15px;font-size:10px;color:#929ba8;border-top:1px solid var(--line);gap:10px}footer{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#9aa2ae;padding:13px 2px}.empty{padding:70px 15px;text-align:center;color:#8c96a3}dialog{border:1px solid var(--line);border-radius:14px;padding:0;width:600px;max-width:calc(100vw - 28px);max-height:90vh;box-shadow:0 20px 80px #1327482b}dialog::backdrop{background:#16233866}.dialog-top{display:flex;justify-content:space-between;padding:22px 25px 18px;border-bottom:1px solid var(--line)}.close{border:0;font-size:25px;color:#8b95a2;padding:0 4px}.dialog-body{padding:18px 25px 25px;max-height:72vh;overflow:auto}.field{display:block;font-size:12px;font-weight:600;margin-top:16px}.field input,.field select{width:100%;display:block;border:1px solid #dce2eb;border-radius:6px;padding:10px;background:white;margin-top:7px;color:#455367}.drop{border:1px dashed #bfcce6;border-radius:8px;background:#f8faff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:110px;margin-top:18px;padding:18px;cursor:pointer;color:#5272bd}.drop small{font-size:10px;color:#929daf;text-align:center}.drop.dragging{background:#edf2ff;outline:2px solid #aac0ff}.drop img{max-height:180px;max-width:100%;border-radius:5px}.capture-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:#8290a6}.history-heading{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:23px;padding-top:15px}.history-heading h3{font-size:12px}.history-heading a{font-size:10px;color:#657ca9}.capture-item{border:1px solid var(--line);border-radius:7px;padding:11px;margin:8px 0}.capture-item>div{display:flex;justify-content:space-between;font-size:10px;color:#8b96a7;gap:10px}.capture-item img{display:block;max-width:100%;max-height:260px;margin-top:10px;border-radius:4px}.capture-item p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}.small{font-size:10px;line-height:1.6}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#26364f;color:white;padding:11px 18px;border-radius:8px;box-shadow:0 5px 25px #22334425;font-size:12px;z-index:20}.login{min-height:100vh;display:grid;place-items:center}.login-box{background:white;border:1px solid var(--line);border-radius:14px;padding:38px;width:390px;max-width:90vw}.login-box h1{margin-top:22px}.login-box p{color:#8390a4;font-size:12px;line-height:1.7;margin:13px 0 20px}.login-box #login-message{font-size:11px;color:#a66c44}th:nth-child(1),td:nth-child(1){position:sticky;left:0;z-index:1}th:nth-child(2),td:nth-child(2){position:sticky;left:76px;z-index:1;border-right:1px solid var(--line)}th:nth-child(1),th:nth-child(2){z-index:4}@media(max-width:760px){#app{display:block}aside{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:14px;white-space:nowrap}.brand-mark{width:26px;height:28px;font-size:11px}.brand small,.nav-label,.side-bottom{display:none}nav{flex-direction:row;overflow:auto;gap:2px}nav button{white-space:nowrap;padding:7px 9px;font-size:11px;gap:5px}nav button span{display:none}main{padding:20px 12px}header{margin-bottom:17px}h1{font-size:21px}.mode{max-width:95px;text-align:right}.toolbar{padding:11px 10px;flex-wrap:wrap}.date-controls{gap:5px}.search{margin-left:auto}.search input{width:90px}.table-scroll{max-height:70vh}.board-foot,footer{flex-wrap:wrap}.dialog-body{padding:15px 18px}.dialog-top{padding:18px}}
 
 .view-tabs{display:flex;gap:6px;margin-bottom:8px}.view-tabs button{border:0;background:transparent;color:#7b8593;padding:8px 12px;font-weight:600}.view-tabs .selected{color:#315ce4;background:#eaf0ff}.source-status{font-size:11px;color:#8b95a5;line-height:1.6;margin:8px 0 14px}.mapping-details{margin-top:16px;font-size:11px;color:#788597}.mapping-details textarea{width:100%;border:1px solid #dce2eb;border-radius:6px;padding:8px;margin-top:7px;font:11px monospace}.risk-note{color:#7e899a;font-size:11px}.risk-signal{color:#a47629}.table-scroll:has(#risk-table:not([hidden])){max-height:calc(100vh - 300px)}#risk-table{min-width:1050px}#risk-table th:nth-child(1),#risk-table td:nth-child(1),#risk-table th:nth-child(2),#risk-table td:nth-child(2){position:static}#risk-table th:nth-child(1),#risk-table th:nth-child(2){position:sticky}#risk-table th:nth-child(7){width:28%}@media(max-width:760px){.view-tabs{overflow:auto;white-space:nowrap}.view-tabs button{font-size:11px;padding:8px}.source-status{font-size:10px}}
 
@@ -431,11 +431,33 @@
 .own-student-view #account { display:none; }
 #workspace-account { display:flex; flex-direction:inherit; align-items:inherit; gap:4px; }
 .own-student-view #view-tabs { margin-bottom:6px; }
+
+#my-work-open { margin:0 0 6px; }
+.my-work-panel { margin:0 0 18px; padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.my-work-panel > header { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; }
+.my-work-panel h2 { margin:0; font-size:16px; }
+.work-item { display:grid; grid-template-columns:minmax(90px,.45fr) minmax(140px,2fr) auto; gap:12px; align-items:start; border-top:1px solid var(--line); padding:10px 0; }
+.work-item small { display:block; margin:3px 0; color:#526780; }
+.work-item p { white-space:pre-wrap; overflow-wrap:anywhere; margin:3px 0 0; }
+.capture-verdict { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.capture-verdict input { min-width:170px; flex:1; border:1px solid var(--line); border-radius:6px; padding:8px; }
+.student-activity { margin-top:9px; }
+.student-activity h3 { margin:0; font-size:13px; }
+.student-activity ul { margin:3px 0; padding-left:18px; }
+.student-activity li { padding:2px 0; }
+.state-urgent,.lesson-status.urgent { color:#9c2121; }
+.lesson-status.urgent { background:#ffedee; }
+@media(max-width:600px){ .work-item { grid-template-columns:1fr; gap:4px; } .work-item .button { justify-self:start; } }
+
+#class-push { margin:0 5px 6px 0; }
+.live-class-status { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.live-class-status[hidden] { display:none; }
+.live-class-status .button { color:#9c2121; background:#ffedee; border-color:#f4cdcf; }
 </style></head><body><section id="startup" class="startup" role="status"><span class="brand-mark">PT</span><strong>학생 관리</strong><span>로그인과 자료를 확인하고 있습니다.</span></section>
 <section id="login" class="login" hidden><div class="login-box"><span class="brand-mark">PT</span><h1>학생 관리</h1><p>회사 Google 계정으로 로그인해 주세요.</p><div id="google-signin"></div><p id="login-message" role="status"></p></div></section>
 <div id="app" hidden><aside><a class="brand" href="./"><span class="brand-mark">PT</span><span>지옥PT<small>학생 관리</small></span></a><div id="teacher-label" class="nav-label">선생님</div><nav id="teachers" aria-label="선생님 선택"></nav><div class="side-bottom" id="sidebar-account"><span id="workspace-account"><small id="account"></small><button id="logout" class="text-button">로그아웃</button></span></div></aside>
 <main><header><div><h1>수업 중</h1></div><div class="top-right"><span id="mode" class="mode"></span><div class="workspace-switch" id="workspace-switch"><button id="teacher-workspace" class="selected">선생님 화면</button><button id="integration-open" hidden>관리자 대시보드</button></div><button id="refresh" class="button">자료 새로고침</button><span id="header-account" hidden></span></div></header><p id="refresh-progress" class="refresh-progress" role="status"></p><div id="teacher-inspection" class="teacher-inspection" hidden><strong id="teacher-inspection-label"></strong><button type="button" id="inspection-pending" class="button"></button></div>
-<nav id="lesson-workflow" class="lesson-workflow" aria-label="수업 단계"><button type="button" data-lesson-view="prepare">수업 준비</button><button type="button" data-lesson-view="schedule" class="selected">수업 중</button><button type="button" data-lesson-view="review">수업 회고</button></nav>
+<nav id="lesson-workflow" class="lesson-workflow" aria-label="수업 단계"><button type="button" data-lesson-view="prepare">수업 준비</button><button type="button" data-lesson-view="schedule" class="selected">수업 중</button><button type="button" data-lesson-view="review">수업 회고</button></nav><button id="class-push" type="button" class="button" hidden>수업 알림 켜기</button><button id="my-work-open" type="button" class="button" hidden>남은 일</button>
 <div id="view-tabs" class="view-tabs" aria-label="수업 중 메뉴"><button data-view="schedule" class="selected">시간대별 수업</button><button data-view="roster">담당 학생</button><button data-admin-workspace data-view="special">특이사항</button><button data-admin-workspace data-view="risk">이탈 위험신호</button><button data-admin-workspace data-view="active">관리진행 학생</button></div><p id="source-status" class="source-status"></p>
 <div id="lesson-tools" class="view-tabs" aria-label="수업 단계별 도구" hidden></div>
 <section id="lesson-console" class="board lesson-console" aria-labelledby="lesson-console-title" hidden>
@@ -457,14 +479,14 @@
 </section>
 <section id="admin-panel" class="admin-panel" hidden><div class="admin-heading"><div><h2>관리자 대시보드</h2><p>선생님별 피드백 수행 현황과 데이터 연결을 관리합니다.</p></div><span class="admin-only">관리자 전용</span></div><nav id="admin-tabs" class="source-tabs"><button data-admin="overview" class="selected">수행 현황</button><button data-admin="captures">캡처 검수</button><button data-admin="data">Redash 연결</button><button data-admin="keys">User API 키</button></nav>
 <div id="admin-overview">
-  <div class="dashboard-filter"><label>피드백 날짜 <select id="admin-date"></select></label><span>피드백 항목마다 캡처가 한 장 이상 저장되면 완료로 집계합니다.</span></div>
+  <div class="dashboard-filter"><label>피드백 날짜 <select id="admin-date"></select></label><span>보완 요청은 담당 선생님의 남은 일에 다시 표시됩니다.</span></div>
   <div id="performance-summary" class="metric-grid"></div>
   <section aria-labelledby="performance-teachers-title">
     <h3 id="performance-teachers-title">선생님별 대응 현황</h3>
-    <div class="table-scroll"><table id="performance-table"><thead><tr><th>선생님</th><th>학생</th><th>피드백 항목</th><th>완료</th><th>미완료</th><th>완료율</th></tr></thead><tbody id="performance-rows"></tbody></table></div>
+    <div class="table-scroll"><table id="performance-table"><thead><tr><th>선생님</th><th>학생</th><th>대응 항목</th><th>완료</th><th>미완료</th><th>완료율</th></tr></thead><tbody id="performance-rows"></tbody></table></div>
   </section>
   <section class="admin-pending" aria-labelledby="admin-pending-title">
-    <div class="admin-pending-header"><div><h3 id="admin-pending-title">학생별 미완료 피드백</h3><p id="admin-pending-count" role="status"></p></div>
+    <div class="admin-pending-header"><div><h3 id="admin-pending-title">학생별 남은 일</h3><p id="admin-pending-count" role="status"></p></div>
       <div class="dashboard-filter admin-pending-controls"><label>선생님 <select id="admin-teacher"></select></label><label>학생 <input id="admin-student-search" type="search" placeholder="학생 이름"></label></div>
     </div>
     <div id="admin-pending-list"></div>
@@ -506,7 +528,7 @@
     </div>
     <nav id="schedule-slots" class="schedule-slots" aria-label="30분 단위 수업 시작 시간" hidden></nav>
     <div class="roster-context"><strong id="roster-count" role="status"></strong><span id="roster-source"></span></div>
-    <div id="lesson-split" class="lesson-split" hidden>
+    <section id="live-class-status" class="live-class-status" aria-label="현재 수업 특이사항" hidden></section><div id="lesson-split" class="lesson-split" hidden>
       <section class="lesson-students" aria-labelledby="lesson-list-title">
         <div class="lesson-list-heading"><h2 id="lesson-list-title">수업 예정 학생</h2><span id="lesson-pending-count"></span></div>
         <div id="lesson-student-list" class="lesson-student-list"></div>
@@ -517,7 +539,7 @@
       </section>
     </div>
     <section id="lesson-other" class="lesson-other" aria-label="준비 또는 회고 업무" hidden>
-      <div id="lesson-other-header"></div>
+      <section id="my-work-panel" class="my-work-panel" aria-label="나의 남은 일" hidden></section><div id="lesson-other-header"></div>
       <div id="lesson-other-list"></div>
     </section>
     <div id="roster-scroll" class="table-scroll roster-scroll" tabindex="0" role="region" aria-label="학생 목록 표">
@@ -593,6 +615,47 @@ globalThis.PTBoard=(()=>{
  const feedbackText=(row,kind)=>kind==='class'?(row.issues||[]).filter(present).join(' · '):row[kind];
  const kinds=row=>['pre','first','class','request'].filter(k=>present(feedbackText(row,k)));
  const missing=(row,captures=[])=>kinds(row).filter(k=>!captures.some(c=>c.record===row.id&&c.kind===k));
+ const actionKey=(record,kind)=>JSON.stringify([record,kind]);
+ function reviewedCaptures(captures=[],reviews={}){
+   const revised=new Map();
+   for(const capture of captures){
+     if(reviews[capture.id]?.status!=='revise')continue;
+     const key=actionKey(capture.record,capture.kind);
+     const preceding=revised.get(key);
+     if(!preceding||String(capture.at)>String(preceding.at))revised.set(key,capture);
+   }
+   const valid=captures.filter(capture=>{
+     const prior=revised.get(actionKey(capture.record,capture.kind));
+     return !prior||String(capture.at)>String(prior.at);
+   });
+   return {valid,revised};
+ }
+ const remainingTaskTypes=new Set(['followup','makeup','learning','chat']);
+ function remainingWork(board,{teacher='',date='',includeDone=false}={}){
+   const {valid,revised}=reviewedCaptures(board.captures,board.captureReviews);
+   const complete=new Set(valid.map(capture=>actionKey(capture.record,capture.kind)));
+   const rows=board.rows||[];
+   const active=rosterEntries(board);
+   const result=new Map();
+   for(const row of rows){
+     if(!row.id||!row.student||!row.teacher||(teacher&&row.teacher!==teacher)||(date&&row.date>date))continue;
+     for(const kind of kinds(row)){
+       const id=actionKey(row.id,kind),done=complete.has(id);
+       if(!done||includeDone){
+         const revision=revised.get(id);
+         result.set(id,{id,record:row.id,kind,student:row.student,studentId:row.studentId,teacher:row.teacher,date:row.date,
+           detail:feedbackText(row,kind),done,revision:!done&&revision?board.captureReviews[revision.id]:null});
+       }
+     }
+   }
+   for(const task of board.lessonTasks||[]){
+     if(!task.id||!remainingTaskTypes.has(task.type)||!task.title||(teacher&&task.teacher!==teacher)||(date&&task.date>date))continue;
+     const student=active.find(row=>row.teacher===task.teacher&&clean(row.studentId)===clean(task.studentId)&&clean(task.studentId));
+     const done=board.taskDone?.[task.id]?.status==='done';
+     if(student&&(includeDone||!done))result.set('task:'+task.id,{...task,student:student.student,done});
+   }
+   return [...result.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ }
  const risky=r=>r?.signals?.includes('위험 신호')||false;
  const riskFor=(row,risks=[])=>risks.filter(r=>(row.studentId&&r.studentId?r.studentId===row.studentId:r.teacher===row.teacher&&r.student===row.student)&&(!r.date||r.date<=row.date)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
  const compare=(a,b)=>typeof a==='number'&&typeof b==='number'?a-b:String(a??'').localeCompare(String(b??''),'ko',{numeric:true});
@@ -606,7 +669,7 @@ globalThis.PTBoard=(()=>{
      const group=byTeacher.get(teacher)||{teacher,students:new Map(),total:0,done:0};
      byTeacher.set(teacher,group);
      const key=studentKey(row);
-     const student=group.students.get(key)||{student:row.student,pending:[]};
+     const student=group.students.get(key)||{student:row.student,studentId:row.studentId,pending:[]};
      group.students.set(key,student);
      for(const kind of kinds(row)){
        const item=itemKey(row.id,kind);
@@ -722,7 +785,7 @@ globalThis.PTBoard=(()=>{
      return row.studentId?byId.get(clean(row.studentId)):byName.get(JSON.stringify([row.teacher,row.student]));
    }
    const feedbackByStudent=new Map(), riskByStudent=new Map(), lmsByStudent=new Map(), attendanceByStudent=new Map(), capturesByRecord=new Map();
-   for(const item of board.captures||[]){
+   for(const item of reviewedCaptures(board.captures,board.captureReviews).valid){
      const items=capturesByRecord.get(item.record)||[];
      items.push(item);
      capturesByRecord.set(item.record,items);
@@ -787,7 +850,7 @@ globalThis.PTBoard=(()=>{
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {kinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups};
+ return {reviewedCaptures,remainingWork,kinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups};
 })();
 
 'use strict';
@@ -830,6 +893,11 @@ function scopeBoard(data,siteSettings){
     lmsRows:data.lmsRows.filter(row=>studentIds.has(String(row.studentId).trim().toLowerCase())),
     notes:select(data.notes,noteIds),riskResponses:select(data.riskResponses,riskIds),
     captures:data.captures.filter(row=>recordIds.has(row.record)),
+    captureReviews:select(data.captureReviews,new Set(data.captures.filter(row=>recordIds.has(row.record)).map(row=>row.id))),
+    lessonTasks:data.lessonTasks.filter(row=>isOwn(row)&&studentIds.has(String(row.studentId).trim().toLowerCase())),
+    taskDone:select(data.taskDone,new Set(data.lessonTasks.filter(isOwn).map(row=>row.id))),
+    lessonActivity:data.lessonActivity.filter(row=>isOwn(row)&&studentIds.has(String(row.studentId).trim().toLowerCase())),
+    examSchedules:data.examSchedules.filter(row=>studentIds.has(String(row.studentId).trim().toLowerCase())),
     feedRequirements:Object.fromEntries(Object.entries(data.feedRequirements).map(([day,items])=>[day,select(items,studentIds)])),
     counts:{},
   };
@@ -888,7 +956,65 @@ async function saveRoster(input){
  db['사이트설정'].push({key:'rosterSnapshot',value});
  return {roster:currentRoster()};
 }
-function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),contracts:parse(r.contracts,[])});const s=settings();return scopeBoard({feedRequirements:parse(s.feedRequirements,{})||{},roster:currentRoster(),contracts:db['계약원본'].map(({studentId,student,teacher,stage,active})=>({studentId,student,teacher,stage,active})),lmsRows:db['LMS원본'].map(({studentId,date,time,attendanceTime,classLabel,groupName,title,type})=>({studentId,date,time,attendanceTime,classLabel,groupName,title,type})),rows:db['학생참고'].map(decode),activeRows:db['관리진행'].map(decode),risk:db['이탈위험'].map(decode),dates:parse(s.dates,[]),sources:parse(s.sources,{}),counts:parse(s.counts,{}),notes:Object.fromEntries(db['선생님메모'].map(r=>[r.record,r.text])),riskResponses:Object.fromEntries(db['선제대응'].map(r=>[r.record,r.text])),captures:db['수행캡처'].map(r=>({...r,chunks:Number(r.chunks)})).reverse()},s);}
+function savedActions(prefix){
+  return Object.fromEntries((db['사이트설정']||[]).filter(row=>row.key.startsWith(prefix)).map(row=>[row.key.slice(prefix.length),parse(row.value,{})]));
+}
+function readSettingList(key){
+  return (db['사이트설정']||[]).filter(row=>row.key===key||row.key.startsWith(key+':')).flatMap(row=>{
+    const items=parse(row.value,[]);
+    return Array.isArray(items)?items:[];
+  });
+}
+async function updatePush(input){
+  if(isAdmin()||!scopedTeacher)throw Error('담당 학생이 연결된 선생님 계정으로 이용해 주세요.');
+  const endpoint=String(input.endpoint||'');
+  const target=new URL(endpoint);
+  const host=target.hostname;
+  const allowed=host==='fcm.googleapis.com'||host==='updates.push.services.mozilla.com'||
+    host==='web.push.apple.com'||host.endsWith('.push.apple.com')||host.endsWith('.notify.windows.com');
+  if(!allowed||target.protocol!=='https:'||target.port||target.username||target.password||target.hash||endpoint.length>1500)
+    throw Error('이 브라우저의 알림 구독을 확인할 수 없습니다.');
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(user.email+'|'+target.href));
+  const key='lessonPush:'+Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('');
+  const item={teacher:scopedTeacher,endpoint:target.href,active:input.active===true};
+  const previous=parse(db['사이트설정'].findLast(row=>row.key===key)?.value,null);
+  if(previous?.active===item.active&&previous.teacher===item.teacher)return {ok:true};
+  const value=JSON.stringify(item);
+  await append('사이트설정',[[key,value]]);
+  db['사이트설정'].push({key,value});
+  return {ok:true};
+}
+async function readLessonActivity(){
+  const response=await google(url('/values/'+encodeURIComponent("'사이트설정'!B5:C")+'?valueRenderOption=UNFORMATTED_VALUE'));
+  const id=String(scopedTeacher||'');
+  return rows((await response.json()).values).filter(row=>row.key.startsWith('lessonActivity:'))
+    .flatMap(row=>parse(row.value,[])).filter(row=>isAdmin()||id&&row.teacher===id)
+    .map(({deliveries,...event})=>event);
+}
+async function saveLessonAction(path,input){
+  const data=board();
+  const at=new Date().toISOString();
+  let key,value;
+  if(path==='/api/capture-review'){
+    if(!isAdmin())throw Error('검수는 관리자 계정에서 할 수 있습니다.');
+    if(!data.captures.some(row=>row.id===input.id)||!['approved','revise'].includes(input.status))throw Error('검수할 캡처를 확인해 주세요.');
+    key='captureReview:'+input.id;
+    value={status:input.status,note:String(input.note||'').trim().slice(0,500),at};
+  }else{
+    const task=PTBoard.remainingWork(data,{teacher:scopedTeacher,includeDone:true}).find(row=>!row.record&&row.id===input.id);
+    if(isAdmin()||!scopedTeacher||!task||!['done','open'].includes(input.status))throw Error('담당 학생의 남은 일만 처리할 수 있습니다.');
+    key='lessonTask:'+input.id;
+    value={status:input.status,at};
+  }
+  const stored=JSON.stringify(value);
+  await append('사이트설정',[[key,stored]]);
+  db['사이트설정'].push({key,value:stored});
+  return {value};
+}
+function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),contracts:parse(r.contracts,[])});const s=settings();return scopeBoard({
+  captureReviews:savedActions('captureReview:'),taskDone:savedActions('lessonTask:'),
+  lessonTasks:readSettingList('consoleLessonTasks'),lessonActivity:readSettingList('lessonActivity'),
+  examSchedules:readSettingList('lmsExamSchedules'),classPushPublicKey:String(s.classPushPublicKey||''),lessonMonitorEnabled:bool(s.lessonMonitorEnabled),feedRequirements:parse(s.feedRequirements,{})||{},roster:currentRoster(),contracts:db['계약원본'].map(({studentId,student,teacher,stage,active})=>({studentId,student,teacher,stage,active})),lmsRows:db['LMS원본'].map(({studentId,date,time,attendanceTime,classLabel,groupName,title,type})=>({studentId,date,time,attendanceTime,classLabel,groupName,title,type})),rows:db['학생참고'].map(decode),activeRows:db['관리진행'].map(decode),risk:db['이탈위험'].map(decode),dates:parse(s.dates,[]),sources:parse(s.sources,{}),counts:parse(s.counts,{}),notes:Object.fromEntries(db['선생님메모'].map(r=>[r.record,r.text])),riskResponses:Object.fromEntries(db['선제대응'].map(r=>[r.record,r.text])),captures:db['수행캡처'].map(r=>({...r,chunks:Number(r.chunks)})).reverse()},s);}
 function status(){return Object.fromEntries(db['연결설정'].map(r=>[r.kind,{...r,apiKey:undefined,userApiKey:undefined,configured:!!r.apiKey,hasUserKey:!!r.userApiKey,autoRefresh:bool(r.autoRefresh),intervalMinutes:Number(r.intervalMinutes)||30,mapping:parse(r.mapping,{}),parameters:parse(r.parameters,{}),lastRows:r.lastRows===''?null:Number(r.lastRows),running:['queued','requesting','running','fetching','importing','retrying-user-key'].includes(r.phase),requiresUserKey:r.phase==='user-key-required'}]));}
 async function append(table,values){return (await google(url('/values/'+encodeURIComponent("'"+table+"'!B6")+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({values})})).json();}
 async function update(table,row,values){return (await google(url('/values/'+encodeURIComponent("'"+table+"'!B"+row)+'?valueInputOption=RAW'),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({values:[values]})})).json();}
@@ -930,7 +1056,7 @@ async function websiteRefreshStatus(id){
 
 async function capture(id){if(imageUrls.has(id))return imageUrls.get(id);const meta=board().captures.find(r=>r.id===id);if(!meta)throw Error('캡처 기록이 없습니다.');const res=await google(url('/values/'+encodeURIComponent("'캡처내용'!B6:D")+'?valueRenderOption=UNFORMATTED_VALUE'));const values=(await res.json()).values||[];const chunks=values.filter(row=>row[0]===id).sort((a,b)=>Number(a[1])-Number(b[1]));if(chunks.length!==Number(meta.chunks))throw Error('캡처 자료를 모두 읽지 못했습니다.');const binary=atob(chunks.map(c=>c[2]).join('')),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));const image=URL.createObjectURL(new Blob([bytes],{type:meta.mime}));imageUrls.set(id,image);return image;}
 async function upload(b){if(!['image/jpeg','image/png','image/webp'].includes(b.mime)||typeof b.data!=='string'||b.data.length>1400000)throw Error('캡처는 1MB 이하로 올려주세요. 이미지를 작게 저장한 뒤 다시 선택해 주세요.');const id=crypto.randomUUID(),chunks=[];for(let i=0;i<b.data.length;i+=40000)chunks.push([id,chunks.length,b.data.slice(i,i+40000)]);await append('캡처내용',chunks);const meta={id,record:b.record,kind:b.kind,text:b.text,mime:b.mime,at:new Date().toISOString(),chunks:chunks.length};await append('수행캡처',Object.values(meta).length?[['id','record','kind','text','mime','at','chunks'].map(k=>meta[k])]:[]);db['수행캡처'].push(meta);return {id};}
-async function route(path,options){if(path==='/api/bootstrap'||path==='/api/config')return {preview:false,offline:false,sheetMode:true,clientId:cfg.clientId||'',user,domain,admin:!!user&&user.email===settings().adminEmail,...(user&&db&&path==='/api/bootstrap'?{board:board()}:{})};if(path==='/api/logout'){clear();return {ok:true};}if(!user||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('회사 Google 계정으로 로그인해 주세요.');}const b=options.body?JSON.parse(options.body):{};if(path==='/api/website-refresh'||path.startsWith('/api/website-refresh/')){if(!isAdmin())throw Error('관리자 전용입니다.');return path==='/api/website-refresh'&&options.method==='POST'?queueWebsiteRefresh(b):websiteRefreshStatus(path.split('/').at(-1));}if(path==='/api/board')return load();if(path==='/api/preset-feeds')return presetFeeds();if(path==='/api/roster'&&options.method==='POST')return saveRoster(b);if(path==='/api/integrations'){if(!isAdmin())throw Error('관리자 전용입니다.');if(db['연결설정'].some(r=>['queued','requesting','running','fetching','importing'].includes(r.phase))){const response=await google(url('/values/'+encodeURIComponent("'연결설정'!B5:R")+'?valueRenderOption=UNFORMATTED_VALUE'));db['연결설정']=rows((await response.json()).values);}return status();}if(path==='/api/notes'||path==='/api/risk-response'){if(typeof b.text!=='string'||b.text.length>2000)throw Error('내용은 2,000자까지 입력해 주세요.');const data=board(),allowed=path==='/api/notes'?[...data.rows,...data.activeRows]:data.risk;const rosterMatch=path==='/api/notes'&&typeof b.record==='string'&&b.record.startsWith('roster:')&&PTBoard.rosterEntries(data).some(r=>PTBoard.rosterNoteKey(r)===b.record);if(!rosterMatch&&!allowed.some(r=>r.id===b.record))throw Error('학생 기록을 찾을 수 없습니다.');const name=path==='/api/notes'?'선생님메모':'선제대응';const row={record:b.record,text:b.text,user:user.email,at:new Date().toISOString()};await append(name,[[row.record,row.text,row.user,row.at]]);db[name].push(row);return {ok:true};}if(path==='/api/captures'){const allowed=board();if(![...allowed.rows,...allowed.activeRows].some(r=>r.id===b.record)||!['pre','first','class','request'].includes(b.kind))throw Error('학생·피드백을 확인해 주세요.');return upload(b);}const match=path.match(/^\/api\/integrations\/(payments|lms)(\/refresh)?$/);if(match){if(user.email!==settings().adminEmail)throw Error('사이트에서 연결 변경은 관리자 화면을 이용해 주세요.');return match[2]?queueRefresh(match[1],b.fresh===true):saveConnection(match[1],b);}throw Error('지원하지 않는 요청입니다.');}
+async function route(path,options){if(path==='/api/bootstrap'||path==='/api/config')return {preview:false,offline:false,sheetMode:true,clientId:cfg.clientId||'',user,domain,admin:!!user&&user.email===settings().adminEmail,...(user&&db&&path==='/api/bootstrap'?{board:board()}:{})};if(path==='/api/logout'){clear();return {ok:true};}if(!user||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('회사 Google 계정으로 로그인해 주세요.');}const b=options.body?JSON.parse(options.body):{};if(path==='/api/website-refresh'||path.startsWith('/api/website-refresh/')){if(!isAdmin())throw Error('관리자 전용입니다.');return path==='/api/website-refresh'&&options.method==='POST'?queueWebsiteRefresh(b):websiteRefreshStatus(path.split('/').at(-1));}if(path==='/api/board')return load();if(path==='/api/lesson-activity')return readLessonActivity();if(path==='/api/lesson-push'&&options.method==='POST')return updatePush(b);if(options.method==='POST'&&['/api/capture-review','/api/lesson-task'].includes(path))return saveLessonAction(path,b);if(path==='/api/preset-feeds')return presetFeeds();if(path==='/api/roster'&&options.method==='POST')return saveRoster(b);if(path==='/api/integrations'){if(!isAdmin())throw Error('관리자 전용입니다.');if(db['연결설정'].some(r=>['queued','requesting','running','fetching','importing'].includes(r.phase))){const response=await google(url('/values/'+encodeURIComponent("'연결설정'!B5:R")+'?valueRenderOption=UNFORMATTED_VALUE'));db['연결설정']=rows((await response.json()).values);}return status();}if(path==='/api/notes'||path==='/api/risk-response'){if(typeof b.text!=='string'||b.text.length>2000)throw Error('내용은 2,000자까지 입력해 주세요.');const data=board(),allowed=path==='/api/notes'?[...data.rows,...data.activeRows]:data.risk;const rosterMatch=path==='/api/notes'&&typeof b.record==='string'&&b.record.startsWith('roster:')&&PTBoard.rosterEntries(data).some(r=>PTBoard.rosterNoteKey(r)===b.record);if(!rosterMatch&&!allowed.some(r=>r.id===b.record))throw Error('학생 기록을 찾을 수 없습니다.');const name=path==='/api/notes'?'선생님메모':'선제대응';const row={record:b.record,text:b.text,user:user.email,at:new Date().toISOString()};await append(name,[[row.record,row.text,row.user,row.at]]);db[name].push(row);return {ok:true};}if(path==='/api/captures'){const allowed=board();if(![...allowed.rows,...allowed.activeRows].some(r=>r.id===b.record)||!['pre','first','class','request'].includes(b.kind))throw Error('학생·피드백을 확인해 주세요.');return upload(b);}const match=path.match(/^\/api\/integrations\/(payments|lms)(\/refresh)?$/);if(match){if(user.email!==settings().adminEmail)throw Error('사이트에서 연결 변경은 관리자 화면을 이용해 주세요.');return match[2]?queueRefresh(match[1],b.fresh===true):saveConnection(match[1],b);}throw Error('지원하지 않는 요청입니다.');}
 globalThis.fetch=async(input,options={})=>{if(typeof input!=='string'||!input.startsWith('/api/'))return originalFetch(input,options);try{return new Response(JSON.stringify(await route(input,options)),{status:200,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}catch(e){return new Response(JSON.stringify({error:e.message}),{status:400,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}};
 const PTSheets=globalThis.PTSheets={refreshUrl:cfg.refreshUrl||'',onLogin:null,onExpired:null,captureUrl:capture,signOut:clear,showLogin(){const target=document.getElementById('google-signin');target.replaceChildren();const button=document.createElement('button');button.type='button';button.className='button primary';button.textContent='회사 Google 계정으로 로그인';button.disabled=!cfg.clientId||!cfg.spreadsheetId;target.append(button);document.getElementById('login-message').textContent=button.disabled?'회사 Google 로그인 연결을 준비 중입니다. 학생 자료는 공개되어 있지 않습니다.':'';button.addEventListener('click',async()=>{button.disabled=true;try{if(!loadingLogin)loadingLogin=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=resolve;script.onerror=()=>{loadingLogin=null;reject(Error('Google 로그인 연결을 확인해 주세요.'));};document.head.append(script);});await loadingLogin;if(!loginClient)loginClient=globalThis.google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope:'openid email profile https://www.googleapis.com/auth/spreadsheets',hd:domain,callback:async response=>{try{if(response.error)throw Error('Google 로그인을 완료해 주세요.');token=response.access_token;expires=Date.now()+(Number(response.expires_in)-30)*1000;const r=await google('https://openidconnect.googleapis.com/v1/userinfo'),info=await r.json();if(info.hd!==domain||info.email_verified!==true||!info.email?.endsWith('@'+domain))throw Error('회사 Google 계정만 이용할 수 있습니다.');user={email:info.email,name:info.name||info.email};await load();PTSheets.onLogin?.();}catch(e){clear();document.getElementById('login-message').textContent=e.message;}finally{button.disabled=false;}},error_callback:()=>{button.disabled=false;document.getElementById('login-message').textContent='로그인 창을 닫았습니다. 다시 로그인해 주세요.';}});loginClient.requestAccessToken({prompt:''});}catch(e){document.getElementById('login-message').textContent=e.message;button.disabled=false;}});}};
 })();
@@ -968,7 +1094,7 @@ function teacherContext(){
   return ownStudentView()?teacherName(board,config.user):'';
 }
 function pendingForTeacher(name){
-  return logic.metrics(board.rows.filter(row=>row.teacher===name),board.captures)[0]?.missing||0;
+  return logic.remainingWork(board,{teacher:name}).length;
 }
 function renderWorkspaceAccess(admin){
   const own=ownStudentView();
@@ -976,10 +1102,15 @@ function renderWorkspaceAccess(admin){
   $('#workspace-switch').hidden=!config?.admin;
   $('#teacher-inspection').hidden=admin||!inspectedTeacher;
   $('#teacher-inspection-label').textContent=inspectedTeacher?inspectedTeacher+' 선생님 화면':'';
-  $('#inspection-pending').textContent=inspectedTeacher?'미완료 피드백 '+pendingForTeacher(inspectedTeacher)+'건':'';
+  $('#inspection-pending').textContent=inspectedTeacher?'남은 일 '+pendingForTeacher(inspectedTeacher)+'건':'';
   const accountLayout=own?$('#header-account'):$('#sidebar-account');
   $('#header-account').hidden=!own;
   if($('#workspace-account').parentElement!==accountLayout)accountLayout.append($('#workspace-account'));
+  const name=teacherContext(), myWork=$('#my-work-open');
+  myWork.hidden=admin||!name;
+  $('#class-push').hidden=admin||!own||!name||!board.classPushPublicKey||!board.lessonMonitorEnabled||
+    !globalThis.PushManager||!globalThis.Notification;
+  myWork.textContent=name?'남은 일 '+logic.remainingWork(board,{teacher:name,date:todayInKorea()}).length+'건':'남은 일';
   $('#roster-search').placeholder=own?'학생 이름':'이름 또는 담당 선생님';
   $('#roster-search').setAttribute('aria-label',own?'학생 이름 검색':'이름 또는 담당 선생님 검색');
   document.querySelectorAll('[data-admin-workspace]').forEach(button=>button.hidden=own||!!inspectedTeacher);
@@ -993,19 +1124,50 @@ function renderDashboard(){
   if(adminSection==='data'){renderAdmin();return;}
   if(adminSection==='keys'){renderUserKey();return;}
 
-  const dates=[...new Set(board.rows.map(row=>row.date).filter(Boolean))].sort().reverse();
+  const dates=[...new Set([...board.rows,...board.lessonTasks||[]].map(row=>row.date).filter(Boolean))].sort().reverse();
   $('#admin-date').innerHTML='<option value="">전체 날짜</option>'+dates.map(day=>`<option value="${esc(day)}">${esc(day)}</option>`).join('');
   if(adminDate&&!dates.includes(adminDate))adminDate='';
   $('#admin-date').value=adminDate;
   const records=board.rows.filter(row=>!adminDate||row.date===adminDate);
-  const metrics=logic.metrics(records,board.captures);
+  const confidentCaptures=logic.reviewedCaptures(board.captures,board.captureReviews).valid;
+  const metrics=logic.metrics(records,confidentCaptures);
+  const allWork=logic.remainingWork(board,{includeDone:true}).filter(item=>!adminDate||item.date===adminDate);
+  for(const item of allWork.filter(item=>!item.record)){
+    const teacher=metrics.find(row=>row.teacher===item.teacher);
+    if(!teacher)continue;
+    teacher.total++;
+    if(item.done)teacher.done++;
+    else {
+      const student=teacher.pendingStudents.find(row=>row.studentId&&row.studentId===item.studentId||!row.studentId&&row.student===item.student);
+      if(student)student.pending.push(item);
+      else teacher.pendingStudents.push({student:item.student,studentId:item.studentId,pending:[item]});
+      teacher.missing++;
+    }
+    teacher.rate=Math.round(teacher.done/teacher.total*100);
+  }
   const measured=new Set(metrics.map(row=>row.teacher));
   const rosterByTeacher=new Map();
   for(const row of logic.rosterEntries(board))if(row.teacher&&row.teacher!=='미배정')rosterByTeacher.set(row.teacher,(rosterByTeacher.get(row.teacher)||0)+1);
-  for(const [name,students] of rosterByTeacher)if(!measured.has(name))metrics.push({teacher:name,students,total:0,done:0,missing:0,rate:null,pendingStudents:[]});
+  for(const [name,students] of rosterByTeacher)if(!measured.has(name)){
+    const tasks=allWork.filter(item=>item.teacher===name&&!item.record);
+    const byStudent=new Map();
+    for(const task of tasks.filter(item=>!item.done)){
+      const items=byStudent.get(task.studentId)||[];
+      items.push(task);
+      byStudent.set(task.studentId,items);
+    }
+    const missing=tasks.filter(item=>!item.done).length;
+    const done=tasks.length-missing;
+    metrics.push({teacher:name,students,total:tasks.length,done,missing,rate:tasks.length?Math.round(done/tasks.length*100):null,
+      pendingStudents:[...byStudent].map(([studentId,pending])=>({studentId,student:pending[0].student,pending}))});
+  }
+  const revisions=new Map(allWork.filter(item=>item.revision).map(item=>[item.id,item.revision]));
+  for(const teacher of metrics)for(const student of teacher.pendingStudents)for(const item of student.pending){
+    item.revision=revisions.get(JSON.stringify([item.record,item.kind]));
+  }
   const all=metrics.reduce((counts,row)=>({total:counts.total+row.total,done:counts.done+row.done,missing:counts.missing+row.missing}),{total:0,done:0,missing:0});
   $('#performance-summary').innerHTML=[
-    ['전체 피드백',all.total+'건'],['완료',all.done+'건'],['미완료',all.missing+'건','danger'],
+    ['전체 대응',all.total+'건'],['완료',all.done+'건'],['미완료',all.missing+'건','danger'],
     ['완료율',all.total?Math.round(all.done/all.total*100)+'%':'—'],
   ].map(([label,value,color])=>`<article class="metric ${color||''}"><span>${label}</span><strong>${value}</strong></article>`).join('');
   const {key,direction}=sortState.performance;
@@ -1032,8 +1194,8 @@ function renderAdminPending(metrics){
   $('#admin-pending-count').textContent=`${rows.length}명 · ${total}건`;
   $('#admin-pending-list').innerHTML=rows.map(row=>`<details class="admin-pending-student" ${adminTeacher?'open':''}>
     <summary><strong>${esc(row.student||'이름 미등록')}</strong><span>${esc(row.teacher)}</span><span class="lesson-status pending">미완료 ${row.pending.length}건</span></summary>
-    <ul>${logic.sorted(row.pending,'date','desc').map(item=>`<li><time datetime="${esc(item.date)}">${esc(item.date)}</time><strong>${kindNames[item.kind]}</strong><p>${esc(item.text)}</p></li>`).join('')}</ul>
-  </details>`).join('')||'<p class="lesson-empty">조건에 맞는 미완료 피드백이 없습니다.</p>';
+    <ul>${logic.sorted(row.pending,'date','desc').map(item=>`<li><time datetime="${esc(item.date)}">${esc(item.date)}</time><strong>${esc(item.revision?'보완 요청':kindNames[item.kind]||item.title||'후속 확인')}</strong><p>${esc(item.revision?.note||item.text||item.detail||'')}</p></li>`).join('')}</ul>
+  </details>`).join('')||'<p class="lesson-empty">조건에 맞는 남은 일이 없습니다.</p>';
 }
 
 const captureDateFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -1068,27 +1230,40 @@ function renderAdminCaptures(){
     &&(!day||(Number.isFinite(Date.parse(capture.at))&&captureDateFormat.format(new Date(capture.at))===day)));
   const selected=rows.find(({capture})=>capture.id===adminCaptureId)||rows[0];
   adminCaptureId=selected?.capture.id||'';
+  const reviewNames={approved:'검수 완료',revise:'보완 요청'};
   const pairs=new Set(rows.map(({capture})=>JSON.stringify([capture.record,capture.kind])));
-  $('#admin-capture-count').textContent=`${rows.length}장 · 피드백 ${pairs.size}건`;
+  const awaiting=rows.filter(({capture})=>!board.captureReviews?.[capture.id]?.status).length;
+  $('#admin-capture-count').textContent=`${rows.length}장 · 검수 대기 ${awaiting}장 · 피드백 ${pairs.size}건`;
   $('#admin-capture-list').innerHTML=rows.map(({capture,record})=>`<button type="button" class="admin-capture-select" data-admin-capture="${esc(capture.id)}" aria-pressed="${capture.id===adminCaptureId}">
     <span><strong>${esc(record?.student||'학생 기록 미확인')}</strong><time>${esc(captureTime(capture.at))}</time></span>
-    <small>${esc(teacherOf(record))} · ${esc(kindNames[capture.kind]||'피드백')}</small>
+    <small>${esc(teacherOf(record))} · ${esc(kindNames[capture.kind]||'피드백')} · ${reviewNames[board.captureReviews?.[capture.id]?.status]||'검수 대기'}</small>
   </button>`).join('')||'<p class="lesson-empty">조건에 맞는 캡처가 없습니다.</p>';
   const detail=$('#admin-capture-detail');
   if(!selected){detail.replaceChildren();return;}
   const {capture,record}=selected;
   const text=record&&logic.feedbackText(record,capture.kind);
+  const review=board.captureReviews?.[capture.id];
   detail.innerHTML=`<div class="lesson-student-heading"><div><h3>${esc(record?.student||'학생 기록 미확인')}</h3><p>${esc(teacherOf(record))} · ${esc(captureTime(capture.at))} 등록</p></div>
     <button id="admin-image-enlarge" class="button" type="button" disabled>캡처 확대</button></div>
     ${text?lessonFeedbackCopy({record,kind:capture.kind,text}):'<p class="lesson-empty">연결된 원래 피드백을 찾을 수 없습니다.</p>'}
     <div class="admin-image-panel">
       <p id="admin-image-status" role="status">캡처를 불러오는 중입니다…</p>
       <img id="admin-audit-image" alt="선택한 피드백 대응 캡처" hidden>
+    </div>
+    <div class="capture-verdict">
+      <label for="review-note">보완할 내용 <span class="quiet">(선택)</span></label>
+      <input id="review-note" maxlength="500" value="${esc(review?.note||'')}">
+      <button type="button" class="button" data-capture-verdict="revise" disabled>보완 요청</button>
+      <button type="button" class="button primary" data-capture-verdict="approved" disabled>검수 완료</button>
+      <span role="status">${reviewNames[review?.status]||'검수 대기'}</span>
     </div>`;
   const image=$('#admin-audit-image'), status=$('#admin-image-status'), enlarge=$('#admin-image-enlarge');
   void captureSource(capture).then(source=>{
     if(!image.isConnected)return;
-    image.onload=()=>{image.hidden=false;status.hidden=true;enlarge.disabled=false;};
+    image.onload=()=>{
+      image.hidden=false;status.hidden=true;enlarge.disabled=false;
+      detail.querySelectorAll('[data-capture-verdict]').forEach(button=>button.disabled=!config.sheetMode||config.offline);
+    };
     image.onerror=()=>{status.textContent='캡처 이미지를 표시할 수 없습니다.';};
     image.src=source;
   }).catch(error=>{if(image.isConnected)status.textContent=error.message;});
@@ -1349,7 +1524,7 @@ function fillIntegration(){const s=integrationStatus[$('#integration-kind').valu
 $('#integration-open').addEventListener('click',()=>{adminSection='overview';openAdmin();});$('#teacher-workspace').addEventListener('click',()=>{inspectedTeacher='';lessonConsoleRoute='';view='schedule';render();});$('#integration-close').addEventListener('click',()=>$('#integration-dialog').close());$('#integration-kind').addEventListener('change',fillIntegration);
 async function saveIntegration(fresh){const kind=$('#integration-kind').value;let input;try{input={queryUrl:$('#query-url').value,apiKey:$('#query-key').value,keyType:$('#query-key-type').value,userApiKey:$('#query-user-key').value,clearUserKey:$('#query-clear-user-key').checked,autoRefresh:$('#query-auto').checked,intervalMinutes:Number($('#query-interval').value),mapping:JSON.parse($('#query-mapping').value||'{}'),parameters:JSON.parse($('#query-parameters').value||'{}'),activeValue:$('#query-active').value};}catch{return toast('열 연결·파라미터 JSON을 확인해 주세요.');}const buttons=[...$('#integration-form').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{$('#integration-state').textContent='연결 저장 중…';integrationStatus=await post('/api/integrations/'+kind,input);$('#query-key').value='';$('#query-user-key').value='';$('#integration-dialog').close();selectedSource=kind;await refreshSource(kind,fresh);}catch(e){$('#query-key').value='';$('#query-user-key').value='';$('#integration-state').textContent=e.message;}finally{buttons.forEach(b=>b.disabled=false);}}
 $('#integration-form').addEventListener('submit',e=>{e.preventDefault();saveIntegration(true);});$('#query-cache').addEventListener('click',()=>saveIntegration(false));
-async function start(){try{try{const p=JSON.parse(localStorage.getItem('pt-view')||'{}');teacher=p.teacher||teacher;date=p.date||date;}catch{}const startup=await api('/api/bootstrap');const initialBoard=startup.board;const {board:unused,...settings}=startup;config=settings;if(!config.user)return showLogin();if(!config.admin&&view==='admin')view='schedule';$('#login').hidden=true;$('#app').hidden=false;$('#mode').textContent=config.preview?'이 컴퓨터 미리보기':'회사 계정으로 이용 중';$('#account').textContent=config.user.name;$('#logout').hidden=config.preview;$('#integration-open').hidden=!config.admin;$('#refresh').textContent=config.admin&&globalThis.PTSheets?'Redash 최신화':'자료 새로고침';$('#refresh-progress').textContent='';if(initialBoard){board=initialBoard;if(!teacher)teacher=board.preferredTeacher||'';render();}else await loadBoard();$('#startup').hidden=true;if(!config.offline&&globalThis.navigator?.serviceWorker)navigator.serviceWorker.register('./sw.js').catch(()=>{});if(config.admin&&!config.offline)setTimeout(()=>updateIntegrationStatus(),0);const setup=new URLSearchParams(location.search).get('setup');if(config.admin&&!config.offline&&['payments','lms'].includes(setup)){selectedSource=setup;adminSection='data';await openAdmin();$('#integration-kind').value=setup;fillIntegration();$('#integration-dialog').showModal();}}catch(e){$('#startup').hidden=true;$('#login').hidden=false;$('#login-message').textContent='화면을 불러오지 못했습니다. 서버 연결을 확인해 주세요.';}}
+async function start(){try{try{const p=JSON.parse(localStorage.getItem('pt-view')||'{}');teacher=p.teacher||teacher;date=p.date||date;}catch{}const startup=await api('/api/bootstrap');const initialBoard=startup.board;const {board:unused,...settings}=startup;config=settings;if(!config.user)return showLogin();if(!config.admin&&view==='admin')view='schedule';$('#login').hidden=true;$('#app').hidden=false;$('#mode').textContent=config.preview?'이 컴퓨터 미리보기':'회사 계정으로 이용 중';$('#account').textContent=config.user.name;$('#logout').hidden=config.preview;$('#integration-open').hidden=!config.admin;$('#refresh').textContent=config.admin&&globalThis.PTSheets?'Redash 최신화':'자료 새로고침';$('#refresh-progress').textContent='';if(initialBoard){board=initialBoard;if(!teacher)teacher=board.preferredTeacher||'';render();}else await loadBoard();$('#startup').hidden=true;if(!config.offline&&globalThis.navigator?.serviceWorker)navigator.serviceWorker.register('./sw.js').then(syncPushButton).catch(()=>{});startActivityUpdates();if(config.admin&&!config.offline)setTimeout(()=>updateIntegrationStatus(),0);const setup=new URLSearchParams(location.search).get('setup');if(config.admin&&!config.offline&&['payments','lms'].includes(setup)){selectedSource=setup;adminSection='data';await openAdmin();$('#integration-kind').value=setup;fillIntegration();$('#integration-dialog').showModal();}}catch(e){$('#startup').hidden=true;$('#login').hidden=false;$('#login-message').textContent='화면을 불러오지 못했습니다. 서버 연결을 확인해 주세요.';}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;const state=sortState[b.dataset.sort];state.direction=state.key===b.dataset.key&&state.direction==='asc'?'desc':'asc';state.key=b.dataset.key;render();});
 $('#admin-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-admin]');if(b){adminSection=b.dataset.admin;$('#admin-user-key').value='';renderDashboard();}});
 $('#admin-date').addEventListener('change',()=>{adminDate=$('#admin-date').value;renderDashboard();});
@@ -1364,7 +1539,21 @@ $('#admin-capture-list').addEventListener('click',event=>{
   renderAdminCaptures();
   $('#admin-capture-list').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
 });
-$('#admin-capture-detail').addEventListener('click',event=>{
+$('#admin-capture-detail').addEventListener('click',async event=>{
+  const verdict=event.target.closest('[data-capture-verdict]');
+  if(verdict){
+    const id=adminCaptureId, status=verdict.dataset.captureVerdict;
+    const note=status==='revise'?$('#review-note').value:'';
+    const buttons=[...$('#admin-capture-detail').querySelectorAll('[data-capture-verdict]')];
+    buttons.forEach(button=>button.disabled=true);
+    try{
+      const response=await post('/api/capture-review',{id,status,note});
+      (board.captureReviews??={})[id]=response.value;
+      if(view==='admin'&&adminSection==='captures')renderAdminCaptures();
+      toast(status==='revise'?'담당 선생님의 남은 일에 보완 요청을 추가했습니다.':'캡처 검수를 완료했습니다.');
+    }catch(error){toast(error.message);buttons.forEach(button=>button.disabled=false);}
+    return;
+  }
   if(event.target.id!=='admin-image-enlarge')return;
   $('#admin-full-image').src=$('#admin-audit-image').src;
   $('#admin-capture-zoom').showModal();
@@ -1478,7 +1667,10 @@ function renderRoster(){
   $('#roster-source').textContent=`${source} · ${scheduled?'요일별 정규 시간표 · 날짜별 LMS 예정 시간이 있으면 우선 표시':'정규반 LMS 출석 기록만 집계'}`;
   $('#roster-scroll').hidden=scheduled;
   $('#lesson-split').hidden=view!=='schedule';
+  $('#live-class-status').hidden=view!=='schedule';
+  if(view==='schedule')renderLiveClassStatus(scoped);
   $('#lesson-other').hidden=view!=='prepare'&&view!=='review';
+  $('#my-work-panel').hidden=view!=='review';
   if(scheduled){
     if(view==='schedule')renderLessonSplit(visibleGroups);
     else renderLessonOther(visibleGroups);
@@ -1523,7 +1715,7 @@ function openRosterDetail(row){
     ['이탈 위험신호',risk?.signals?.filter(Boolean).join(' · ')],
     ['기존 수업 메모',row.legacyNote&&row.legacyNoteDate+' · '+row.legacyNote],
   ];
-  $('#roster-detail-fields').innerHTML=`<dl class="roster-detail-fields">${entries.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${rosterText(value)}</dd></div>`).join('')}</dl>${calendar?`<a class="button roster-lms" href="${calendar}" target="_blank" rel="noopener noreferrer">LMS 일정 · 피드 열기 ↗</a>`:''}
+  $('#roster-detail-fields').innerHTML=`<dl class="roster-detail-fields">${entries.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${rosterText(value)}</dd></div>`).join('')}</dl>${studentScheduleExtras(row)}${calendar?`<a class="button roster-lms" href="${calendar}" target="_blank" rel="noopener noreferrer">LMS 일정 · 피드 열기 ↗</a>`:''}
     ${logic.kinds(latest||{}).length?'<button type="button" class="button" data-roster-captures>수행 캡처 관리</button>':''}`;
   const editor=$('#roster-note-form');
   editor.hidden=!row.noteKey||!(config.sheetMode||config.rosterPreview);
@@ -1762,7 +1954,7 @@ function renderPresetFeeds(){
       :'학습 예정일 기준입니다. 날짜 칸을 누르면 커리 제목과 예약 발송 시각을 볼 수 있습니다.'):
     '이전 조회분에는 예약 상태가 없습니다. 날짜 칸을 누르면 피드 제목을 볼 수 있습니다.';
   if(ownStudentView()&&!context)status.textContent='담당 명단을 연결해 달라고 관리자에게 요청해 주세요.';
-  else if(canCheckFriday&&teacherSelect.value&&!Object.keys(expectedFriday).length&&!presetFeedError)status.textContent='금요일 발송·예약 기록을 표시합니다. 학생별 세팅 대상은 확인 중입니다.';
+
   grid.innerHTML=`<table class="preset-feed-table"><thead><tr><th scope="col">학생 ${filtered.length}명</th>${days.map(day=>`<th scope="col" ${day===rosterDate?'class="current"':''}><button type="button" data-feed-date="${day}" aria-pressed="${day===rosterDate}">${presetFeedDayLabel(day)}</button></th>`).join('')}</tr></thead>
     <tbody>${presetFeedEntries.map(({row,id},index)=>`<tr${missingFriday.has(id)?' class="preset-feed-needs-setup"':''}><th scope="row"><strong>${esc(row.student)}</strong><small>${esc((fixedTeacher?[row.grade]:[row.grade,row.teacher]).filter(Boolean).join(' · '))}</small><a class="feed-setup-link" href="${rosterCalendar(row)}" target="_blank" rel="noopener noreferrer">피드 세팅 ↗</a></th>
     ${days.map(day=>{
@@ -1843,6 +2035,93 @@ function lessonFeedbackCopy(item){
   return `<section class="lesson-feedback-copy"><div><h3>${kindNames[item.kind]} 피드백</h3><time datetime="${esc(item.record.date)}">${esc(item.record.date)}</time></div><p>${esc(item.text)}</p></section>`;
 }
 
+const activityTitles={absence:'미접속',focus:'지옥방 포커스 아웃'};
+function studentActivity(row){
+  const studentId=String(row.studentId||'').trim().toLowerCase();
+  const now=Date.now();
+  return (board.lessonActivity||[]).filter(event=>event.studentId===studentId&&event.teacher===row.teacher&&event.date<=rosterDate)
+    .map(event=>({...event,active:event.active&&event.warning&&event.date===rosterDate&&Date.parse(event.observedAt)>=now-150000&&Date.parse(event.endsAt)>now}))
+    .filter(event=>event.recordedAt||event.active)
+    .sort((a,b)=>String(b.since).localeCompare(String(a.since)));
+}
+function studentScheduleExtras(row){
+  const items=studentActivity(row);
+  const id=String(row.studentId||'').trim().toLowerCase();
+  const exams=id?(board.examSchedules||[]).filter(exam=>String(exam.studentId||'').trim().toLowerCase()===id
+    &&/^\d{4}-\d{2}-\d{2}$/.test(exam.start||'')&&(exam.end||exam.start)>=rosterDate):[];
+  return `${items.length?`<section class="student-activity"><h3>수업 특이사항</h3><ul>${items.map(item=>`<li><strong class="${item.active?'state-urgent':''}">${esc(activityTitles[item.kind]||'수업 상태')}</strong> <span>${esc(captureTime(item.since))}${item.active?'부터 계속 중':item.endedAt?'부터 · '+esc(captureTime(item.endedAt))+'에 해소':''}</span></li>`).join('')}</ul></section>`:''}
+    ${exams.length?`<section class="student-activity"><h3>학교 시험 일정</h3><ul>${exams.map(exam=>`<li><strong>${esc(exam.title||'학교 시험')}</strong> · ${esc(exam.start)}${exam.end&&exam.end!==exam.start?' ~ '+esc(exam.end):''}</li>`).join('')}</ul></section>`:''}`;
+}
+let visibleActivityStudents=[];
+function renderLiveClassStatus(students){
+  visibleActivityStudents=students.filter(row=>studentActivity(row).some(item=>item.active));
+  const panel=$('#live-class-status');
+  panel.hidden=!visibleActivityStudents.length;
+  panel.innerHTML=visibleActivityStudents.map((row,index)=>{
+    const labels=[...new Set(studentActivity(row).filter(item=>item.active).map(item=>activityTitles[item.kind]))];
+    return `<button class="button" type="button" data-activity-student="${index}"><strong>${esc(row.student)}</strong> ${esc(labels.join(' · '))}</button>`;
+  }).join('');
+}
+$('#live-class-status').addEventListener('click',event=>{
+  const button=event.target.closest('[data-activity-student]');
+  const row=button&&visibleActivityStudents[Number(button.dataset.activityStudent)];
+  if(row)openRosterDetail(row);
+});
+
+function pushPublicBytes(value){
+  const padded=value.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(value.length/4)*4,'=');
+  return Uint8Array.from(atob(padded),char=>char.charCodeAt(0));
+}
+async function currentPushSubscription(){
+  const registration=await navigator.serviceWorker.getRegistration();
+  return registration?registration.pushManager.getSubscription():null;
+}
+function syncPushButton(){
+  if($('#class-push').hidden)return;
+  void currentPushSubscription().then(sub=>{
+    $('#class-push').textContent=sub?'수업 알림 끄기':'수업 알림 켜기';
+  }).catch(()=>{});
+}
+$('#class-push').addEventListener('click',async()=>{
+  const button=$('#class-push');
+  button.disabled=true;
+  try{
+    const current=await currentPushSubscription();
+    if(current){
+      await post('/api/lesson-push',{endpoint:current.endpoint,active:false});
+      await current.unsubscribe();
+      toast('이 기기의 수업 알림을 껐습니다.');
+    }else{
+      const permission=await Notification.requestPermission();
+      if(permission!=='granted')throw Error('브라우저에서 알림을 허용해 주세요.');
+      const registration=await navigator.serviceWorker.ready;
+      const sub=await registration.pushManager.subscribe({
+        userVisibleOnly:true,applicationServerKey:pushPublicBytes(board.classPushPublicKey)
+      });
+      try{await post('/api/lesson-push',{endpoint:sub.endpoint,active:true});}
+      catch(error){await sub.unsubscribe();throw error;}
+      toast('이 기기에서 수업 알림을 받습니다.');
+    }
+  }catch(error){toast(error.message);}
+  finally{button.disabled=false;syncPushButton();}
+});
+
+let activityTimer,activityBusy=false;
+function startActivityUpdates(){
+  clearInterval(activityTimer);
+  if(!config.sheetMode||!board.lessonMonitorEnabled)return;
+  activityTimer=setInterval(async()=>{
+    if(activityBusy||document.hidden||$('#app').hidden)return;
+    activityBusy=true;
+    try{
+      const data=await api('/api/lesson-activity');
+      board.lessonActivity=data;
+      if(view==='schedule'&&!document.querySelector('dialog[open]'))renderRoster();
+    }catch{}
+    finally{activityBusy=false;}
+  },45000);
+}
+
 function renderLessonStudent(){
   const row=rosterSelection.find(student=>student.key===lessonStudentKey&&student.scheduledStart===lessonStudentStart);
   const host=$('#lesson-capture-host');
@@ -1862,6 +2141,7 @@ function renderLessonStudent(){
   $('#lesson-student-copy').innerHTML=`
     <div class="lesson-student-heading"><div><h2>${esc(row.student)}</h2><p>${esc([row.teacher,row.grade,row.scheduledStart+' 시작'].filter(Boolean).join(' · '))}</p></div>${lessonStatus(row,{showEmpty:true})}</div>
     ${studentContext.length||risk?`<div class="lesson-student-context">${studentContext.map(([label,value])=>`<p><strong>${label}</strong> ${esc(value)}</p>`).join('')}${risk?`<p><strong>이탈 위험신호</strong> ${esc(risk)}</p>`:''}</div>`:''}
+    ${studentScheduleExtras(row)}
     ${items.length?`${choices?`<div class="lesson-feedback-options" aria-label="피드백 선택">${choices}</div>`:''}${lessonFeedbackCopy(selected)}`:'<p class="lesson-empty">이 학생에게 등록된 피드백이 없습니다.</p>'}
     ${note?`<details class="lesson-context"><summary>기존 수업 메모</summary><p>${esc(note)}</p></details>`:''}`;
   host.hidden=!selected;
@@ -1881,13 +2161,68 @@ function renderLessonSplit(groups){
   $('#lesson-student-list').innerHTML=groups.map(group=>`<section class="lesson-slot-group"><h3>${group.slot}<span>${group.students.length}명</span></h3>${group.students.map(row=>{
     const active=row===selected;
     const attendance=row.attendanceTime?'출석 '+row.attendanceTime:'';
-    return `<button type="button" class="lesson-student-select" data-lesson-student="${index++}" aria-pressed="${active}"><span><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,attendance].filter(Boolean).join(' · '))}</small></span>${lessonStatus(row)}</button>`;
+    const alert=studentActivity(row).find(item=>item.active);
+    return `<button type="button" class="lesson-student-select" data-lesson-student="${index++}" aria-pressed="${active}"><span><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,attendance].filter(Boolean).join(' · '))}</small></span>${alert?`<span class="lesson-status urgent">${esc(activityTitles[alert.kind]||'수업 상태')}</span>`:lessonStatus(row)}</button>`;
   }).join('')}</section>`).join('')||'<p class="lesson-empty">조건에 맞는 수업이 없습니다.</p>';
   renderLessonStudent();
 }
 
+let completedWorkVisible=false, workItems=[];
+function renderMyWork(){
+  const name=teacherContext();
+  const hidden=!name;
+  const panel=$('#my-work-panel');
+  panel.hidden=hidden;
+  if(hidden)return;
+  const all=logic.remainingWork(board,{teacher:name,date:rosterDate,includeDone:true});
+  workItems=all.filter(item=>item.done===completedWorkVisible);
+  const count=all.filter(item=>!item.done).length;
+  panel.innerHTML=`<header><h2>남은 일 ${count}건</h2><button type="button" id="work-history" class="button" aria-pressed="${completedWorkVisible}">${completedWorkVisible?'남은 일 보기':'처리 이력 보기'}</button></header>
+    ${workItems.length?workItems.map((item,index)=>`<article class="work-item"><div><strong>${esc(item.student)}</strong><small>${esc(item.date||'')}</small></div><div><strong>${esc(item.revision?'보완 요청':kindNames[item.kind]||item.title)}</strong><p>${esc(item.revision?.note||item.detail||'')}</p></div>
+      ${item.record?`<button class="button" type="button" data-work-capture="${index}">${item.done?'캡처 보기':'캡처 올리기'}</button>`:!config.admin?`<button class="button" type="button" data-work-status="${index}">${item.done?'다시 열기':'처리함'}</button>`:''}</article>`).join(''):`<p class="lesson-empty">${completedWorkVisible?'처리한 일이 없습니다.':'남은 일이 없습니다.'}</p>`}`;
+}
+$('#my-work-open').addEventListener('click',()=>{
+  lessonConsoleRoute='';
+  view='review';
+  rosterDate=todayInKorea();
+  completedWorkVisible=false;
+  render();
+  $('#my-work-panel').scrollIntoView({block:'start'});
+});
+$('#my-work-panel').addEventListener('click',async event=>{
+  if(event.target.id==='work-history'){
+    completedWorkVisible=!completedWorkVisible;
+    renderMyWork();
+    $('#work-history')?.focus();
+    return;
+  }
+  const capture=event.target.closest('[data-work-capture]');
+  if(capture){
+    const item=workItems[Number(capture.dataset.workCapture)], record=board.rows.find(row=>row.id===item?.record);
+    if(!record)return;
+    $('#capture-student').textContent=record.student+' · '+record.date;
+    $('#capture-review-copy').innerHTML=lessonFeedbackCopy({record,kind:item.kind,text:item.detail});
+    $('#capture-review-copy').hidden=false;
+    bindCapture(record,$('#capture-dialog-body'),item.kind,{readOnly:item.done||config.admin});
+    $('#capture-dialog').showModal();
+    return;
+  }
+  const button=event.target.closest('[data-work-status]');
+  if(!button)return;
+  const item=workItems[Number(button.dataset.workStatus)];
+  if(!item)return;
+  button.disabled=true;
+  try{
+    const response=await post('/api/lesson-task',{id:item.id,status:item.done?'open':'done'});
+    (board.taskDone??={})[item.id]=response.value;
+    render();
+  }catch(error){toast(error.message);button.disabled=false;}
+});
+
 function renderLessonOther(groups){
   const review=view==='review';
+  $('#my-work-panel').hidden=!review;
+  if(review)renderMyWork();
   const header=$('#lesson-other-header');
   const rows=[...new Map(rosterSelection.map(row=>[row.key,row])).values()];
   const items=rows.flatMap(row=>row.feedbackItems);
@@ -1907,7 +2242,7 @@ function renderLessonOther(groups){
       const detail=review?relevant.map(item=>`<div class="review-item"><span><strong>${esc(item.record.date.slice(5))} · ${kindNames[item.kind]}</strong><br>${esc(item.text)}</span><span class="lesson-status ${item.captures.length?'done':'pending'}">${item.captures.length?'캡처 '+item.captures.length+'장':'미등록'}</span><button class="button" type="button" data-review-student="${position}" data-review-feedback="${row.feedbackItems.indexOf(item)}" aria-label="${esc(row.student)} ${kindNames[item.kind]} 캡처 확인">확인</button></div>`).join('')
         :[row.trait,row.request].filter(Boolean).map(value=>`<p>${esc(value)}</p>`).join('');
       const action=!review&&calendar?`<a class="button roster-lms" href="${calendar}" target="_blank" rel="noopener noreferrer">LMS 일정·피드 ↗</a>`:'';
-      return `<article class="lesson-other-row${review?' review-row':''}"><div><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,row.teacher].filter(Boolean).join(' · '))}</small></div><div>${detail}</div>${action}</article>`;
+      return `<article class="lesson-other-row${review?' review-row':''}"><div><strong>${esc(row.student)}</strong><small>${esc([row.scheduledStart,row.grade,row.teacher].filter(Boolean).join(' · '))}</small></div><div>${detail}${!review?studentScheduleExtras(row):''}</div>${action}</article>`;
     }).join('');
     return body?`<section class="lesson-slot-group"><h3>${group.slot}</h3>${body}</section>`:'';
   }).join('');

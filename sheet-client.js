@@ -38,6 +38,11 @@ function scopeBoard(data,siteSettings){
     lmsRows:data.lmsRows.filter(row=>studentIds.has(String(row.studentId).trim().toLowerCase())),
     notes:select(data.notes,noteIds),riskResponses:select(data.riskResponses,riskIds),
     captures:data.captures.filter(row=>recordIds.has(row.record)),
+    captureReviews:select(data.captureReviews,new Set(data.captures.filter(row=>recordIds.has(row.record)).map(row=>row.id))),
+    lessonTasks:data.lessonTasks.filter(row=>isOwn(row)&&studentIds.has(String(row.studentId).trim().toLowerCase())),
+    taskDone:select(data.taskDone,new Set(data.lessonTasks.filter(isOwn).map(row=>row.id))),
+    lessonActivity:data.lessonActivity.filter(row=>isOwn(row)&&studentIds.has(String(row.studentId).trim().toLowerCase())),
+    examSchedules:data.examSchedules.filter(row=>studentIds.has(String(row.studentId).trim().toLowerCase())),
     feedRequirements:Object.fromEntries(Object.entries(data.feedRequirements).map(([day,items])=>[day,select(items,studentIds)])),
     counts:{},
   };
@@ -96,7 +101,65 @@ async function saveRoster(input){
  db['사이트설정'].push({key:'rosterSnapshot',value});
  return {roster:currentRoster()};
 }
-function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),contracts:parse(r.contracts,[])});const s=settings();return scopeBoard({feedRequirements:parse(s.feedRequirements,{})||{},roster:currentRoster(),contracts:db['계약원본'].map(({studentId,student,teacher,stage,active})=>({studentId,student,teacher,stage,active})),lmsRows:db['LMS원본'].map(({studentId,date,time,attendanceTime,classLabel,groupName,title,type})=>({studentId,date,time,attendanceTime,classLabel,groupName,title,type})),rows:db['학생참고'].map(decode),activeRows:db['관리진행'].map(decode),risk:db['이탈위험'].map(decode),dates:parse(s.dates,[]),sources:parse(s.sources,{}),counts:parse(s.counts,{}),notes:Object.fromEntries(db['선생님메모'].map(r=>[r.record,r.text])),riskResponses:Object.fromEntries(db['선제대응'].map(r=>[r.record,r.text])),captures:db['수행캡처'].map(r=>({...r,chunks:Number(r.chunks)})).reverse()},s);}
+function savedActions(prefix){
+  return Object.fromEntries((db['사이트설정']||[]).filter(row=>row.key.startsWith(prefix)).map(row=>[row.key.slice(prefix.length),parse(row.value,{})]));
+}
+function readSettingList(key){
+  return (db['사이트설정']||[]).filter(row=>row.key===key||row.key.startsWith(key+':')).flatMap(row=>{
+    const items=parse(row.value,[]);
+    return Array.isArray(items)?items:[];
+  });
+}
+async function updatePush(input){
+  if(isAdmin()||!scopedTeacher)throw Error('담당 학생이 연결된 선생님 계정으로 이용해 주세요.');
+  const endpoint=String(input.endpoint||'');
+  const target=new URL(endpoint);
+  const host=target.hostname;
+  const allowed=host==='fcm.googleapis.com'||host==='updates.push.services.mozilla.com'||
+    host==='web.push.apple.com'||host.endsWith('.push.apple.com')||host.endsWith('.notify.windows.com');
+  if(!allowed||target.protocol!=='https:'||target.port||target.username||target.password||target.hash||endpoint.length>1500)
+    throw Error('이 브라우저의 알림 구독을 확인할 수 없습니다.');
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(user.email+'|'+target.href));
+  const key='lessonPush:'+Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('');
+  const item={teacher:scopedTeacher,endpoint:target.href,active:input.active===true};
+  const previous=parse(db['사이트설정'].findLast(row=>row.key===key)?.value,null);
+  if(previous?.active===item.active&&previous.teacher===item.teacher)return {ok:true};
+  const value=JSON.stringify(item);
+  await append('사이트설정',[[key,value]]);
+  db['사이트설정'].push({key,value});
+  return {ok:true};
+}
+async function readLessonActivity(){
+  const response=await google(url('/values/'+encodeURIComponent("'사이트설정'!B5:C")+'?valueRenderOption=UNFORMATTED_VALUE'));
+  const id=String(scopedTeacher||'');
+  return rows((await response.json()).values).filter(row=>row.key.startsWith('lessonActivity:'))
+    .flatMap(row=>parse(row.value,[])).filter(row=>isAdmin()||id&&row.teacher===id)
+    .map(({deliveries,...event})=>event);
+}
+async function saveLessonAction(path,input){
+  const data=board();
+  const at=new Date().toISOString();
+  let key,value;
+  if(path==='/api/capture-review'){
+    if(!isAdmin())throw Error('검수는 관리자 계정에서 할 수 있습니다.');
+    if(!data.captures.some(row=>row.id===input.id)||!['approved','revise'].includes(input.status))throw Error('검수할 캡처를 확인해 주세요.');
+    key='captureReview:'+input.id;
+    value={status:input.status,note:String(input.note||'').trim().slice(0,500),at};
+  }else{
+    const task=PTBoard.remainingWork(data,{teacher:scopedTeacher,includeDone:true}).find(row=>!row.record&&row.id===input.id);
+    if(isAdmin()||!scopedTeacher||!task||!['done','open'].includes(input.status))throw Error('담당 학생의 남은 일만 처리할 수 있습니다.');
+    key='lessonTask:'+input.id;
+    value={status:input.status,at};
+  }
+  const stored=JSON.stringify(value);
+  await append('사이트설정',[[key,stored]]);
+  db['사이트설정'].push({key,value:stored});
+  return {value};
+}
+function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),contracts:parse(r.contracts,[])});const s=settings();return scopeBoard({
+  captureReviews:savedActions('captureReview:'),taskDone:savedActions('lessonTask:'),
+  lessonTasks:readSettingList('consoleLessonTasks'),lessonActivity:readSettingList('lessonActivity'),
+  examSchedules:readSettingList('lmsExamSchedules'),classPushPublicKey:String(s.classPushPublicKey||''),lessonMonitorEnabled:bool(s.lessonMonitorEnabled),feedRequirements:parse(s.feedRequirements,{})||{},roster:currentRoster(),contracts:db['계약원본'].map(({studentId,student,teacher,stage,active})=>({studentId,student,teacher,stage,active})),lmsRows:db['LMS원본'].map(({studentId,date,time,attendanceTime,classLabel,groupName,title,type})=>({studentId,date,time,attendanceTime,classLabel,groupName,title,type})),rows:db['학생참고'].map(decode),activeRows:db['관리진행'].map(decode),risk:db['이탈위험'].map(decode),dates:parse(s.dates,[]),sources:parse(s.sources,{}),counts:parse(s.counts,{}),notes:Object.fromEntries(db['선생님메모'].map(r=>[r.record,r.text])),riskResponses:Object.fromEntries(db['선제대응'].map(r=>[r.record,r.text])),captures:db['수행캡처'].map(r=>({...r,chunks:Number(r.chunks)})).reverse()},s);}
 function status(){return Object.fromEntries(db['연결설정'].map(r=>[r.kind,{...r,apiKey:undefined,userApiKey:undefined,configured:!!r.apiKey,hasUserKey:!!r.userApiKey,autoRefresh:bool(r.autoRefresh),intervalMinutes:Number(r.intervalMinutes)||30,mapping:parse(r.mapping,{}),parameters:parse(r.parameters,{}),lastRows:r.lastRows===''?null:Number(r.lastRows),running:['queued','requesting','running','fetching','importing','retrying-user-key'].includes(r.phase),requiresUserKey:r.phase==='user-key-required'}]));}
 async function append(table,values){return (await google(url('/values/'+encodeURIComponent("'"+table+"'!B6")+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({values})})).json();}
 async function update(table,row,values){return (await google(url('/values/'+encodeURIComponent("'"+table+"'!B"+row)+'?valueInputOption=RAW'),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({values:[values]})})).json();}
@@ -138,7 +201,7 @@ async function websiteRefreshStatus(id){
 
 async function capture(id){if(imageUrls.has(id))return imageUrls.get(id);const meta=board().captures.find(r=>r.id===id);if(!meta)throw Error('캡처 기록이 없습니다.');const res=await google(url('/values/'+encodeURIComponent("'캡처내용'!B6:D")+'?valueRenderOption=UNFORMATTED_VALUE'));const values=(await res.json()).values||[];const chunks=values.filter(row=>row[0]===id).sort((a,b)=>Number(a[1])-Number(b[1]));if(chunks.length!==Number(meta.chunks))throw Error('캡처 자료를 모두 읽지 못했습니다.');const binary=atob(chunks.map(c=>c[2]).join('')),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));const image=URL.createObjectURL(new Blob([bytes],{type:meta.mime}));imageUrls.set(id,image);return image;}
 async function upload(b){if(!['image/jpeg','image/png','image/webp'].includes(b.mime)||typeof b.data!=='string'||b.data.length>1400000)throw Error('캡처는 1MB 이하로 올려주세요. 이미지를 작게 저장한 뒤 다시 선택해 주세요.');const id=crypto.randomUUID(),chunks=[];for(let i=0;i<b.data.length;i+=40000)chunks.push([id,chunks.length,b.data.slice(i,i+40000)]);await append('캡처내용',chunks);const meta={id,record:b.record,kind:b.kind,text:b.text,mime:b.mime,at:new Date().toISOString(),chunks:chunks.length};await append('수행캡처',Object.values(meta).length?[['id','record','kind','text','mime','at','chunks'].map(k=>meta[k])]:[]);db['수행캡처'].push(meta);return {id};}
-async function route(path,options){if(path==='/api/bootstrap'||path==='/api/config')return {preview:false,offline:false,sheetMode:true,clientId:cfg.clientId||'',user,domain,admin:!!user&&user.email===settings().adminEmail,...(user&&db&&path==='/api/bootstrap'?{board:board()}:{})};if(path==='/api/logout'){clear();return {ok:true};}if(!user||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('회사 Google 계정으로 로그인해 주세요.');}const b=options.body?JSON.parse(options.body):{};if(path==='/api/website-refresh'||path.startsWith('/api/website-refresh/')){if(!isAdmin())throw Error('관리자 전용입니다.');return path==='/api/website-refresh'&&options.method==='POST'?queueWebsiteRefresh(b):websiteRefreshStatus(path.split('/').at(-1));}if(path==='/api/board')return load();if(path==='/api/preset-feeds')return presetFeeds();if(path==='/api/roster'&&options.method==='POST')return saveRoster(b);if(path==='/api/integrations'){if(!isAdmin())throw Error('관리자 전용입니다.');if(db['연결설정'].some(r=>['queued','requesting','running','fetching','importing'].includes(r.phase))){const response=await google(url('/values/'+encodeURIComponent("'연결설정'!B5:R")+'?valueRenderOption=UNFORMATTED_VALUE'));db['연결설정']=rows((await response.json()).values);}return status();}if(path==='/api/notes'||path==='/api/risk-response'){if(typeof b.text!=='string'||b.text.length>2000)throw Error('내용은 2,000자까지 입력해 주세요.');const data=board(),allowed=path==='/api/notes'?[...data.rows,...data.activeRows]:data.risk;const rosterMatch=path==='/api/notes'&&typeof b.record==='string'&&b.record.startsWith('roster:')&&PTBoard.rosterEntries(data).some(r=>PTBoard.rosterNoteKey(r)===b.record);if(!rosterMatch&&!allowed.some(r=>r.id===b.record))throw Error('학생 기록을 찾을 수 없습니다.');const name=path==='/api/notes'?'선생님메모':'선제대응';const row={record:b.record,text:b.text,user:user.email,at:new Date().toISOString()};await append(name,[[row.record,row.text,row.user,row.at]]);db[name].push(row);return {ok:true};}if(path==='/api/captures'){const allowed=board();if(![...allowed.rows,...allowed.activeRows].some(r=>r.id===b.record)||!['pre','first','class','request'].includes(b.kind))throw Error('학생·피드백을 확인해 주세요.');return upload(b);}const match=path.match(/^\/api\/integrations\/(payments|lms)(\/refresh)?$/);if(match){if(user.email!==settings().adminEmail)throw Error('사이트에서 연결 변경은 관리자 화면을 이용해 주세요.');return match[2]?queueRefresh(match[1],b.fresh===true):saveConnection(match[1],b);}throw Error('지원하지 않는 요청입니다.');}
+async function route(path,options){if(path==='/api/bootstrap'||path==='/api/config')return {preview:false,offline:false,sheetMode:true,clientId:cfg.clientId||'',user,domain,admin:!!user&&user.email===settings().adminEmail,...(user&&db&&path==='/api/bootstrap'?{board:board()}:{})};if(path==='/api/logout'){clear();return {ok:true};}if(!user||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('회사 Google 계정으로 로그인해 주세요.');}const b=options.body?JSON.parse(options.body):{};if(path==='/api/website-refresh'||path.startsWith('/api/website-refresh/')){if(!isAdmin())throw Error('관리자 전용입니다.');return path==='/api/website-refresh'&&options.method==='POST'?queueWebsiteRefresh(b):websiteRefreshStatus(path.split('/').at(-1));}if(path==='/api/board')return load();if(path==='/api/lesson-activity')return readLessonActivity();if(path==='/api/lesson-push'&&options.method==='POST')return updatePush(b);if(options.method==='POST'&&['/api/capture-review','/api/lesson-task'].includes(path))return saveLessonAction(path,b);if(path==='/api/preset-feeds')return presetFeeds();if(path==='/api/roster'&&options.method==='POST')return saveRoster(b);if(path==='/api/integrations'){if(!isAdmin())throw Error('관리자 전용입니다.');if(db['연결설정'].some(r=>['queued','requesting','running','fetching','importing'].includes(r.phase))){const response=await google(url('/values/'+encodeURIComponent("'연결설정'!B5:R")+'?valueRenderOption=UNFORMATTED_VALUE'));db['연결설정']=rows((await response.json()).values);}return status();}if(path==='/api/notes'||path==='/api/risk-response'){if(typeof b.text!=='string'||b.text.length>2000)throw Error('내용은 2,000자까지 입력해 주세요.');const data=board(),allowed=path==='/api/notes'?[...data.rows,...data.activeRows]:data.risk;const rosterMatch=path==='/api/notes'&&typeof b.record==='string'&&b.record.startsWith('roster:')&&PTBoard.rosterEntries(data).some(r=>PTBoard.rosterNoteKey(r)===b.record);if(!rosterMatch&&!allowed.some(r=>r.id===b.record))throw Error('학생 기록을 찾을 수 없습니다.');const name=path==='/api/notes'?'선생님메모':'선제대응';const row={record:b.record,text:b.text,user:user.email,at:new Date().toISOString()};await append(name,[[row.record,row.text,row.user,row.at]]);db[name].push(row);return {ok:true};}if(path==='/api/captures'){const allowed=board();if(![...allowed.rows,...allowed.activeRows].some(r=>r.id===b.record)||!['pre','first','class','request'].includes(b.kind))throw Error('학생·피드백을 확인해 주세요.');return upload(b);}const match=path.match(/^\/api\/integrations\/(payments|lms)(\/refresh)?$/);if(match){if(user.email!==settings().adminEmail)throw Error('사이트에서 연결 변경은 관리자 화면을 이용해 주세요.');return match[2]?queueRefresh(match[1],b.fresh===true):saveConnection(match[1],b);}throw Error('지원하지 않는 요청입니다.');}
 globalThis.fetch=async(input,options={})=>{if(typeof input!=='string'||!input.startsWith('/api/'))return originalFetch(input,options);try{return new Response(JSON.stringify(await route(input,options)),{status:200,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}catch(e){return new Response(JSON.stringify({error:e.message}),{status:400,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}};
 const PTSheets=globalThis.PTSheets={refreshUrl:cfg.refreshUrl||'',onLogin:null,onExpired:null,captureUrl:capture,signOut:clear,showLogin(){const target=document.getElementById('google-signin');target.replaceChildren();const button=document.createElement('button');button.type='button';button.className='button primary';button.textContent='회사 Google 계정으로 로그인';button.disabled=!cfg.clientId||!cfg.spreadsheetId;target.append(button);document.getElementById('login-message').textContent=button.disabled?'회사 Google 로그인 연결을 준비 중입니다. 학생 자료는 공개되어 있지 않습니다.':'';button.addEventListener('click',async()=>{button.disabled=true;try{if(!loadingLogin)loadingLogin=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=resolve;script.onerror=()=>{loadingLogin=null;reject(Error('Google 로그인 연결을 확인해 주세요.'));};document.head.append(script);});await loadingLogin;if(!loginClient)loginClient=globalThis.google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope:'openid email profile https://www.googleapis.com/auth/spreadsheets',hd:domain,callback:async response=>{try{if(response.error)throw Error('Google 로그인을 완료해 주세요.');token=response.access_token;expires=Date.now()+(Number(response.expires_in)-30)*1000;const r=await google('https://openidconnect.googleapis.com/v1/userinfo'),info=await r.json();if(info.hd!==domain||info.email_verified!==true||!info.email?.endsWith('@'+domain))throw Error('회사 Google 계정만 이용할 수 있습니다.');user={email:info.email,name:info.name||info.email};await load();PTSheets.onLogin?.();}catch(e){clear();document.getElementById('login-message').textContent=e.message;}finally{button.disabled=false;}},error_callback:()=>{button.disabled=false;document.getElementById('login-message').textContent='로그인 창을 닫았습니다. 다시 로그인해 주세요.';}});loginClient.requestAccessToken({prompt:''});}catch(e){document.getElementById('login-message').textContent=e.message;button.disabled=false;}});}};
 })();

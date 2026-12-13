@@ -4,6 +4,47 @@ globalThis.PTBoard=(()=>{
  const feedbackText=(row,kind)=>kind==='class'?(row.issues||[]).filter(present).join(' · '):row[kind];
  const kinds=row=>['pre','first','class','request'].filter(k=>present(feedbackText(row,k)));
  const missing=(row,captures=[])=>kinds(row).filter(k=>!captures.some(c=>c.record===row.id&&c.kind===k));
+ const actionKey=(record,kind)=>JSON.stringify([record,kind]);
+ function reviewedCaptures(captures=[],reviews={}){
+   const revised=new Map();
+   for(const capture of captures){
+     if(reviews[capture.id]?.status!=='revise')continue;
+     const key=actionKey(capture.record,capture.kind);
+     const preceding=revised.get(key);
+     if(!preceding||String(capture.at)>String(preceding.at))revised.set(key,capture);
+   }
+   const valid=captures.filter(capture=>{
+     const prior=revised.get(actionKey(capture.record,capture.kind));
+     return !prior||String(capture.at)>String(prior.at);
+   });
+   return {valid,revised};
+ }
+ const remainingTaskTypes=new Set(['followup','makeup','learning','chat']);
+ function remainingWork(board,{teacher='',date='',includeDone=false}={}){
+   const {valid,revised}=reviewedCaptures(board.captures,board.captureReviews);
+   const complete=new Set(valid.map(capture=>actionKey(capture.record,capture.kind)));
+   const rows=board.rows||[];
+   const active=rosterEntries(board);
+   const result=new Map();
+   for(const row of rows){
+     if(!row.id||!row.student||!row.teacher||(teacher&&row.teacher!==teacher)||(date&&row.date>date))continue;
+     for(const kind of kinds(row)){
+       const id=actionKey(row.id,kind),done=complete.has(id);
+       if(!done||includeDone){
+         const revision=revised.get(id);
+         result.set(id,{id,record:row.id,kind,student:row.student,studentId:row.studentId,teacher:row.teacher,date:row.date,
+           detail:feedbackText(row,kind),done,revision:!done&&revision?board.captureReviews[revision.id]:null});
+       }
+     }
+   }
+   for(const task of board.lessonTasks||[]){
+     if(!task.id||!remainingTaskTypes.has(task.type)||!task.title||(teacher&&task.teacher!==teacher)||(date&&task.date>date))continue;
+     const student=active.find(row=>row.teacher===task.teacher&&clean(row.studentId)===clean(task.studentId)&&clean(task.studentId));
+     const done=board.taskDone?.[task.id]?.status==='done';
+     if(student&&(includeDone||!done))result.set('task:'+task.id,{...task,student:student.student,done});
+   }
+   return [...result.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ }
  const risky=r=>r?.signals?.includes('위험 신호')||false;
  const riskFor=(row,risks=[])=>risks.filter(r=>(row.studentId&&r.studentId?r.studentId===row.studentId:r.teacher===row.teacher&&r.student===row.student)&&(!r.date||r.date<=row.date)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
  const compare=(a,b)=>typeof a==='number'&&typeof b==='number'?a-b:String(a??'').localeCompare(String(b??''),'ko',{numeric:true});
@@ -17,7 +58,7 @@ globalThis.PTBoard=(()=>{
      const group=byTeacher.get(teacher)||{teacher,students:new Map(),total:0,done:0};
      byTeacher.set(teacher,group);
      const key=studentKey(row);
-     const student=group.students.get(key)||{student:row.student,pending:[]};
+     const student=group.students.get(key)||{student:row.student,studentId:row.studentId,pending:[]};
      group.students.set(key,student);
      for(const kind of kinds(row)){
        const item=itemKey(row.id,kind);
@@ -133,7 +174,7 @@ globalThis.PTBoard=(()=>{
      return row.studentId?byId.get(clean(row.studentId)):byName.get(JSON.stringify([row.teacher,row.student]));
    }
    const feedbackByStudent=new Map(), riskByStudent=new Map(), lmsByStudent=new Map(), attendanceByStudent=new Map(), capturesByRecord=new Map();
-   for(const item of board.captures||[]){
+   for(const item of reviewedCaptures(board.captures,board.captureReviews).valid){
      const items=capturesByRecord.get(item.record)||[];
      items.push(item);
      capturesByRecord.set(item.record,items);
@@ -198,5 +239,5 @@ globalThis.PTBoard=(()=>{
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {kinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups};
+ return {reviewedCaptures,remainingWork,kinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups};
 })();
