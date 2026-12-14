@@ -1,7 +1,7 @@
 'use strict';
 globalThis.PTBoard=(()=>{
  const present=v=>typeof v==='string'&&v.trim()!==''&&v.trim()!=='-';
- const gapIssue=value=>present(value)&&value.trim()==='공백';
+ const gapIssue=value=>present(value)&&lessonRule(value)===lessonRules[0];
  function feedbackText(row,kind){
    const issues=row.issues||[];
    if(kind==='gap')return issues.some(gapIssue)?'수업 중 공백에 신경 써 주세요':'';
@@ -10,8 +10,50 @@ globalThis.PTBoard=(()=>{
  }
  const kinds=row=>['pre','first','class','gap','request','written','riskAction'].filter(kind=>present(feedbackText(row,kind)));
  const captureKinds=row=>kinds(row).filter(kind=>kind!=='gap');
+ const lessonRules=[
+   {labels:['20분 이상 공백','공백','수업 중 공백'],finding:'20분 이상 수업 중 공백',advice:'수업 중 공백에 신경 써 주세요. 학생에게 풀 문항과 예상 시간을 먼저 알려 주세요. 예정 시간이 지나면 어디까지 풀었는지 묻고, 막혔다면 다음 한 단계를 안내해 주세요.'},
+   {labels:['알림 무대응','알림'],finding:'학습 시간 초과 알림 후 대응 기록 없음',advice:'알림이 온 문항에서 학생이 어디까지 풀었는지 먼저 물어봐 주세요. 막혔으면 힌트 하나를 주고, 계속 풀고 있다면 추가 시간과 다시 확인할 시점을 알려 주세요.'},
+   {labels:['부정적 감정','불편 표현'],finding:'학생이 어렵거나 불편하다고 말함',advice:'학생이 어렵거나 불편하다고 말한 부분을 먼저 확인해 주세요. 해당 문항을 한 단계씩 같이 풀거나, 학생과 설명 속도·난이도를 조율해 주세요.'},
+   {labels:['확인 후 칭찬','풀이 확인'],finding:'풀이 확인 또는 칭찬 보완 필요',advice:'학생이 세운 식과 풀이를 먼저 확인해 주세요. 고칠 부분은 어느 단계인지 짚고, 잘한 부분은 어떤 풀이가 좋았는지 구체적으로 알려 주세요.'},
+   {labels:['요구사항 기억 안 됨','요청 누락'],finding:'학생이 앞서 요청한 내용이 반영되지 않음',advice:'학생이 처음 요청한 설명 범위나 방식을 다시 확인해 주세요. 이번 수업에서 반영할 내용을 알려 주고, 실제로 요청한 순서나 방식에 맞춰 설명해 주세요.'},
+   {labels:['약속 미이행','약속 누락'],finding:'학생과 약속한 내용이 처리되지 않음',advice:'함께 보기로 한 문항이나 보내 주기로 한 자료를 이번 수업에서 먼저 처리해 주세요. 당장 어렵다면 언제 처리할지 학생에게 알려 주세요.'},
+ ];
+ const lessonRule=label=>lessonRules.find(rule=>rule.labels.includes(String(label??'').trim()));
+ const contactAdvice={
+   pre:'학생이나 학부모가 상담에서 요청한 내용을 확인하고, 첫 수업에서 무엇부터 진행할지 안내해 주세요.',
+   first:'첫 수업에서 한 내용, 학생이 잘한 점이나 어려워한 점, 다음 수업에서 할 일을 구체적으로 전달해 주세요.',
+ };
+ const riskRules=new Map([
+   ['단답률 80% 이상','“이해했어?” 대신 “어떤 식을 세웠어?”처럼 풀이를 말할 수 있는 질문을 해 주세요. 학생 답변을 듣고 이해한 단계와 막힌 단계를 확인해 주세요.'],
+   ['자발 질문·요청 없음','풀이 중간에 먼저 말을 걸어 주세요. “식 세우기와 계산 중 어디가 더 어려웠어?”처럼 답하기 쉬운 질문을 하고, 도움이 필요한 부분을 확인해 주세요.'],
+   ['학생 주도 조기 종료','다음 수업 시작 때 일찍 마친 이유를 짧게 확인해 주세요. 이어서 할 문항이나 과제를 정하고, 일정 조정이 필요하면 다음 진행 방법을 학생과 합의해 주세요.'],
+ ]);
+ const distinctText=items=>[...new Set(items.filter(present))];
+ function activeRiskSignals(risk){
+   if(Array.isArray(risk.evidence?.signals))return risk.evidence.signals.filter(signal=>signal.status==='위험 신호');
+   return [...riskRules.keys()].flatMap((label,index)=>risk.signals?.[index]==='위험 신호'?[{label,status:'위험 신호'}]:[]);
+ }
+ function defaultRiskAdvice(risk){
+   const advice=distinctText(activeRiskSignals(risk).map(signal=>riskRules.get(signal.label)));
+   return advice.length?advice.join('\n\n'):(risk.next||'');
+ }
  const missing=(row,captures=[])=>captureKinds(row).filter(k=>!captures.some(c=>c.record===row.id&&c.kind===k));
  const actionKey=(record,kind)=>JSON.stringify([record,kind]);
+ function defaultFeedbackAdvice(record,kind){
+   if(kind==='gap')return lessonRules[0].advice;
+   if(kind==='written'||kind==='riskAction')return feedbackText(record,kind)||'';
+   if(Object.hasOwn(contactAdvice,kind))return contactAdvice[kind];
+   const observations=(Array.isArray(record.evidence)?record.evidence:[]).filter(observation=>observation.kind===kind);
+   const labels=observations.map(observation=>observation.category);
+   if(kind==='class')labels.push(...(record.issues||[]).filter(value=>present(value)&&!gapIssue(value)));
+   const advice=distinctText(labels.map(label=>lessonRule(label)?.advice));
+   if(kind==='request'&&!advice.length)
+     return '학생이 요청한 내용을 확인하고, 이번 수업에서 무엇을 반영할지 알려 주세요. 바로 처리하기 어렵다면 가능한 시간을 학생에게 안내해 주세요.';
+   return advice.join('\n\n');
+ }
+ function feedbackAdvice(board,record,kind){
+   return board.feedbackGuidance?.[actionKey(record.id,kind)]?.text||defaultFeedbackAdvice(record,kind);
+ }
  const feedbackReadKey=(record,kind)=>JSON.stringify([record,kind,'read']);
  const feedbackDone=(id,kind,captured,taskDone)=>kind==='gap'?taskDone?.[id]?.status==='done':captured.has(id);
  function reviewedCaptures(captures=[],reviews={}){
@@ -53,19 +95,32 @@ globalThis.PTBoard=(()=>{
      const done=board.taskDone?.[task.id]?.status==='done';
      if(student&&(includeDone||!done))result.set('task:'+task.id,{...task,student:student.student,done});
    }
+   for(const risk of board.risk||[]){
+     if(!risk.id||!risky(risk)||(teacher&&risk.teacher!==teacher)||(date&&risk.date>date))continue;
+     const matches=active.filter(row=>row.teacher===risk.teacher&&
+       (risk.studentId?studentIdKey(row.studentId)===studentIdKey(risk.studentId):row.student===risk.student));
+     if(matches.length!==1)continue;
+     const item=riskCase(board,risk,valid,revised);
+     if(!item.approved||includeDone)result.set('risk:'+risk.id,{id:'risk:'+risk.id,riskId:risk.id,kind:'riskAction',
+       date:risk.date,teacher:risk.teacher,student:risk.student,studentId:risk.studentId,
+       detail:item.guidance?.text||defaultRiskAdvice(risk),done:item.approved,revision:item.revision});
+   }
    return [...result.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
  }
  const risky=r=>r?.signals?.includes('위험 신호')||false;
- function riskCase(board,risk,captures){
+ function riskCase(board,risk,captures,revised){
    const guidance=board.riskGuidance?.[risk.id];
    const saved=board.riskReplies?.[risk.id];
    const reply=saved?.guidanceId===(guidance?.id||'')?saved:undefined;
-   const candidates=captures||reviewedCaptures(board.captures,board.captureReviews).valid;
+   const reviews=captures&&revised?{valid:captures,revised}:reviewedCaptures(board.captures,board.captureReviews);
+   const candidates=reviews.valid;
    const record=reply?.record;
    const proof=record?candidates.filter(item=>item.record===record.id&&item.kind==='riskAction'):[];
    const approval=reply&&board.riskApprovals?.[reply.id];
    const approved=!!approval&&proof.some(item=>item.id===approval.proofId);
-   return {risk,guidance,reply,previousReply:reply?undefined:saved,record,proof,approved};
+   const returned=record&&!proof.length&&reviews.revised.get(actionKey(record.id,'riskAction'));
+   const revision=returned?board.captureReviews?.[returned.id]:null;
+   return {risk,guidance,reply,previousReply:reply?undefined:saved,record,proof,approved,revision};
  }
  const riskFor=(row,risks=[])=>risks.filter(r=>(row.studentId&&r.studentId?r.studentId===row.studentId:r.teacher===row.teacher&&r.student===row.student)&&(!r.date||r.date<=row.date)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
  const compare=(a,b)=>typeof a==='number'&&typeof b==='number'?a-b:String(a??'').localeCompare(String(b??''),'ko',{numeric:true});
@@ -224,7 +279,7 @@ globalThis.PTBoard=(()=>{
      return row.studentId?byId.get(studentIdKey(row.studentId)):byName.get(JSON.stringify([row.teacher,row.student]));
    }
    const feedbackByStudent=new Map(), riskByStudent=new Map(), flaggedByStudent=new Map(), lmsByStudent=new Map(), attendanceByStudent=new Map(), capturesByRecord=new Map();
-   const validCaptures=reviewedCaptures(board.captures,board.captureReviews).valid;
+   const {valid:validCaptures,revised}=reviewedCaptures(board.captures,board.captureReviews);
    for(const item of validCaptures){
      const items=capturesByRecord.get(item.record)||[];
      items.push(item);
@@ -242,7 +297,7 @@ globalThis.PTBoard=(()=>{
      if(!entry||item.teacher!==entry.teacher||(item.date&&item.date>date))continue;
      if(risky(item)&&item.id){
        const byId=flaggedByStudent.get(entry)||new Map();
-       if(!byId.has(item.id))byId.set(item.id,riskCase(board,item,validCaptures));
+       if(!byId.has(item.id))byId.set(item.id,riskCase(board,item,validCaptures,revised));
        flaggedByStudent.set(entry,byId);
      }
      const previous=riskByStudent.get(entry);
@@ -274,7 +329,9 @@ globalThis.PTBoard=(()=>{
          const done=checkOnly?board.taskDone?.[id]?.status==='done':captures.length>0;
          const readId=feedbackReadKey(record.id,kind);
          const acknowledged=board.taskDone?.[readId]?.status==='done';
-         const item={id,readId,record,kind,text:feedbackText(record,kind),captures,checkOnly,done,acknowledged};
+         const returned=!done&&revised.get(id);
+         const item={id,readId,record,kind,text:feedbackText(record,kind),captures,checkOnly,done,acknowledged,
+           revision:returned?board.captureReviews?.[returned.id]:null};
          if(!done)pendingFeedback.push(item);
          else if(!closedByKind.has(kind))closedByKind.set(kind,item);
        }
@@ -312,5 +369,7 @@ globalThis.PTBoard=(()=>{
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {reviewedCaptures,remainingWork,riskCase,kinds,captureKinds,feedbackText,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,regularTimeParts,scheduleGroups,expiryDays,feedbackReadKey};
+ return {reviewedCaptures,remainingWork,riskCase,kinds,captureKinds,feedbackText,feedbackAdvice,defaultFeedbackAdvice,lessonRule,
+   activeRiskSignals,defaultRiskAdvice,actionKey,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,
+   regularTimeParts,scheduleGroups,expiryDays,feedbackReadKey};
 })();

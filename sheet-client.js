@@ -42,6 +42,7 @@ function scopeBoard(data,siteSettings){
     firstLessonContacts:select(data.firstLessonContacts,studentIds),
     lmsRows:data.lmsRows.filter(row=>studentIds.has(String(row.studentId).trim().toLowerCase())),
     notes:select(data.notes,noteIds),riskResponses:select(data.riskResponses,riskIds),
+    feedbackGuidance:select(data.feedbackGuidance,new Set(rows.flatMap(row=>PTBoard.kinds(row).map(kind=>PTBoard.actionKey(row.id,kind))))),
     riskGuidance:select(data.riskGuidance,riskIds),riskReplies,riskEvidence,
     riskApprovals:Object.fromEntries(Object.entries(data.riskApprovals).filter(([,value])=>riskIds.has(value.riskId))),
     captures:data.captures.filter(row=>recordIds.has(row.record)),
@@ -119,7 +120,7 @@ function readSettingList(key){
     return Array.isArray(items)?items:[];
   });
 }
-const isWorkSetting=key=>typeof key==='string'&&(key.startsWith('captureReview:')||key.startsWith('lessonTask:')||key.startsWith('writtenFeedback:')||key.startsWith('riskGuidance:')||key.startsWith('riskReply:')||key.startsWith('riskApproval:')||key==='consoleLessonTasks'||key.startsWith('consoleLessonTasks:')||key==='codaFirstLessonContacts'||key==='codaFirstLessonStatus');
+const isWorkSetting=key=>typeof key==='string'&&(key.startsWith('captureReview:')||key.startsWith('lessonTask:')||key.startsWith('writtenFeedback:')||key.startsWith('feedbackGuidance:')||key.startsWith('riskGuidance:')||key.startsWith('riskReply:')||key.startsWith('riskApproval:')||key==='consoleLessonTasks'||key.startsWith('consoleLessonTasks:')||key==='codaFirstLessonContacts'||key==='codaFirstLessonStatus');
 let workWrites=0,workVersion=0;
 async function writeWork(action){
   workWrites++;
@@ -145,7 +146,7 @@ async function readWork(){
     ...rows(settings.values).filter(row=>isWorkSetting(row.key)),
   ];
   const data=board();
-  return {captures:data.captures,captureReviews:data.captureReviews,lessonTasks:data.lessonTasks,taskDone:data.taskDone,firstLessonContacts:data.firstLessonContacts,codaFirstLessonStatus:data.codaFirstLessonStatus,rows:data.rows,riskGuidance:data.riskGuidance,riskReplies:data.riskReplies,riskEvidence:data.riskEvidence,riskApprovals:data.riskApprovals};
+  return {captures:data.captures,captureReviews:data.captureReviews,lessonTasks:data.lessonTasks,taskDone:data.taskDone,firstLessonContacts:data.firstLessonContacts,codaFirstLessonStatus:data.codaFirstLessonStatus,rows:data.rows,feedbackGuidance:data.feedbackGuidance,riskGuidance:data.riskGuidance,riskReplies:data.riskReplies,riskEvidence:data.riskEvidence,riskApprovals:data.riskApprovals};
 }
 async function appendWorkSetting(key,value){
   const stored=JSON.stringify(value);
@@ -179,6 +180,21 @@ async function latestWorkSettings(){
   db['사이트설정']=[...db['사이트설정'].filter(row=>!isWorkSetting(row.key)),...rows(settings.values).filter(row=>isWorkSetting(row.key))];
 }
 
+async function saveFeedbackGuidance(input){
+  if(!isAdmin())throw Error('피드백 수정은 관리자만 할 수 있습니다.');
+  await latestWorkSettings();
+  const data=board();
+  const row=data.rows.find(record=>record.id===input.id);
+  if(!row||input.kind==='riskAction'||!PTBoard.kinds(row).includes(input.kind))throw Error('학생 피드백을 확인해 주세요.');
+  const key=PTBoard.actionKey(row.id,input.kind);
+  const text=workText(input.text);
+  const previous=data.feedbackGuidance[key];
+  if(!text&&input.reset!==true)throw Error('선생님에게 전달할 피드백을 입력해 주세요.');
+  const next=input.reset===true||text===PTBoard.defaultFeedbackAdvice(row,input.kind)?'':text;
+  if((previous?.text||'')===next)return {value:previous||{text:''}};
+  return appendWorkSetting('feedbackGuidance:'+key,{text:next,at:new Date().toISOString()});
+}
+
 async function saveRiskAction(input){
   await latestWorkSettings();
   const data=board();
@@ -189,8 +205,12 @@ async function saveRiskAction(input){
   if(input.action==='guide'&&isAdmin()){
     const reason=workText(input.reason),text=workText(input.text);
     if(!reason||!text)throw Error('위험 판단 사유와 대응 피드백을 입력해 주세요.');
-    if(info.guidance?.reason===reason&&info.guidance.text===text)return {value:info.guidance};
-    return appendWorkSetting('riskGuidance:'+risk.id,{id:crypto.randomUUID(),reason,text,at});
+    const standard=PTBoard.defaultRiskAdvice(risk);
+    const sourceReason=PTBoard.activeRiskSignals(risk).map(signal=>[signal.label,signal.note].filter(Boolean).join(' · ')).join('\n');
+    const custom=text===standard?'':text;
+    if(!info.guidance&&!custom&&reason===sourceReason)return {value:null};
+    if(info.guidance?.reason===reason&&info.guidance.text===custom)return {value:info.guidance};
+    return appendWorkSetting('riskGuidance:'+risk.id,{id:crypto.randomUUID(),reason,text:custom,at});
   }
   if(input.action==='reply'&&!isAdmin()&&risk.teacher===scopedTeacher){
     const text=workText(input.text);
@@ -199,7 +219,7 @@ async function saveRiskAction(input){
     if(info.reply?.text===text)return {value:info.reply};
     const id=crypto.randomUUID();
     const record={id:'risk-proof-'+id,riskId:risk.id,studentId:risk.studentId,student:risk.student,teacher:risk.teacher,
-      date:currentDay(),riskAction:info.guidance?.text||text,reason:info.guidance?.reason||risk.reason||'',responseText:text};
+      date:currentDay(),riskAction:info.guidance?.text||PTBoard.defaultRiskAdvice(risk)||text,reason:info.guidance?.reason||risk.reason||'',responseText:text};
     return appendWorkSetting('riskReply:'+risk.id,{id,guidanceId:info.guidance?.id||'',text,record,at});
   }
   if(input.action==='approve'&&isAdmin()){
@@ -220,7 +240,7 @@ async function saveLessonAction(path,input){
     key='captureReview:'+input.id;
     value={status:input.status,note:String(input.note||'').trim().slice(0,500),at};
   }else{
-    const task=PTBoard.remainingWork(data,{teacher:scopedTeacher,includeDone:true}).find(row=>(!row.record||row.checkOnly)&&row.id===input.id);
+    const task=PTBoard.remainingWork(data,{teacher:scopedTeacher,includeDone:true}).find(row=>!row.riskId&&(!row.record||row.checkOnly)&&row.id===input.id);
     let feedback=false;
     try{
       const parts=JSON.parse(input.id);
@@ -236,6 +256,7 @@ async function saveLessonAction(path,input){
   return appendWorkSetting(key,value);
 }
 function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),evidence:parse(r.evidence,null),contracts:parse(r.contracts,[])});const s=settings();const riskEvidence=db['사이트설정'].filter(row=>row.key.startsWith('riskReply:')).map(row=>parse(row.value,{})?.record).filter(Boolean);return scopeBoard({
+  feedbackGuidance:savedActions('feedbackGuidance:'),
   riskGuidance:savedActions('riskGuidance:'),riskReplies:savedActions('riskReply:'),riskApprovals:savedActions('riskApproval:'),riskEvidence,
   captureReviews:savedActions('captureReview:'),taskDone:savedActions('lessonTask:'),
   lessonTasks:readSettingList('consoleLessonTasks'),
@@ -282,7 +303,7 @@ async function websiteRefreshStatus(id){
 
 async function capture(id){if(imageUrls.has(id))return imageUrls.get(id);const meta=board().captures.find(r=>r.id===id);if(!meta)throw Error('캡처 기록이 없습니다.');const res=await google(url('/values/'+encodeURIComponent("'캡처내용'!B6:D")+'?valueRenderOption=UNFORMATTED_VALUE'));const values=(await res.json()).values||[];const chunks=values.filter(row=>row[0]===id).sort((a,b)=>Number(a[1])-Number(b[1]));if(chunks.length!==Number(meta.chunks))throw Error('캡처 자료를 모두 읽지 못했습니다.');const binary=atob(chunks.map(c=>c[2]).join('')),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));const image=URL.createObjectURL(new Blob([bytes],{type:meta.mime}));imageUrls.set(id,image);return image;}
 async function upload(b){if(!['image/jpeg','image/png','image/webp'].includes(b.mime)||typeof b.data!=='string'||b.data.length>1400000)throw Error('캡처는 1MB 이하로 올려주세요. 이미지를 작게 저장한 뒤 다시 선택해 주세요.');const id=crypto.randomUUID(),chunks=[];for(let i=0;i<b.data.length;i+=40000)chunks.push([id,chunks.length,b.data.slice(i,i+40000)]);await append('캡처내용',chunks);const meta={id,record:b.record,kind:b.kind,text:workText(b.text),mime:b.mime,at:new Date().toISOString(),chunks:chunks.length};await append('수행캡처',Object.values(meta).length?[['id','record','kind','text','mime','at','chunks'].map(k=>meta[k])]:[]);db['수행캡처'].push(meta);return {id};}
-async function route(path,options){if(path==='/api/bootstrap'||path==='/api/config')return {preview:false,offline:false,sheetMode:true,clientId:cfg.clientId||'',user,domain,admin:!!user&&user.email===settings().adminEmail,...(user&&db&&path==='/api/bootstrap'?{board:board()}:{})};if(path==='/api/logout'){clear();return {ok:true};}if(!user||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('회사 Google 계정으로 로그인해 주세요.');}const b=options.body?JSON.parse(options.body):{};if(path==='/api/website-refresh'||path.startsWith('/api/website-refresh/')){if(!isAdmin())throw Error('관리자 전용입니다.');return path==='/api/website-refresh'&&options.method==='POST'?queueWebsiteRefresh(b):websiteRefreshStatus(path.split('/').at(-1));}if(path==='/api/board')return load();if(path==='/api/lesson-work'&&options.method!=='POST')return readWork();if(options.method==='POST'&&path==='/api/written-feedback')return writeWork(()=>saveWrittenFeedback(b));if(options.method==='POST'&&path==='/api/risk-action')return writeWork(()=>saveRiskAction(b));if(options.method==='POST'&&['/api/capture-review','/api/lesson-task'].includes(path))return writeWork(()=>saveLessonAction(path,b));if(path==='/api/preset-feeds')return presetFeeds();if(path==='/api/roster'&&options.method==='POST')return saveRoster(b);if(path==='/api/integrations'){if(!isAdmin())throw Error('관리자 전용입니다.');if(db['연결설정'].some(r=>['queued','requesting','running','fetching','importing'].includes(r.phase))){const response=await google(url('/values/'+encodeURIComponent("'연결설정'!B5:R")+'?valueRenderOption=UNFORMATTED_VALUE'));db['연결설정']=rows((await response.json()).values);}return status();}if(path==='/api/notes'||path==='/api/risk-response'){if(typeof b.text!=='string'||b.text.length>2000)throw Error('내용은 2,000자까지 입력해 주세요.');const data=board(),allowed=path==='/api/notes'?[...data.rows,...data.activeRows]:data.risk;const rosterMatch=path==='/api/notes'&&typeof b.record==='string'&&b.record.startsWith('roster:')&&PTBoard.rosterEntries(data).some(r=>PTBoard.rosterNoteKey(r)===b.record);if(!rosterMatch&&!allowed.some(r=>r.id===b.record))throw Error('학생 기록을 찾을 수 없습니다.');const name=path==='/api/notes'?'선생님메모':'선제대응';const row={record:b.record,text:b.text,user:user.email,at:new Date().toISOString()};await append(name,[[row.record,row.text,row.user,row.at]]);db[name].push(row);return {ok:true};}if(path==='/api/captures'){const allowed=board();const riskProof=b.kind==='riskAction'&&!isAdmin()&&allowed.risk.some(r=>scopedTeacher&&r.teacher===scopedTeacher&&PTBoard.rosterEntries(allowed).some(row=>row.teacher===r.teacher&&sameStudent(row,r))&&PTBoard.riskCase(allowed,r).record?.id===b.record);const written=b.kind==='written'&&allowed.rows.some(r=>r.id===b.record&&r.written);const legacy=['pre','first','class','request'].includes(b.kind)&&[...allowed.rows,...allowed.activeRows].some(r=>r.id===b.record);if(!riskProof&&!written&&!legacy)throw Error('학생·피드백을 확인해 주세요.');return writeWork(()=>upload(b));}const match=path.match(/^\/api\/integrations\/(payments|lms)(\/refresh)?$/);if(match){if(user.email!==settings().adminEmail)throw Error('사이트에서 연결 변경은 관리자 화면을 이용해 주세요.');return match[2]?queueRefresh(match[1],b.fresh===true):saveConnection(match[1],b);}throw Error('지원하지 않는 요청입니다.');}
+async function route(path,options){if(path==='/api/bootstrap'||path==='/api/config')return {preview:false,offline:false,sheetMode:true,clientId:cfg.clientId||'',user,domain,admin:!!user&&user.email===settings().adminEmail,...(user&&db&&path==='/api/bootstrap'?{board:board()}:{})};if(path==='/api/logout'){clear();return {ok:true};}if(!user||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('회사 Google 계정으로 로그인해 주세요.');}const b=options.body?JSON.parse(options.body):{};if(path==='/api/website-refresh'||path.startsWith('/api/website-refresh/')){if(!isAdmin())throw Error('관리자 전용입니다.');return path==='/api/website-refresh'&&options.method==='POST'?queueWebsiteRefresh(b):websiteRefreshStatus(path.split('/').at(-1));}if(path==='/api/board')return load();if(path==='/api/lesson-work'&&options.method!=='POST')return readWork();if(options.method==='POST'&&path==='/api/written-feedback')return writeWork(()=>saveWrittenFeedback(b));if(options.method==='POST'&&path==='/api/feedback-guidance')return writeWork(()=>saveFeedbackGuidance(b));if(options.method==='POST'&&path==='/api/risk-action')return writeWork(()=>saveRiskAction(b));if(options.method==='POST'&&['/api/capture-review','/api/lesson-task'].includes(path))return writeWork(()=>saveLessonAction(path,b));if(path==='/api/preset-feeds')return presetFeeds();if(path==='/api/roster'&&options.method==='POST')return saveRoster(b);if(path==='/api/integrations'){if(!isAdmin())throw Error('관리자 전용입니다.');if(db['연결설정'].some(r=>['queued','requesting','running','fetching','importing'].includes(r.phase))){const response=await google(url('/values/'+encodeURIComponent("'연결설정'!B5:R")+'?valueRenderOption=UNFORMATTED_VALUE'));db['연결설정']=rows((await response.json()).values);}return status();}if(path==='/api/notes'||path==='/api/risk-response'){if(typeof b.text!=='string'||b.text.length>2000)throw Error('내용은 2,000자까지 입력해 주세요.');const data=board(),allowed=path==='/api/notes'?[...data.rows,...data.activeRows]:data.risk;const rosterMatch=path==='/api/notes'&&typeof b.record==='string'&&b.record.startsWith('roster:')&&PTBoard.rosterEntries(data).some(r=>PTBoard.rosterNoteKey(r)===b.record);if(!rosterMatch&&!allowed.some(r=>r.id===b.record))throw Error('학생 기록을 찾을 수 없습니다.');const name=path==='/api/notes'?'선생님메모':'선제대응';const row={record:b.record,text:b.text,user:user.email,at:new Date().toISOString()};await append(name,[[row.record,row.text,row.user,row.at]]);db[name].push(row);return {ok:true};}if(path==='/api/captures'){const allowed=board();const riskProof=b.kind==='riskAction'&&!isAdmin()&&allowed.risk.some(r=>scopedTeacher&&r.teacher===scopedTeacher&&PTBoard.rosterEntries(allowed).some(row=>row.teacher===r.teacher&&sameStudent(row,r))&&PTBoard.riskCase(allowed,r).record?.id===b.record);const written=b.kind==='written'&&allowed.rows.some(r=>r.id===b.record&&r.written);const legacy=['pre','first','class','request'].includes(b.kind)&&[...allowed.rows,...allowed.activeRows].some(r=>r.id===b.record);if(!riskProof&&!written&&!legacy)throw Error('학생·피드백을 확인해 주세요.');return writeWork(()=>upload(b));}const match=path.match(/^\/api\/integrations\/(payments|lms)(\/refresh)?$/);if(match){if(user.email!==settings().adminEmail)throw Error('사이트에서 연결 변경은 관리자 화면을 이용해 주세요.');return match[2]?queueRefresh(match[1],b.fresh===true):saveConnection(match[1],b);}throw Error('지원하지 않는 요청입니다.');}
 globalThis.fetch=async(input,options={})=>{if(typeof input!=='string'||!input.startsWith('/api/'))return originalFetch(input,options);try{return new Response(JSON.stringify(await route(input,options)),{status:200,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}catch(e){return new Response(JSON.stringify({error:e.message}),{status:400,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}};
 const PTSheets=globalThis.PTSheets={refreshUrl:cfg.refreshUrl||'',onLogin:null,onExpired:null,captureUrl:capture,signOut:clear,showLogin(){const target=document.getElementById('google-signin');target.replaceChildren();const button=document.createElement('button');button.type='button';button.className='button primary';button.textContent='회사 Google 계정으로 로그인';button.disabled=!cfg.clientId||!cfg.spreadsheetId;target.append(button);document.getElementById('login-message').textContent=button.disabled?'회사 Google 로그인 연결을 준비 중입니다. 학생 자료는 공개되어 있지 않습니다.':'';button.addEventListener('click',async()=>{button.disabled=true;try{if(!loadingLogin)loadingLogin=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=resolve;script.onerror=()=>{loadingLogin=null;reject(Error('Google 로그인 연결을 확인해 주세요.'));};document.head.append(script);});await loadingLogin;if(!loginClient)loginClient=globalThis.google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope:'openid email profile https://www.googleapis.com/auth/spreadsheets',hd:domain,callback:async response=>{try{if(response.error)throw Error('Google 로그인을 완료해 주세요.');token=response.access_token;expires=Date.now()+(Number(response.expires_in)-30)*1000;const r=await google('https://openidconnect.googleapis.com/v1/userinfo'),info=await r.json();if(info.hd!==domain||info.email_verified!==true||!info.email?.endsWith('@'+domain))throw Error('회사 Google 계정만 이용할 수 있습니다.');user={email:info.email,name:info.name||info.email};await load();PTSheets.onLogin?.();}catch(e){clear();document.getElementById('login-message').textContent=e.message;}finally{button.disabled=false;}},error_callback:()=>{button.disabled=false;document.getElementById('login-message').textContent='로그인 창을 닫았습니다. 다시 로그인해 주세요.';}});loginClient.requestAccessToken({prompt:''});}catch(e){document.getElementById('login-message').textContent=e.message;button.disabled=false;}});}};
 })();

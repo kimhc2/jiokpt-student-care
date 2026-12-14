@@ -130,7 +130,13 @@ function renderAdminPending(metrics){
   $('#admin-pending-count').textContent=`${rows.length}명 · ${total}건`;
   $('#admin-pending-list').innerHTML=rows.map(row=>`<details class="admin-pending-student" ${adminTeacher?'open':''}>
     <summary><strong>${esc(row.student||'이름 미등록')}</strong><span>${esc(row.teacher)}</span><span class="lesson-status pending">미완료 ${row.pending.length}건</span></summary>
-    <ul>${logic.sorted(row.pending,'date','desc').map(item=>`<li><time datetime="${esc(item.date)}">${esc(item.date)}</time><strong>${esc(item.revision?'보완 요청':kindNames[item.kind]||item.title||'후속 확인')}</strong><p>${esc(item.revision?.note||item.text||item.detail||'')}</p></li>`).join('')}</ul>
+    <ul>${logic.sorted(row.pending,'date','desc').map(item=>{
+      const record=item.record&&board.rows.find(row=>row.id===item.record);
+      const advice=record&&logic.feedbackAdvice(board,record,item.kind);
+      return `<li><time datetime="${esc(item.date)}">${esc(item.date)}</time><strong>${esc(item.revision?'보완 요청':kindNames[item.kind]||item.title||'후속 확인')}</strong>
+        <p>${esc(item.revision?.note||advice||item.text||item.detail||'')}</p>
+        ${record?feedbackEditButton(record,item.kind):item.riskId?`<button class="button feedback-edit-button" type="button" data-risk-pending="${esc(item.riskId)}">대응 기록 보기</button>`:''}</li>`;
+    }).join('')}</ul>
   </details>`).join('')||'<p class="lesson-empty">조건에 맞는 남은 일이 없습니다.</p>';
 }
 
@@ -541,7 +547,14 @@ async function saveIntegration(fresh){const kind=$('#integration-kind').value;le
 $('#integration-form').addEventListener('submit',e=>{e.preventDefault();saveIntegration(true);});$('#query-cache').addEventListener('click',()=>saveIntegration(false));
 async function start(){try{try{const p=JSON.parse(localStorage.getItem('pt-view')||'{}');teacher=p.teacher||teacher;date=p.date||date;}catch{}const startup=await api('/api/bootstrap');const initialBoard=startup.board;const {board:unused,...settings}=startup;config=settings;if(!config.user)return showLogin();if(!config.admin&&view==='admin')view='schedule';$('#login').hidden=true;$('#app').hidden=false;$('#mode').textContent=config.preview?'이 컴퓨터 미리보기':'회사 계정으로 이용 중';$('#account').textContent=config.user.name;$('#logout').hidden=config.preview;$('#integration-open').hidden=!config.admin;$('#refresh').textContent=config.admin&&globalThis.PTSheets?'Redash 최신화':'자료 새로고침';$('#refresh-progress').textContent='';if(initialBoard){board=initialBoard;if(!teacher)teacher=board.preferredTeacher||'';render();}else await loadBoard();$('#startup').hidden=true;if(!config.offline&&globalThis.navigator?.serviceWorker)navigator.serviceWorker.register('./sw.js').catch(()=>{});startWorkRefresh();if(config.admin&&!config.offline)setTimeout(()=>updateIntegrationStatus(),0);const setup=new URLSearchParams(location.search).get('setup');if(config.admin&&!config.offline&&['payments','lms'].includes(setup)){selectedSource=setup;adminSection='data';await openAdmin();$('#integration-kind').value=setup;fillIntegration();$('#integration-dialog').showModal();}}catch(e){$('#startup').hidden=true;$('#login').hidden=false;$('#login-message').textContent='화면을 불러오지 못했습니다. 서버 연결을 확인해 주세요.';}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;const state=sortState[b.dataset.sort];state.direction=state.key===b.dataset.key&&state.direction==='asc'?'desc':'asc';state.key=b.dataset.key;render();});
-$('#admin-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-admin]');if(b){adminSection=b.dataset.admin;$('#admin-user-key').value='';renderDashboard();}});
+$('#admin-tabs').addEventListener('click',event=>{
+  const button=event.target.closest('[data-admin]');
+  if(!button)return;
+  adminSection=button.dataset.admin;
+  $('#admin-user-key').value='';
+  renderDashboard();
+  if(['overview','captures','risk-work'].includes(adminSection))void refreshLessonWork(true);
+});
 $('#admin-date').addEventListener('change',()=>{adminDate=$('#admin-date').value;renderDashboard();});
 $('#admin-teacher').addEventListener('change',event=>{adminTeacher=event.target.value;renderDashboard();});
 $('#admin-student-search').addEventListener('input',renderDashboard);
@@ -1096,20 +1109,6 @@ function lessonStatus(row,{showEmpty=false}={}){
   return showEmpty?'<span class="lesson-status muted">피드백 없음</span>':'';
 }
 
-const classFeedbackGuidance=Object.assign(Object.create(null),{
-  '알림 무대응':'학습 시간 초과 알림이 뜨면 학생이 막힌 단계부터 확인해 주세요. 이어서 필요한 도움이나 추가 풀이 시간을 바로 안내해 주세요.',
-  '알림':'수업 중 학습 시간 초과나 진행 관련 알림이 오면 학생의 상태를 확인하고, 다음에 할 일을 알려 주세요.',
-  '부정적 감정':'학생이 어렵다고 말한 문제부터 같이 확인해 주세요. 쉽게 시작할 수 있는 한 단계로 나누고, 설명 속도나 난이도를 학생과 조율해 주세요.',
-  '불편 표현':'어떤 부분이 불편했는지 학생에게 물어보고, 수업에서 바로 조정할 부분을 정해 주세요.',
-  '확인 후 칭찬':'채점 결과를 먼저 확인하세요. 정답인 풀이와 고칠 문항을 짚은 뒤, 잘한 풀이 습관을 구체적으로 말해 주세요.',
-  '풀이 확인':'학생이 세운 식과 풀이 순서를 정답과 함께 확인하세요. 막힌 단계부터 함께 짚어 주세요.',
-  '약속 미이행':'학생과 함께 보기로 했던 문항이나 안내를 먼저 확인해 주세요. 이번 수업에서 처리하고, 남은 부분은 언제 볼지 학생에게 알려 주세요.',
-  '약속 누락':'지난 수업에서 약속한 내용과 처리 여부를 확인하고, 남은 항목을 이번 수업에서 진행해 주세요.',
-  '요구사항 기억 안 됨':'학생이 처음에 요청한 설명 범위를 확인해 주세요. 학생이 어느 부분까지 이해했는지 묻고, 요청한 순서대로 안내해 주세요.',
-  '요청 누락':'학생 요청을 이번 수업에 어떻게 반영할지 확인하고, 처리할 내용과 시간을 학생에게 알려 주세요.',
-});
-const gapGuidance='수업을 다시 시작할 때 학생에게 풀 문항, 예상 시간, 제출 기준을 먼저 알려 주세요. 진행이 길어지면 풀이가 어디까지 됐는지 물어보고, 막혔다면 다음 한 단계를 안내해 주세요.';
-const classGenericGuidance='위 기록에 나온 상황을 학생과 확인한 뒤, 막힌 부분이나 약속한 내용을 이번 수업에서 처리해 주세요.';
 function sourceLink(url,label='원본 열기'){
   try{
     const parsed=new URL(url);
@@ -1129,7 +1128,7 @@ function excerptMarkup(value){
 function observationMarkup(item){
   const meta=[item.time?item.time+' 기록':'',item.status].filter(Boolean).join(' · ');
   return `<article class="evidence-observation">
-    <header><strong>${esc(item.category)}</strong> <span>${esc(meta)}</span></header>
+    <header><strong>${esc(logic.lessonRule(item.category)?.finding||item.category)}</strong> <span>${esc(meta)}</span></header>
     <p>${esc(item.detail)}</p>${excerptMarkup(item.excerpt)}${sourceLink(item.url,'원본 기록 열기')}
   </article>`;
 }
@@ -1139,42 +1138,38 @@ function lessonStage(title,step,body,{meta='',guidance=false}={}){
     ${body}</section>`;
 }
 
-function lessonFeedbackOverview(item){
-  const observations=(Array.isArray(item.record.evidence)?item.record.evidence:[]).filter(entry=>entry.kind===item.kind);
-  let original='', advice=[];
-  if(observations.length){
-    original=observations.map(observationMarkup).join('');
-    if(item.kind==='gap')advice=[gapGuidance];
-    else if(item.kind==='class'||item.kind==='request')advice=[...new Set(observations.map(entry=>classFeedbackGuidance[entry.category]||
-      (item.kind==='request'?'학생이 요청한 내용과 처리할 시점을 학생과 확인해 주세요.':classGenericGuidance)))];
-    else advice=[...new Set(observations.map(entry=>entry.advice||item.text).filter(Boolean))];
-  }else if(item.kind==='gap'){
-    original='<p>수업 중 공백이 기록됐습니다. 공백 시각과 대화 발췌는 연결되지 않았습니다.</p>';
-    advice=[gapGuidance];
-  }else if(item.kind==='class'){
-    const notes=(item.record.issues||[]).map(text=>String(text).trim()).filter(text=>text&&text!=='-'&&text!=='공백');
-    const distinct=[...new Set(notes.length?notes:[item.text])];
-    original=`<ul class="evidence-notes">${distinct.map(text=>`<li>${esc(text)}</li>`).join('')}</ul>`;
-    advice=[...new Set(distinct.map(text=>classFeedbackGuidance[text]||classGenericGuidance))];
-  }else if(item.kind==='request'){
-    original=`<p>${esc(item.text)}</p>`;
-    advice=['학생 요청을 이번 수업에 어떻게 반영할지 확인해 주세요. 처리가 필요한 내용은 바로 진행하거나 가능한 시간을 안내해 주세요.'];
-  }else if(item.kind==='riskAction'){
-    original=`<p>${esc(item.record.reason||'위험 판단 근거는 이탈 위험 대응 메뉴에서 확인할 수 있습니다.')}</p>`;
-    advice=[item.text];
-  }else if(item.kind==='written'){
-    original=`<p>${esc(item.record.finding||item.text)}</p>`;
-    advice=item.record.finding?[item.text]:['등록된 내용에 따라 조치하고 실제 대응을 남겨 주세요.'];
-  }else{
-    original=`<p>${esc(item.text)}</p>${sourceLink(item.record.coda,'관련 코다 기록 열기')}`;
-    advice=['관련 기록에서 확인할 부분을 짚고, 다음 수업에서 진행한 조치를 남겨 주세요.'];
-  }
-  const meta=`${esc(kindNames[item.kind]||'피드백')} · <time datetime="${esc(item.record.date)}">${esc(item.record.date)}</time>`;
-  const feedback=advice.map(text=>`<p>${esc(text)}</p>`).join('');
-  return `<div class="lesson-feedback-flow">${lessonStage('발견한 내용',1,original,{meta})}
-    ${lessonStage('어떻게 대응할까요',2,feedback,{guidance:true})}</div>`;
+function feedbackEditButton(record,kind){
+  return config.admin&&config.sheetMode&&kind!=='riskAction'&&logic.kinds(record).includes(kind)
+    ?`<button class="button feedback-edit-button" type="button" data-edit-feedback="${esc(record.id)}" data-edit-kind="${esc(kind)}">피드백 수정</button>`:'';
 }
-
+function revisionMarkup(revision){
+  return revision?`<section class="lesson-feedback-step feedback-revision"><h3>보완 요청</h3><p>${esc(revision.note||'기존 대응 캡처를 확인하고 보완해 주세요.')}</p></section>`:'';
+}
+function feedbackParagraphs(text){
+  return text.split(/\n\s*\n/).map(part=>`<p>${esc(part)}</p>`).join('');
+}
+function lessonFeedbackOverview(item,{editable=true}={}){
+  const {record,kind}=item;
+  const observations=(Array.isArray(record.evidence)?record.evidence:[]).filter(entry=>entry.kind===kind);
+  let original='';
+  if(observations.length)original=observations.map(observationMarkup).join('');
+  else if(kind==='gap')original='<p>수업 중 공백이 기록됐습니다. 공백 시각과 대화 발췌는 연결되지 않았습니다.</p>';
+  else if(kind==='class'){
+    const notes=(record.issues||[]).map(text=>String(text).trim()).filter(text=>text&&text!=='-'&&text!=='공백');
+    const findings=[...new Set((notes.length?notes:[item.text]).map(text=>logic.lessonRule(text)?.finding||text))];
+    original=`<ul class="evidence-notes">${findings.map(text=>`<li>${esc(text)}</li>`).join('')}</ul>`;
+  }else if(kind==='riskAction')original=`<p>${esc(record.reason||'위험 판단 근거는 이탈 위험 대응 메뉴에서 확인할 수 있습니다.')}</p>`;
+  else if(kind==='written')original=`<p>${esc(record.finding||item.text)}</p>`;
+  else original=`<p>${esc(item.text)}</p>${sourceLink(record.coda,'관련 코다 기록 열기')}`;
+  const meta=`${esc(kindNames[kind]||'피드백')} · <time datetime="${esc(record.date)}">${esc(record.date)}</time>`;
+  const custom=board.feedbackGuidance?.[logic.actionKey(record.id,kind)]?.text;
+  const advice=logic.feedbackAdvice(board,record,kind);
+  const origin=custom?'관리자 수정':advice&&!['written','riskAction'].includes(kind)?'자동 피드백':'';
+  const feedback=advice?feedbackParagraphs(advice):'<p>이 항목은 관리자 확인이 필요합니다.</p>';
+  return `<div class="lesson-feedback-flow">${lessonStage('발견한 내용',1,original,{meta})}
+    ${lessonStage('어떻게 대응할까요',2,feedback+(editable?feedbackEditButton(record,kind):''),{guidance:true,meta:origin})}</div>
+    ${revisionMarkup(item.revision)}`;
+}
 function renderFeedbackCheck(host,item){
   const readOnly=config.admin||!!inspectedTeacher;
   if(readOnly&&!item.checkOnly){host.replaceChildren();return;}
@@ -1231,7 +1226,7 @@ function renderLessonStudent(){
   const note=rosterNote(row);
   const details=selectedRisk?`<div class="lesson-feedback-flow">
     ${lessonStage('위험 판단 사유',1,riskEvidenceMarkup(selectedRisk),{meta:esc(selectedRisk.risk.date||'')})}
-    ${lessonStage('어떻게 대응할까요',2,riskNextMarkup(selectedRisk),{guidance:true})}</div>`:
+    ${lessonStage('어떻게 대응할까요',2,riskNextMarkup(selectedRisk),{guidance:true,meta:riskGuidanceLabel(selectedRisk)})}</div>${revisionMarkup(selectedRisk.revision)}`:
     selected?lessonFeedbackOverview(selected):'<p class="lesson-empty">이 학생에게 등록된 피드백이 없습니다.</p>';
   $('#lesson-student-copy').innerHTML=`
     <div class="lesson-student-heading"><div><h2>${esc(row.student)}</h2><p>${esc([row.teacher,row.grade,row.scheduledStart+' 시작'].filter(Boolean).join(' · '))}</p></div>
@@ -1271,14 +1266,10 @@ function renderLessonStudent(){
   if(!selected.checkOnly&&!$('#capture-dialog').open)bindCapture(selected.record,upload,selected.kind,{readOnly:!!inspectedTeacher});
 }
 
-let writtenStudent, activeRiskId='',returnRiskOnCaptureClose='';
-const riskStatus=item=>item.approved?'승인 완료':item.proof.length?'승인 대기':item.reply?'캡처 필요':item.guidance?'대응 기록 필요':'대응 피드백 필요';
-const riskLabels=['단답률 80% 이상','자발 질문·요청 없음','학생 주도 조기 종료'];
-function activeRiskSignals(risk){
-  const recorded=risk.evidence?.signals;
-  if(Array.isArray(recorded))return recorded.filter(signal=>signal.status==='위험 신호');
-  return (risk.signals||[]).flatMap((status,index)=>status==='위험 신호'&&riskLabels[index]?[{label:riskLabels[index],status}]:[]);
-}
+let writtenStudent, editedFeedback, activeRiskId='',returnRiskOnCaptureClose='';
+const riskStatus=item=>item.approved?'승인 완료':item.revision?'보완 요청':item.proof.length?'승인 대기':
+  item.reply?'캡처 필요':item.guidance?.text||logic.defaultRiskAdvice(item.risk)?'대응 기록 필요':'대응 피드백 필요';
+const activeRiskSignals=logic.activeRiskSignals;
 const usefulRiskReason=text=>text&&!/기존\s*채점.*대조/.test(text)?text:'';
 function riskCaseReason(item){
   return usefulRiskReason(item.guidance?.reason)||activeRiskSignals(item.risk).map(signal=>signal.label).join(' · ')||
@@ -1296,11 +1287,45 @@ function riskEvidenceMarkup(item){
     ${sourceLink(risk.source,'이탈 위험 평가 원본 열기')}`;
 }
 function riskNextMarkup(item){
-  const prepared=item.guidance?.text;
-  if(prepared)return `<p>${esc(prepared)}</p>`;
-  if(item.risk.next)return `<p class="evidence-session">원본 평가의 다음 확인 항목</p><p>${esc(item.risk.next)}</p>`;
-  return '<p>학생의 풀이 과정과 막힌 부분을 질문하고, 확인한 내용을 아래에 남겨 주세요.</p>';
+  const text=item.guidance?.text||logic.defaultRiskAdvice(item.risk);
+  return text?feedbackParagraphs(text):'<p>이 항목은 관리자 확인이 필요합니다.</p>';
 }
+function riskGuidanceLabel(item){
+  return item.guidance?.text?'관리자 수정':logic.defaultRiskAdvice(item.risk)?'자동 피드백':'';
+}
+document.addEventListener('click',event=>{
+  const risk=event.target.closest('[data-risk-pending]');
+  if(risk){openRiskWork(risk.dataset.riskPending);return;}
+  const target=event.target.closest('[data-edit-feedback]');
+  if(!target||!config?.admin)return;
+  const record=board.rows.find(row=>row.id===target.dataset.editFeedback),kind=target.dataset.editKind;
+  if(!record||!logic.kinds(record).includes(kind))return;
+  editedFeedback={record,kind};
+  $('#feedback-guidance-student').textContent=[record.student,kindNames[kind],record.date].join(' · ');
+  $('#feedback-guidance-context').innerHTML=lessonFeedbackOverview({record,kind,text:logic.feedbackText(record,kind)},{editable:false});
+  const form=$('#feedback-guidance-form');
+  form.elements.text.value=logic.feedbackAdvice(board,record,kind);
+  form.querySelector('[value="reset"]').hidden=!board.feedbackGuidance?.[logic.actionKey(record.id,kind)]?.text;
+  $('#feedback-guidance-status').textContent='';
+  $('#feedback-guidance-dialog').showModal();
+});
+$('#feedback-guidance-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!editedFeedback||!config.admin)return;
+  const {record,kind}=editedFeedback, form=event.currentTarget;
+  const buttons=[...form.querySelectorAll('button')];
+  buttons.forEach(button=>button.disabled=true);
+  try{
+    const {value}=await post('/api/feedback-guidance',{id:record.id,kind,text:form.elements.text.value,reset:event.submitter?.value==='reset'});
+    (board.feedbackGuidance??={})[logic.actionKey(record.id,kind)]=value;
+    $('#feedback-guidance-dialog').close();
+    render();
+    if($('#capture-dialog').open)
+      $('#capture-review-copy').innerHTML=lessonFeedbackOverview({record,kind,text:logic.feedbackText(record,kind)});
+    toast('피드백을 저장했습니다.');
+  }catch(error){$('#feedback-guidance-status').textContent=error.message;}
+  finally{buttons.forEach(button=>button.disabled=false);}
+});
 function teacherRiskForm(item,{inline=false}={}){
   const owns=!config.admin&&ownStudentView()&&config.sheetMode;
   if(!owns||item.approved)return item.reply?`<p>${esc(item.reply.text)}</p>`:'';
@@ -1313,7 +1338,7 @@ function lessonRiskNotice(row){
   if(!row.riskCases?.length)return '';
   return `<section class="lesson-risk-notice" aria-label="이탈 위험 대응">
     ${row.riskCases.map(item=>`<article><strong${item.approved?' data-approved':''}>이탈 위험 · ${riskStatus(item)}</strong><p>${esc(riskCaseReason(item))}</p>
-      ${item.guidance?.text?`<p><b>대응 피드백</b> ${esc(item.guidance.text)}</p>`:''}
+      ${riskNextMarkup(item)}
       ${config.sheetMode?`<button type="button" class="button" data-open-risk="${esc(item.risk.id)}">대응 기록 보기</button>`:''}</article>`).join('')}
   </section>`;
 }
@@ -1374,14 +1399,14 @@ function openRiskWork(id){
     .map(signal=>[signal.label,signal.note].filter(Boolean).join(' · ')).join('\n')||usefulRiskReason(risk.reason);
   body.innerHTML=`<div class="${admin?'risk-admin-layout':'lesson-feedback-flow'}">
     <section class="lesson-feedback-step"><h3>위험 판단 사유 및 원본 근거</h3>${riskEvidenceMarkup(item)}</section>
-    ${admin?`<form class="risk-work-form risk-admin-form" data-risk-form="guide">
-      <h3>선생님에게 전달할 피드백</h3>
-      ${risk.next?`<p class="risk-source-prompt"><strong>원본의 다음 확인</strong> ${esc(risk.next)}</p>`:''}
+    <section class="lesson-feedback-step lesson-feedback-guidance"><header><h3>어떻게 대응할까요</h3><span class="lesson-feedback-origin">${riskGuidanceLabel(item)}</span></header>${riskNextMarkup(item)}
+    ${admin?`<details class="lesson-context"><summary>피드백 수정</summary><form class="risk-work-form risk-admin-form" data-risk-form="guide">
       <label class="field">판단 사유<textarea name="reason" aria-label="판단 사유" maxlength="2000" rows="2" required>${esc(defaultReason)}</textarea></label>
-      <label class="field">선생님이 할 일<textarea name="text" aria-label="선생님이 할 일" maxlength="2000" rows="3" required placeholder="이번 수업에서 확인하거나 진행할 행동을 적어 주세요.">${esc(item.guidance?.text||'')}</textarea></label>
+      <label class="field">선생님이 할 일<textarea name="text" aria-label="선생님이 할 일" maxlength="2000" rows="5" required>${esc(item.guidance?.text||logic.defaultRiskAdvice(risk))}</textarea></label>
       <button type="submit" class="button primary">피드백 저장</button>
-    </form>`:`<section class="lesson-feedback-step lesson-feedback-guidance"><h3>어떻게 대응할까요</h3>${riskNextMarkup(item)}</section>`}
+    </form></details>`:''}</section>
     </div>
+    ${revisionMarkup(item.revision)}
     <section class="lesson-feedback-step"><h3>선생님 대응 기록</h3>
       ${item.reply?`<p>${esc(item.reply.text)}</p>`:'<p>아직 제출된 대응 기록이 없습니다.</p>'}
       ${item.previousReply?`<details><summary>이전 피드백에 대한 대응 기록</summary><p>${esc(item.previousReply.text)}</p></details>`:''}
@@ -1390,6 +1415,7 @@ function openRiskWork(id){
     ${item.record?`<section class="lesson-feedback-step"><h3>대응 캡처</h3>
       ${writeTeacher&&!item.approved?`<button class="button primary risk-upload-button" type="button" data-risk-capture>${latestProof?'캡처 보기 · 추가':'대응 캡처 올리기'}</button>`:''}
       ${latestProof?`<p id="risk-image-state" role="status">캡처를 불러오는 중입니다…</p><img id="risk-proof-image" alt="이탈 위험 대응 캡처" hidden>`:admin?'<p>선생님이 대응 캡처를 올리면 승인할 수 있습니다.</p>':''}
+      ${admin&&latestProof?`<details class="lesson-context"><summary>보완 요청</summary><form class="risk-work-form" data-risk-form="revise" data-proof="${esc(latestProof.id)}"><label class="field">보완할 내용<textarea name="note" maxlength="500" rows="2"></textarea></label><button type="submit" class="button" disabled>보완 요청 보내기</button></form></details>`:''}
       ${admin&&latestProof&&!item.approved?`<form class="risk-work-form risk-approval" data-risk-form="approve" data-proof="${esc(latestProof.id)}"><label><input type="checkbox" required> 대응 기록과 캡처를 확인했습니다</label><button type="submit" class="button primary" disabled>대응 승인</button></form>`:''}
     </section>`:''}<p id="risk-work-status" role="status"></p>`;
   if(latestProof){
@@ -1399,6 +1425,7 @@ function openRiskWork(id){
       image.onload=()=>{
         image.hidden=false;status.hidden=true;
         body.querySelector('[data-risk-form="approve"] button')?.removeAttribute('disabled');
+        body.querySelector('[data-risk-form="revise"] button')?.removeAttribute('disabled');
       };
       image.onerror=()=>{status.textContent='캡처 이미지를 표시할 수 없습니다.';};
       image.src=source;
@@ -1430,6 +1457,14 @@ async function submitRiskForm(event){
   const item=logic.riskCase(board,risk),action=form.dataset.riskForm,button=form.querySelector('button');
   button.disabled=true;
   try{
+    if(action==='revise'){
+      const {value}=await post('/api/capture-review',{id:form.dataset.proof,status:'revise',note:form.elements.note.value});
+      (board.captureReviews??={})[form.dataset.proof]=value;
+      render();
+      openRiskWork(id);
+      toast('담당 선생님의 남은 일에 보완 요청을 추가했습니다.');
+      return;
+    }
     const {value}=await post('/api/risk-action',{id,action,reason:form.elements.reason?.value,text:form.elements.text?.value,
       guidanceId:item.guidance?.id||'',replyId:item.reply?.id,proofId:form.dataset.proof});
     if(action==='guide')(board.riskGuidance??={})[id]=value;
@@ -1500,8 +1535,15 @@ function renderMyWork(){
   workItems=all.filter(item=>item.done===completedWorkVisible);
   const count=all.filter(item=>!item.done).length;
   panel.innerHTML=`<header><h2>남은 일 ${count}건</h2><button type="button" id="work-history" class="button" aria-pressed="${completedWorkVisible}">${completedWorkVisible?'남은 일 보기':'처리 이력 보기'}</button></header>
-    ${workItems.length?workItems.map((item,index)=>`<article class="work-item"><div><strong>${esc(item.student)}</strong><small>${esc(item.date||'')}</small></div><div><strong>${esc(item.revision?'보완 요청':kindNames[item.kind]||item.title)}</strong><p>${esc(item.revision?.note||item.detail||'')}</p></div>
-      ${item.record&&!item.checkOnly?`<button class="button" type="button" data-work-capture="${index}">${config.admin?'피드백 보기':item.done?'캡처 보기':'캡처 올리기'}</button>`:!config.admin?`<button class="button" type="button" data-work-status="${index}">${item.done?'다시 열기':item.checkOnly?'확인함':'처리함'}</button>`:''}</article>`).join(''):`<p class="lesson-empty">${completedWorkVisible?'처리한 일이 없습니다.':'남은 일이 없습니다.'}</p>`}`;
+    ${workItems.length?workItems.map((item,index)=>{
+      const record=item.record&&board.rows.find(row=>row.id===item.record);
+      const advice=record&&logic.feedbackAdvice(board,record,item.kind);
+      const detail=item.revision?(item.revision.note||'기존 대응 캡처를 확인하고 보완해 주세요.'):(advice||item.detail||'');
+      return `<article class="work-item"><div><strong>${esc(item.student)}</strong><small>${esc(item.date||'')}</small></div><div><strong>${esc(item.revision?'보완 요청':kindNames[item.kind]||item.title)}</strong><p>${esc(detail)}</p></div>
+        ${item.riskId?`<button class="button" type="button" data-risk-pending="${esc(item.riskId)}">대응 기록 보기</button>`:
+          item.record&&!item.checkOnly?`<button class="button" type="button" data-work-capture="${index}">${config.admin?'피드백 보기':item.done?'캡처 보기':item.revision?'캡처 다시 올리기':'캡처 올리기'}</button>`:
+          !config.admin?`<button class="button" type="button" data-work-status="${index}">${item.done?'다시 열기':item.checkOnly?'확인함':'처리함'}</button>`:''}</article>`;
+    }).join(''):`<p class="lesson-empty">${completedWorkVisible?'처리한 일이 없습니다.':'남은 일이 없습니다.'}</p>`}`;
 }
 $('#my-work-open').addEventListener('click',()=>{
   lessonConsoleRoute='';
@@ -1524,8 +1566,7 @@ $('#my-work-panel').addEventListener('click',async event=>{
     const item=workItems[Number(capture.dataset.workCapture)], record=board.rows.find(row=>row.id===item?.record);
     if(!record)return;
     $('#capture-student').textContent=record.student+' · '+record.date;
-    const revise=item.revision?`<section class="lesson-feedback-copy"><h3>보완 요청</h3><p>${esc(item.revision.note||'기존 대응 캡처를 확인하고 보완해 주세요.')}</p></section>`:'';
-    $('#capture-review-copy').innerHTML=lessonFeedbackOverview({record,kind:item.kind,text:item.detail})+revise;
+    $('#capture-review-copy').innerHTML=lessonFeedbackOverview({record,kind:item.kind,text:item.detail,revision:item.revision});
     $('#capture-review-copy').hidden=false;
     bindCapture(record,$('#capture-dialog-body'),item.kind,{readOnly:item.done||config.admin});
     $('#capture-dialog').showModal();

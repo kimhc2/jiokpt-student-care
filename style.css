@@ -241,6 +241,8 @@
 .lesson-feedback-origin { color:#50667e; font-size:11px; }
 .lesson-feedback-step p { margin:7px 0 0; color:#293d56; font-size:13px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
 .lesson-feedback-step p+p { margin-top:5px; }
+.feedback-edit-button { margin-top:8px; }
+.feedback-revision { margin-top:8px; border-color:#efc898; background:#fff8ec; }
 .evidence-observation + .evidence-observation { margin-top:12px; padding-top:11px; border-top:1px solid #e0e7f1; }
 .evidence-observation:first-of-type { margin-top:10px; }
 .evidence-observation header strong { font-size:13px; color:#304769; }
