@@ -231,6 +231,47 @@ globalThis.PTBoard=(()=>{
    today=dateOnly(today);
    return end&&today?(Date.parse(end)-Date.parse(today))/86400000:null;
  }
+ const renewalStages=[
+   {days:15,kind:'renewal15',title:'15일 전 소통',recipient:'학생',tasks:['앞으로의 학습계획을 구체적으로 안내해 주세요.','지난 2주간 수업이 어땠는지 학생에게 물어봐 주세요.']},
+   {days:7,kind:'renewal7',title:'7일 전 소통',recipient:'학생',tasks:['학생에게 수업을 연장할 의사가 있는지 확인해 주세요.']},
+   {days:3,kind:'renewal3',title:'3일 전 소통',recipient:'학부모',tasks:['학부모에게 수업 연장 의사를 확인해 주세요.','해당 학생의 연장 결제 링크를 안내해 주세요.']},
+ ];
+ const renewalPredictions={'likely':'연장 예상','unlikely':'미연장 예상','talking':'소통중'};
+ function renewalRecordId(row){
+   return 'renewal:'+JSON.stringify([studentIdKey(row.studentId),clean(row.contractId)||dateOnly(row.end)]);
+ }
+ function renewalTarget(end,days){
+   return new Date(Date.parse(end)-days*86400000).toISOString().slice(0,10);
+ }
+ function renewalEntries(board,today){
+   const cases=new Map();
+   const currentContracts=(board.contracts||[]).filter(contract=>!dateOnly(contract.start)||dateOnly(contract.start)<=today);
+   for(const row of rosterEntries({...board,contracts:currentContracts})){
+     const end=dateOnly(row.end);
+     if(!end||!row.studentId)continue;
+     const record=renewalRecordId(row);
+     const calculation=dateOnly(row.calculation);
+     const dueDate=calculation?renewalTarget(calculation,-1):end;
+     if(end>=today&&(!row.start||row.start<=today))cases.set(record,{...row,id:record,end,dueDate,outstanding:false});
+   }
+   for(const row of board.renewalReceivables||[]){
+     const end=dateOnly(row.end);
+     if(!end||!row.studentId||!row.student||!row.teacher)continue;
+     const id=renewalRecordId(row);
+     const previous=cases.get(id);
+     cases.set(id,{...row,...previous,id,end,dueDate:dateOnly(row.dueDate),outstanding:true});
+   }
+   return [...cases.values()].map(row=>({
+     ...row,dueDate:row.dueDate||row.end,daysLeft:expiryDays(row.end,today),
+     prediction:board.renewalPredictions?.[row.id]?.status||'',
+   })).sort((a,b)=>a.end.localeCompare(b.end)||compare(a.student,b.student));
+ }
+ function renewalOwnedRecords(board,teacher){
+   const current=new Map(rosterEntries(board).filter(row=>row.studentId).map(row=>[studentIdKey(row.studentId),row.teacher]));
+   const records=[...Object.values(board.renewalCases||{}),...(board.renewalReceivables||[])];
+   return records.filter(row=>row.studentId&&(current.get(studentIdKey(row.studentId))||row.teacher)===teacher)
+     .map(row=>row.id||renewalRecordId(row));
+ }
  function contractIncludes(row,date){
    return (!row.start||row.start<=date)&&(!row.end||date<=row.end);
  }
@@ -369,7 +410,8 @@ globalThis.PTBoard=(()=>{
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {reviewedCaptures,remainingWork,riskCase,kinds,captureKinds,feedbackText,feedbackAdvice,defaultFeedbackAdvice,lessonRule,
+ return {renewalEntries,renewalOwnedRecords,renewalStages,renewalPredictions,renewalTarget,renewalRecordId,
+   reviewedCaptures,remainingWork,riskCase,kinds,captureKinds,feedbackText,feedbackAdvice,defaultFeedbackAdvice,lessonRule,
    activeRiskSignals,defaultRiskAdvice,actionKey,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,
    regularTimeParts,scheduleGroups,expiryDays,feedbackReadKey};
 })();
