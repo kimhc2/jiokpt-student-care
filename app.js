@@ -148,6 +148,8 @@ const captureTimeFormat=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',y
 let adminCaptureId='',adminCaptureGroup=[];
 const adminReviewDrafts=new Map();
 const reviewNames={approved:'검수 완료',revise:'보완 요청'};
+const renewalGradeNames={graded:'채점 완료',waiting_reply:'학생 답변 대기',needs_evidence:'근거 확인 필요',
+  needs_review:'관리자 확인 필요',queued:'채점 대기',regrade:'추가 캡처 · 다시 채점 대기',missing:'캡처 미등록'};
 
 function captureTime(iso){
   const time=Date.parse(iso);
@@ -161,7 +163,30 @@ function clearAdminCaptures(){
   $('#admin-capture-nav').hidden=true;
   for(const id of ['#admin-capture-list','#admin-capture-detail'])$(id).replaceChildren();
   $('#admin-full-image').removeAttribute('src');
-  for(const id of ['#admin-capture-date','#admin-capture-teacher','#admin-capture-search'])$(id).value='';
+  for(const id of ['#admin-capture-date','#admin-capture-teacher','#admin-capture-search','#admin-capture-type'])$(id).value='';
+}
+
+function renewalGradeCard(record,kind){
+  const grade=logic.renewalGrade(board,record,kind);
+  const stages=logic.renewalStages.map(stage=>logic.renewalGrade(board,record,stage.kind));
+  const allGraded=stages.every(stage=>stage.status==='graded');
+  const earned=stages.reduce((sum,stage)=>sum+(stage.earned||0),0);
+  const excluded=stages.reduce((sum,stage)=>sum+(stage.excluded||0),0);
+  const unavailable=['unconfigured','unavailable'].includes(board.renewalGradeSource);
+  const title=grade.items?grade.earned+' / '+grade.maximum+'점':'';
+  const total=allGraded?'총점 '+Math.round(earned*100/(100-excluded))+' / 100점':'현재 확인 '+earned+'점 · 총점 집계 중';
+  const labels={met:'충족',missed:'미충족',pending:'보류',excluded:'적용 제외'};
+  return `<section class="lesson-feedback-step renewal-grade-card">
+    <header><h3>자동 채점</h3><strong>${esc(title||renewalGradeNames[grade.status])}</strong></header>
+    <p>${esc(unavailable?'채점 자료를 불러오지 못했습니다.':renewalGradeNames[grade.status])} · ${esc(total)}</p>
+    ${grade.items?`<ul>${logic.renewalGrading[kind].map(([key,label,points])=>{
+      const item=grade.items[key];
+      if(!item)return '';
+      const score=item.state==='met'?points:item.state==='missed'?0:null;
+      return `<li><div><strong>${esc(label)}</strong><span>${score===null?labels[item.state]:score+' / '+points+'점'}</span></div>
+        <p>${esc(item.reason)}</p></li>`;
+    }).join('')}</ul><small class="quiet">채점 ${esc(captureTime(grade.at))} · 반영한 캡처 ${grade.captureIds.length}장</small>`:''}
+  </section>`;
 }
 
 function renderAdminCaptures(){
@@ -173,9 +198,10 @@ function renderAdminCaptures(){
   const teacherFilter=$('#admin-capture-teacher'), currentTeacher=teacherFilter.value;
   teacherFilter.innerHTML='<option value="">전체 선생님</option>'+teachers.map(teacher=>`<option value="${esc(teacher)}">${esc(teacher)}</option>`).join('');
   teacherFilter.value=teachers.includes(currentTeacher)?currentTeacher:'';
-  const day=$('#admin-capture-date').value, teacher=teacherFilter.value;
+  const day=$('#admin-capture-date').value, teacher=teacherFilter.value, type=$('#admin-capture-type').value;
   const name=$('#admin-capture-search').value.trim().toLocaleLowerCase('ko');
   const rows=captures.filter(({capture,record})=>(!teacher||teacherOf(record)===teacher)
+    &&(!type||Object.hasOwn(logic.renewalGrading,capture.kind))
     &&(!name||String(record?.student||'').toLocaleLowerCase('ko').includes(name))
     &&(!day||(Number.isFinite(Date.parse(capture.at))&&captureDateFormat.format(new Date(capture.at))===day)));
   const selected=rows.find(({capture})=>capture.id===adminCaptureId)||rows[0];
@@ -193,7 +219,7 @@ function renderAdminCaptures(){
   list.innerHTML=[...groups].map(([owner,items])=>`<section class="admin-audit-group"><h4>${esc(owner)} <span>${items.length}장</span></h4>
     ${items.map(({capture,record})=>`<button type="button" class="admin-capture-select" data-admin-capture="${esc(capture.id)}" aria-pressed="${capture.id===adminCaptureId}">
       <span><strong>${esc(record?.student||'학생 기록 미확인')}</strong><time>${esc(captureTime(capture.at))}</time></span>
-      <small>${esc(kindNames[capture.kind]||'피드백')} · ${reviewNames[board.captureReviews?.[capture.id]?.status]||'검수 대기'}</small>
+      <small>${esc(kindNames[capture.kind]||'피드백')} · ${Object.hasOwn(logic.renewalGrading,capture.kind)?renewalGradeNames[logic.renewalGrade(board,capture.record,capture.kind).status]:reviewNames[board.captureReviews?.[capture.id]?.status]||'검수 대기'}</small>
     </button>`).join('')}</section>`).join('')||'<p class="lesson-empty">조건에 맞는 캡처가 없습니다.</p>';
   const detail=$('#admin-capture-detail'),nav=$('#admin-capture-nav');
   nav.hidden=!selected;
@@ -217,8 +243,10 @@ function renderAdminCaptures(){
       </div>
       <div class="admin-audit-feedback">
         ${record?.id?.startsWith('renewal:')?renewalAuditMarkup(record,capture.kind):text?lessonFeedbackOverview({record,kind:capture.kind,text}):'<p class="lesson-empty">연결된 원래 피드백을 찾을 수 없습니다.</p>'}
+        ${Object.hasOwn(logic.renewalGrading,capture.kind)?renewalGradeCard(capture.record,capture.kind):''}
         ${record?.responseText||capture.text?`<section class="lesson-feedback-step admin-proof-response"><h3>선생님 대응 기록</h3><p>${esc(record?.responseText||capture.text)}</p></section>`:''}
         <div class="capture-verdict">
+          ${capture.kind==='renewal3'?'<label class="renewal-link-exception"><input id="renewal-link-exception" type="checkbox" '+(review?.renewalLinkException?'checked':'')+'> 결제 완료·미연장 확인으로 링크 발송 예외 승인</label>':''}
           <label for="review-note">보완할 내용 <span class="quiet">(선택)</span></label>
           <input id="review-note" maxlength="500" value="${esc(adminReviewDrafts.get(capture.id)??review?.note??'')}">
           <button type="button" class="button" data-capture-verdict="revise" disabled>보완 요청</button>
@@ -563,7 +591,7 @@ $('#admin-tabs').addEventListener('click',event=>{
 $('#admin-date').addEventListener('change',()=>{adminDate=$('#admin-date').value;renderDashboard();});
 $('#admin-teacher').addEventListener('change',event=>{adminTeacher=event.target.value;renderDashboard();});
 $('#admin-student-search').addEventListener('input',renderDashboard);
-for(const id of ['#admin-capture-date','#admin-capture-teacher'])$(id).addEventListener('change',renderAdminCaptures);
+for(const id of ['#admin-capture-date','#admin-capture-teacher','#admin-capture-type'])$(id).addEventListener('change',renderAdminCaptures);
 $('#admin-capture-search').addEventListener('input',renderAdminCaptures);
 $('#admin-capture-list').addEventListener('click',event=>{
   const button=event.target.closest('[data-admin-capture]');
@@ -614,10 +642,11 @@ $('#admin-capture-detail').addEventListener('click',async event=>{
   if(verdict){
     const id=adminCaptureId, status=verdict.dataset.captureVerdict;
     const note=status==='revise'?$('#review-note').value:'';
+    const renewalLinkException=status==='approved'&&$('#renewal-link-exception')?.checked===true;
     const buttons=[...$('#admin-capture-detail').querySelectorAll('[data-capture-verdict]')];
     buttons.forEach(button=>button.disabled=true);
     try{
-      const response=await post('/api/capture-review',{id,status,note});
+      const response=await post('/api/capture-review',{id,status,note,renewalLinkException});
       (board.captureReviews??={})[id]=response.value;
       adminReviewDrafts.delete(id);
       if(view==='admin'&&adminSection==='captures'&&adminCaptureId===id)renderAdminCaptures();

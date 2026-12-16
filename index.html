@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z1QQSvzW2g3My1DJkfA5qK8YmQqBbEShwwyKwROwrtA=' https://accounts.google.com/gsi/client; connect-src 'self' https://sheets.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com chrome-extension://eniemhopphfblgfpbkaghdnldiejpkoj; img-src 'self' blob: data:; style-src 'self' 'sha256-NQFqHwJ9Pa9EAc1TtASJ7H+U1tsFMAIAzdl5KaPvJWI=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지옥PT · 학생 관리</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#222d3b;background:#f5f6f8;font-size:13px;--muted:#7b8593;--line:#e5e8ed;--accent:#315ce4}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #315ce4;outline-offset:2px}[hidden]{display:none!important}button{background:white;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 10px}button:disabled{opacity:.45;cursor:default}#app{display:flex;min-height:100vh}aside{width:150px;flex-shrink:0;background:white;border-right:1px solid var(--line);padding:25px 13px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;padding:0 6px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}.brand-mark{display:inline-grid;place-items:center;width:31px;height:34px;background:#222d3b;color:white;font-size:13px;border-radius:7px;font-weight:800}.nav-label{margin:42px 11px 10px;color:#929aa7;font-size:10px;font-weight:700;letter-spacing:1px}nav{display:flex;flex-direction:column;gap:5px}nav button{border:0;text-align:left;padding:10px 12px;background:transparent;font-weight:600;color:#66717f;display:flex;justify-content:space-between;align-items:center}nav button.selected{background:#edf1ff;color:#315ce4}nav button span{font-size:10px;border-radius:4px;background:#f0f2f6;padding:2px 5px;color:#7c8696}nav button.selected span{background:#e0e8ff;color:#315ce4}.side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:13px;padding:10px 5px;color:#6d7787;font-size:11px}.side-bottom small{font-size:10px;overflow-wrap:anywhere;color:#929aa7}.text-button{border:0;padding:0;text-align:left;background:transparent;color:#7b8593;font-size:11px}main{min-width:0;flex:1;padding:28px 24px 20px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:10px}.eyebrow{color:#8a94a3;font-size:11px}h1{font-size:23px;letter-spacing:-.8px;margin:6px 0 0}h2{font-size:20px;letter-spacing:-.5px;margin:5px 0 0}.top-right{display:flex;align-items:center;gap:12px}.mode{font-size:10px;color:#87909e}.button{padding:8px 12px;font-size:12px;font-weight:600}.primary{background:var(--accent);border-color:var(--accent);color:white}.board{border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.date-controls{display:flex;gap:8px;align-items:center;white-space:nowrap}.date-controls button{border:0;padding:2px 5px;font-size:18px;color:#7f8998}.date-controls select{border:0;background:transparent;font-weight:700;color:#2f3948;padding:4px 1px;font-size:13px}.separator{width:1px;height:14px;background:var(--line);margin:0 3px}.quiet{color:var(--muted);font-size:12px}.search{border:1px solid var(--line);border-radius:6px;display:flex;gap:6px;align-items:center;padding:6px 9px;color:#8c96a5}.search input{border:0;outline:none;width:115px;font-size:12px}.table-scroll{overflow:auto;max-height:calc(100vh - 234px);min-height:300px}table{width:100%;min-width:1130px;table-layout:fixed;border-collapse:separate;border-spacing:0}.c-time{width:76px}.c-student{width:74px}.c-trait{width:158px}.c-request{width:135px}.c-pre,.c-first{width:141px}.c-issue{width:88px}.c-note{width:132px}.c-capture{width:94px}th{text-align:left;background:#f7f8fa;position:sticky;top:0;z-index:3;padding:11px 10px;font-size:11px;color:#7e8896;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:9px 10px;border-bottom:1px solid #eef0f4;vertical-align:middle;line-height:1.5;font-size:12px;white-space:pre-line;overflow-wrap:anywhere;background:white}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.time{font-size:11px;color:#7c8795;white-space:normal}.time small{font-size:10px;color:#9aa3ae}.student{font-weight:750;font-size:13px;color:#273241;white-space:nowrap}.dash{color:#b5bcc6}.request:not(.dash){color:#8a601d}.pill{display:inline-block;font-size:10px;background:#fff3de;color:#a17631;border-radius:4px;padding:1px 5px;white-space:nowrap;margin:2px 3px 2px 0}.note{width:100%;min-height:28px;height:28px;max-height:76px;resize:none;border:1px solid transparent;border-radius:5px;background:transparent;line-height:1.5;padding:4px;color:#465165;font-size:12px;display:block;overflow:auto}.note:hover{border-color:#e0e5ed}.note:focus{outline:1px solid #93aafd;border-color:#93aafd}.note::placeholder{color:#b3bbc6}.capture-button{font-size:11px;padding:5px 7px;border-color:#dfe5ef;background:white;color:#65738a;white-space:nowrap}.capture-button.has{color:#315ce4;background:#f1f4ff;border-color:#dbe4ff}.board-foot{display:flex;justify-content:space-between;padding:10px 15px;font-size:10px;color:#929ba8;border-top:1px solid var(--line);gap:10px}footer{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#9aa2ae;padding:13px 2px}.empty{padding:70px 15px;text-align:center;color:#8c96a3}dialog{border:1px solid var(--line);border-radius:14px;padding:0;width:600px;max-width:calc(100vw - 28px);max-height:90vh;box-shadow:0 20px 80px #1327482b}dialog::backdrop{background:#16233866}.dialog-top{display:flex;justify-content:space-between;padding:22px 25px 18px;border-bottom:1px solid var(--line)}.close{border:0;font-size:25px;color:#8b95a2;padding:0 4px}.dialog-body{padding:18px 25px 25px;max-height:72vh;overflow:auto}.field{display:block;font-size:12px;font-weight:600;margin-top:16px}.field input,.field select{width:100%;display:block;border:1px solid #dce2eb;border-radius:6px;padding:10px;background:white;margin-top:7px;color:#455367}.drop{border:1px dashed #bfcce6;border-radius:8px;background:#f8faff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:110px;margin-top:18px;padding:18px;cursor:pointer;color:#5272bd}.drop small{font-size:10px;color:#929daf;text-align:center}.drop.dragging{background:#edf2ff;outline:2px solid #aac0ff}.drop img{max-height:180px;max-width:100%;border-radius:5px}.capture-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:#8290a6}.history-heading{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:23px;padding-top:15px}.history-heading h3{font-size:12px}.history-heading a{font-size:10px;color:#657ca9}.capture-item{border:1px solid var(--line);border-radius:7px;padding:11px;margin:8px 0}.capture-item>div{display:flex;justify-content:space-between;font-size:10px;color:#8b96a7;gap:10px}.capture-item img{display:block;max-width:100%;max-height:260px;margin-top:10px;border-radius:4px}.capture-item p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}.small{font-size:10px;line-height:1.6}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#26364f;color:white;padding:11px 18px;border-radius:8px;box-shadow:0 5px 25px #22334425;font-size:12px;z-index:20}.login{min-height:100vh;display:grid;place-items:center}.login-box{background:white;border:1px solid var(--line);border-radius:14px;padding:38px;width:390px;max-width:90vw}.login-box h1{margin-top:22px}.login-box p{color:#8390a4;font-size:12px;line-height:1.7;margin:13px 0 20px}.login-box #login-message{font-size:11px;color:#a66c44}th:nth-child(1),td:nth-child(1){position:sticky;left:0;z-index:1}th:nth-child(2),td:nth-child(2){position:sticky;left:76px;z-index:1;border-right:1px solid var(--line)}th:nth-child(1),th:nth-child(2){z-index:4}@media(max-width:760px){#app{display:block}aside{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:14px;white-space:nowrap}.brand-mark{width:26px;height:28px;font-size:11px}.brand small,.nav-label,.side-bottom{display:none}nav{flex-direction:row;overflow:auto;gap:2px}nav button{white-space:nowrap;padding:7px 9px;font-size:11px;gap:5px}nav button span{display:none}main{padding:20px 12px}header{margin-bottom:17px}h1{font-size:21px}.mode{max-width:95px;text-align:right}.toolbar{padding:11px 10px;flex-wrap:wrap}.date-controls{gap:5px}.search{margin-left:auto}.search input{width:90px}.table-scroll{max-height:70vh}.board-foot,footer{flex-wrap:wrap}.dialog-body{padding:15px 18px}.dialog-top{padding:18px}}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LTVk4mr39wCUg9ECzCpVbEnTLZ0KluZAycN/1Sjhc9o=' https://accounts.google.com/gsi/client; connect-src 'self' https://sheets.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com chrome-extension://eniemhopphfblgfpbkaghdnldiejpkoj; img-src 'self' blob: data:; style-src 'self' 'sha256-UIRn2sWqd7bNfyp1cjeXbthYWhs+Xk+LiD2PhXFwZBE=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지옥PT · 학생 관리</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#222d3b;background:#f5f6f8;font-size:13px;--muted:#7b8593;--line:#e5e8ed;--accent:#315ce4}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #315ce4;outline-offset:2px}[hidden]{display:none!important}button{background:white;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 10px}button:disabled{opacity:.45;cursor:default}#app{display:flex;min-height:100vh}aside{width:150px;flex-shrink:0;background:white;border-right:1px solid var(--line);padding:25px 13px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;padding:0 6px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}.brand-mark{display:inline-grid;place-items:center;width:31px;height:34px;background:#222d3b;color:white;font-size:13px;border-radius:7px;font-weight:800}.nav-label{margin:42px 11px 10px;color:#929aa7;font-size:10px;font-weight:700;letter-spacing:1px}nav{display:flex;flex-direction:column;gap:5px}nav button{border:0;text-align:left;padding:10px 12px;background:transparent;font-weight:600;color:#66717f;display:flex;justify-content:space-between;align-items:center}nav button.selected{background:#edf1ff;color:#315ce4}nav button span{font-size:10px;border-radius:4px;background:#f0f2f6;padding:2px 5px;color:#7c8696}nav button.selected span{background:#e0e8ff;color:#315ce4}.side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:13px;padding:10px 5px;color:#6d7787;font-size:11px}.side-bottom small{font-size:10px;overflow-wrap:anywhere;color:#929aa7}.text-button{border:0;padding:0;text-align:left;background:transparent;color:#7b8593;font-size:11px}main{min-width:0;flex:1;padding:28px 24px 20px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:10px}.eyebrow{color:#8a94a3;font-size:11px}h1{font-size:23px;letter-spacing:-.8px;margin:6px 0 0}h2{font-size:20px;letter-spacing:-.5px;margin:5px 0 0}.top-right{display:flex;align-items:center;gap:12px}.mode{font-size:10px;color:#87909e}.button{padding:8px 12px;font-size:12px;font-weight:600}.primary{background:var(--accent);border-color:var(--accent);color:white}.board{border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.date-controls{display:flex;gap:8px;align-items:center;white-space:nowrap}.date-controls button{border:0;padding:2px 5px;font-size:18px;color:#7f8998}.date-controls select{border:0;background:transparent;font-weight:700;color:#2f3948;padding:4px 1px;font-size:13px}.separator{width:1px;height:14px;background:var(--line);margin:0 3px}.quiet{color:var(--muted);font-size:12px}.search{border:1px solid var(--line);border-radius:6px;display:flex;gap:6px;align-items:center;padding:6px 9px;color:#8c96a5}.search input{border:0;outline:none;width:115px;font-size:12px}.table-scroll{overflow:auto;max-height:calc(100vh - 234px);min-height:300px}table{width:100%;min-width:1130px;table-layout:fixed;border-collapse:separate;border-spacing:0}.c-time{width:76px}.c-student{width:74px}.c-trait{width:158px}.c-request{width:135px}.c-pre,.c-first{width:141px}.c-issue{width:88px}.c-note{width:132px}.c-capture{width:94px}th{text-align:left;background:#f7f8fa;position:sticky;top:0;z-index:3;padding:11px 10px;font-size:11px;color:#7e8896;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:9px 10px;border-bottom:1px solid #eef0f4;vertical-align:middle;line-height:1.5;font-size:12px;white-space:pre-line;overflow-wrap:anywhere;background:white}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.time{font-size:11px;color:#7c8795;white-space:normal}.time small{font-size:10px;color:#9aa3ae}.student{font-weight:750;font-size:13px;color:#273241;white-space:nowrap}.dash{color:#b5bcc6}.request:not(.dash){color:#8a601d}.pill{display:inline-block;font-size:10px;background:#fff3de;color:#a17631;border-radius:4px;padding:1px 5px;white-space:nowrap;margin:2px 3px 2px 0}.note{width:100%;min-height:28px;height:28px;max-height:76px;resize:none;border:1px solid transparent;border-radius:5px;background:transparent;line-height:1.5;padding:4px;color:#465165;font-size:12px;display:block;overflow:auto}.note:hover{border-color:#e0e5ed}.note:focus{outline:1px solid #93aafd;border-color:#93aafd}.note::placeholder{color:#b3bbc6}.capture-button{font-size:11px;padding:5px 7px;border-color:#dfe5ef;background:white;color:#65738a;white-space:nowrap}.capture-button.has{color:#315ce4;background:#f1f4ff;border-color:#dbe4ff}.board-foot{display:flex;justify-content:space-between;padding:10px 15px;font-size:10px;color:#929ba8;border-top:1px solid var(--line);gap:10px}footer{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#9aa2ae;padding:13px 2px}.empty{padding:70px 15px;text-align:center;color:#8c96a3}dialog{border:1px solid var(--line);border-radius:14px;padding:0;width:600px;max-width:calc(100vw - 28px);max-height:90vh;box-shadow:0 20px 80px #1327482b}dialog::backdrop{background:#16233866}.dialog-top{display:flex;justify-content:space-between;padding:22px 25px 18px;border-bottom:1px solid var(--line)}.close{border:0;font-size:25px;color:#8b95a2;padding:0 4px}.dialog-body{padding:18px 25px 25px;max-height:72vh;overflow:auto}.field{display:block;font-size:12px;font-weight:600;margin-top:16px}.field input,.field select{width:100%;display:block;border:1px solid #dce2eb;border-radius:6px;padding:10px;background:white;margin-top:7px;color:#455367}.drop{border:1px dashed #bfcce6;border-radius:8px;background:#f8faff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:110px;margin-top:18px;padding:18px;cursor:pointer;color:#5272bd}.drop small{font-size:10px;color:#929daf;text-align:center}.drop.dragging{background:#edf2ff;outline:2px solid #aac0ff}.drop img{max-height:180px;max-width:100%;border-radius:5px}.capture-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:#8290a6}.history-heading{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:23px;padding-top:15px}.history-heading h3{font-size:12px}.history-heading a{font-size:10px;color:#657ca9}.capture-item{border:1px solid var(--line);border-radius:7px;padding:11px;margin:8px 0}.capture-item>div{display:flex;justify-content:space-between;font-size:10px;color:#8b96a7;gap:10px}.capture-item img{display:block;max-width:100%;max-height:260px;margin-top:10px;border-radius:4px}.capture-item p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}.small{font-size:10px;line-height:1.6}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#26364f;color:white;padding:11px 18px;border-radius:8px;box-shadow:0 5px 25px #22334425;font-size:12px;z-index:20}.login{min-height:100vh;display:grid;place-items:center}.login-box{background:white;border:1px solid var(--line);border-radius:14px;padding:38px;width:390px;max-width:90vw}.login-box h1{margin-top:22px}.login-box p{color:#8390a4;font-size:12px;line-height:1.7;margin:13px 0 20px}.login-box #login-message{font-size:11px;color:#a66c44}th:nth-child(1),td:nth-child(1){position:sticky;left:0;z-index:1}th:nth-child(2),td:nth-child(2){position:sticky;left:76px;z-index:1;border-right:1px solid var(--line)}th:nth-child(1),th:nth-child(2){z-index:4}@media(max-width:760px){#app{display:block}aside{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:14px;white-space:nowrap}.brand-mark{width:26px;height:28px;font-size:11px}.brand small,.nav-label,.side-bottom{display:none}nav{flex-direction:row;overflow:auto;gap:2px}nav button{white-space:nowrap;padding:7px 9px;font-size:11px;gap:5px}nav button span{display:none}main{padding:20px 12px}header{margin-bottom:17px}h1{font-size:21px}.mode{max-width:95px;text-align:right}.toolbar{padding:11px 10px;flex-wrap:wrap}.date-controls{gap:5px}.search{margin-left:auto}.search input{width:90px}.table-scroll{max-height:70vh}.board-foot,footer{flex-wrap:wrap}.dialog-body{padding:15px 18px}.dialog-top{padding:18px}}
 
 .view-tabs{display:flex;gap:6px;margin-bottom:8px}.view-tabs button{border:0;background:transparent;color:#7b8593;padding:8px 12px;font-weight:600}.view-tabs .selected{color:#315ce4;background:#eaf0ff}.source-status{font-size:11px;color:#8b95a5;line-height:1.6;margin:8px 0 14px}.mapping-details{margin-top:16px;font-size:11px;color:#788597}.mapping-details textarea{width:100%;border:1px solid #dce2eb;border-radius:6px;padding:8px;margin-top:7px;font:11px monospace}.risk-note{color:#7e899a;font-size:11px}.risk-signal{color:#a47629}.table-scroll:has(#risk-table:not([hidden])){max-height:calc(100vh - 300px)}#risk-table{min-width:1050px}#risk-table th:nth-child(1),#risk-table td:nth-child(1),#risk-table th:nth-child(2),#risk-table td:nth-child(2){position:static}#risk-table th:nth-child(1),#risk-table th:nth-child(2){position:sticky}#risk-table th:nth-child(7){width:28%}@media(max-width:760px){.view-tabs{overflow:auto;white-space:nowrap}.view-tabs button{font-size:11px;padding:8px}.source-status{font-size:10px}}
 
@@ -471,6 +471,12 @@
 .admin-image-panel p { margin:5px 0; color:#526780; }
 .admin-proof-response { margin-top:8px; }
 .admin-audit-feedback .capture-verdict { margin-top:10px; }
+.renewal-grade-card header,.renewal-grade-card li>div { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.renewal-grade-card ul { padding:0; margin:10px 0; list-style:none; }
+.renewal-grade-card li { padding:8px 0; border-top:1px solid #dce3ef; }
+.renewal-grade-card li p { white-space:pre-wrap; overflow-wrap:anywhere; margin:3px 0 0; }
+.renewal-grade-card li span { flex-shrink:0; font-variant-numeric:tabular-nums; }
+.capture-verdict .renewal-link-exception { display:flex; align-items:center; gap:6px; }
 .admin-capture-zoom { width:min(1340px,94vw); }
 .admin-capture-scroll { max-height:76dvh; overflow:auto; padding:10px; background:#eef2f7; }
 .admin-capture-scroll img { display:block; max-width:none; margin:auto; }
@@ -684,6 +690,7 @@
       <label>등록일 <input id="admin-capture-date" type="date"></label>
       <label>선생님 <select id="admin-capture-teacher"></select></label>
       <label>학생 <input id="admin-capture-search" type="search" placeholder="학생 이름"></label>
+      <label>유형 <select id="admin-capture-type"><option value="">전체 캡처</option><option value="renewal">도래자 소통</option></select></label>
     </div>
   </div>
   <div class="admin-audit-layout">
@@ -1095,10 +1102,31 @@ globalThis.PTBoard=(()=>{
    return end&&today?(Date.parse(end)-Date.parse(today))/86400000:null;
  }
  const renewalStages=[
-   {days:15,kind:'renewal15',title:'15일 전 소통',recipient:'학생',tasks:['앞으로의 학습계획을 구체적으로 안내해 주세요.','지난 2주간 수업이 어땠는지 학생에게 물어봐 주세요.']},
+   {days:15,kind:'renewal15',title:'15일 전 소통',recipient:'학생',tasks:['지난 2주간 수업이 어땠는지 학생에게 물어봐 주세요.','학생의 답변을 확인해 주세요.','답변에 나온 내용을 짚어 다음 수업에서 유지·조정할 점을 안내하거나 필요한 내용을 추가로 물어봐 주세요.']},
    {days:7,kind:'renewal7',title:'7일 전 소통',recipient:'학생',tasks:['학생에게 수업을 연장할 의사가 있는지 확인해 주세요.']},
    {days:3,kind:'renewal3',title:'3일 전 소통',recipient:'학부모',tasks:['학부모에게 수업 연장 의사를 확인해 주세요.','해당 학생의 연장 결제 링크를 안내해 주세요.']},
  ];
+ const renewalGrading={
+   renewal15:[['experience','지난 2주 수업 경험 묻기',10],['reply','학생 답변 확인',10],['followup','답변에 맞춘 후속 대응',10]],
+   renewal7:[['intent','학생 연장 의사 질문',15],['next','회신 기한 또는 다음 확인 안내',10],['onTime','기한 내 발송',5]],
+   renewal3:[['intent','학부모 연장 의사 질문',15],['link','연장 결제 링크 발송',15],['purpose','링크 용도 안내',5],['onTime','기한 내 발송',5]],
+ };
+ function renewalCaptureIds(captures,record,kind){
+   return [...new Set((captures||[]).filter(c=>c.record===record&&c.kind===kind).map(c=>c.id))].sort();
+ }
+ function renewalLinkException(board,record){
+   return (board.captures||[]).some(c=>c.record===record&&c.kind==='renewal3'&&
+     board.captureReviews?.[c.id]?.status==='approved'&&board.captureReviews[c.id].renewalLinkException===true);
+ }
+ function renewalGrade(board,record,kind){
+   const ids=renewalCaptureIds(board.captures,record,kind);
+   if(!ids.length)return {status:'missing'};
+   const grade=board.renewalGrades?.[actionKey(record,kind)];
+   const linkException=kind==='renewal3'&&renewalLinkException(board,record);
+   if(!grade||grade.v!==1||grade.linkException!==linkException||
+       JSON.stringify(grade.captureIds)!==JSON.stringify(ids))return {status:grade?'regrade':'queued'};
+   return grade;
+ }
  const renewalPredictions={'likely':'연장 예상','unlikely':'미연장 예상','talking':'소통중'};
  function renewalRecordId(row){
    return 'renewal:'+JSON.stringify([studentIdKey(row.studentId),clean(row.contractId)||dateOnly(row.end)]);
@@ -1273,7 +1301,7 @@ globalThis.PTBoard=(()=>{
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {renewalEntries,renewalOwnedRecords,renewalStages,renewalPredictions,renewalTarget,renewalRecordId,
+ return {renewalEntries,renewalOwnedRecords,renewalStages,renewalGrading,renewalCaptureIds,renewalLinkException,renewalGrade,renewalPredictions,renewalTarget,renewalRecordId,
    reviewedCaptures,remainingWork,riskCase,kinds,captureKinds,feedbackText,feedbackAdvice,defaultFeedbackAdvice,lessonRule,
    activeRiskSignals,defaultRiskAdvice,actionKey,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,
    regularTimeParts,scheduleGroups,expiryDays,feedbackReadKey};
@@ -1286,6 +1314,7 @@ globalThis.PTBoard=(()=>{
 const cfg=globalThis.PT_SITE_CONFIG;if(!cfg)return;
 const originalFetch=globalThis.fetch.bind(globalThis),domain='ihateflyingbugs.com';
 let token='',expires=0,user=null,db=null,adminAccess=null,loginClient,loadingLogin;
+let renewalGrades={},renewalGradeSource='';
 const imageUrls=new Map();
 const emailKey=email=>String(email??'').trim().toLowerCase();
 const isOwner=()=>!!user&&emailKey(user.email)===emailKey(adminAccess?adminAccess.owner:settings().adminEmail);
@@ -1350,7 +1379,7 @@ function scopeBoard(data,siteSettings){
 const tables=['학생참고','관리진행','이탈위험','계약원본','선생님메모','선제대응','수행캡처','연결설정','사이트설정','LMS원본'];
 const parse=(v,fallback)=>{try{return JSON.parse(v);}catch{return fallback;}};
 const bool=v=>v===true||String(v).toLowerCase()==='true';
-const clear=()=>{token='';expires=0;user=null;db=null;adminAccess=null;scopedTeacher='';for(const url of imageUrls.values())URL.revokeObjectURL(url);imageUrls.clear();};
+const clear=()=>{token='';expires=0;user=null;db=null;adminAccess=null;scopedTeacher='';renewalGrades={};renewalGradeSource='';for(const url of imageUrls.values())URL.revokeObjectURL(url);imageUrls.clear();};
 async function google(path,options={}){if(!token||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('로그인이 만료되었습니다. 회사 계정으로 다시 로그인해 주세요.');}const res=await originalFetch(path,{...options,cache:'no-store',headers:{Authorization:'Bearer '+token,...options.headers}});if(res.status===401){clear();PTSheets.onExpired?.();throw Error('로그인이 만료되었습니다. 다시 로그인해 주세요.');}if(!res.ok)throw Error(res.status===403?'시트 접근 권한이 없습니다. 회사 계정과 공유 권한을 확인해 주세요.':res.status===429?'요청이 많습니다. 잠시 후 다시 저장해 주세요.':'Google 자료 요청에 실패했습니다. 다시 시도해 주세요.');return res;}
 const url=path=>'https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(cfg.spreadsheetId)+path;
 const rows=(matrix=[])=>{const headers=matrix[0]||[];return matrix.slice(1).map((row,i)=>({...Object.fromEntries(headers.map((key,c)=>[key,row[c]??''])),_row:i+6})).filter(row=>headers.some(key=>row[key]!==''&&row[key]!=null));};
@@ -1362,7 +1391,30 @@ async function load(){
   const {valueRanges}=await response.json();
   adminAccess=await verifiedAdminAccess(valueRanges[tables.length]?.values?.[0]?.[0]);
   db=Object.fromEntries(tables.map((name,i)=>[name,rows(valueRanges[i]?.values)]));
+  await readRenewalGrades();
   return board();
+}
+async function readRenewalGrades(){
+  const admin=user;
+  if(!isAdmin())return;
+  const id=settings().renewalGradesSpreadsheetId;
+  if(!/^[\w-]{25,90}$/.test(id||'')){
+    renewalGrades={};renewalGradeSource='unconfigured';return;
+  }
+  try{
+    const range=encodeURIComponent('A1:B');
+    const res=await google('https://sheets.googleapis.com/v4/spreadsheets/'+id+'/values/'+range);
+    const values=(await res.json()).values;
+    if(values?.[0]?.[0]!=='key'||values[0][1]!=='result')throw Error('채점결과 저장 형식을 확인해 주세요.');
+    if(admin!==user)return;
+    renewalGrades=Object.fromEntries(values.slice(1).flatMap(([key,raw])=>{
+      const grade=parse(raw,null);
+      return key&&grade?.v===1?[[key,grade]]:[];
+    }));
+    renewalGradeSource='ready';
+  }catch{
+    if(admin===user)renewalGradeSource='unavailable';
+  }
 }
 async function verifiedAdminAccess(cell){
   if(!cfg.adminAccessDigest)return null;
@@ -1429,7 +1481,7 @@ function readSettingList(key){
     return Array.isArray(items)?items:[];
   });
 }
-const isWorkSetting=key=>typeof key==='string'&&(key.startsWith('captureReview:')||key.startsWith('lessonTask:')||key.startsWith('writtenFeedback:')||key.startsWith('feedbackGuidance:')||key.startsWith('riskGuidance:')||key.startsWith('riskReply:')||key.startsWith('riskApproval:')||key.startsWith('renewalCase:')||key.startsWith('renewalPrediction:')||key==='renewalCrmReceivables'||key==='consoleLessonTasks'||key.startsWith('consoleLessonTasks:')||key==='codaFirstLessonContacts'||key==='codaFirstLessonStatus');
+const isWorkSetting=key=>typeof key==='string'&&(key.startsWith('captureReview:')||key.startsWith('lessonTask:')||key.startsWith('writtenFeedback:')||key.startsWith('feedbackGuidance:')||key.startsWith('riskGuidance:')||key.startsWith('riskReply:')||key.startsWith('riskApproval:')||key.startsWith('renewalCase:')||key.startsWith('renewalPrediction:')||key==='renewalCrmReceivables'||key==='renewalGradesSpreadsheetId'||key==='consoleLessonTasks'||key.startsWith('consoleLessonTasks:')||key==='codaFirstLessonContacts'||key==='codaFirstLessonStatus');
 let workWrites=0,workVersion=0;
 async function writeWork(action){
   workWrites++;
@@ -1454,8 +1506,10 @@ async function readWork(){
     ...db['사이트설정'].filter(row=>!isWorkSetting(row.key)),
     ...rows(settings.values).filter(row=>isWorkSetting(row.key)),
   ];
+  await readRenewalGrades();
+  if(previous!==db||version!==workVersion||workWrites)return null;
   const data=board();
-  return {captures:data.captures,captureReviews:data.captureReviews,lessonTasks:data.lessonTasks,taskDone:data.taskDone,firstLessonContacts:data.firstLessonContacts,codaFirstLessonStatus:data.codaFirstLessonStatus,rows:data.rows,feedbackGuidance:data.feedbackGuidance,riskGuidance:data.riskGuidance,riskReplies:data.riskReplies,riskEvidence:data.riskEvidence,riskApprovals:data.riskApprovals,renewalCases:data.renewalCases,renewalPredictions:data.renewalPredictions,renewalReceivables:data.renewalReceivables,renewalCrmAt:data.renewalCrmAt};
+  return {captures:data.captures,captureReviews:data.captureReviews,lessonTasks:data.lessonTasks,taskDone:data.taskDone,firstLessonContacts:data.firstLessonContacts,codaFirstLessonStatus:data.codaFirstLessonStatus,rows:data.rows,feedbackGuidance:data.feedbackGuidance,riskGuidance:data.riskGuidance,riskReplies:data.riskReplies,riskEvidence:data.riskEvidence,riskApprovals:data.riskApprovals,renewalCases:data.renewalCases,renewalPredictions:data.renewalPredictions,renewalReceivables:data.renewalReceivables,renewalCrmAt:data.renewalCrmAt,...(isAdmin()?{renewalGrades,renewalGradeSource}:{})};
 }
 async function appendWorkSetting(key,value){
   const stored=JSON.stringify(value);
@@ -1563,9 +1617,11 @@ async function saveLessonAction(path,input){
   let key,value;
   if(path==='/api/capture-review'){
     if(!isAdmin())throw Error('검수는 관리자 계정에서 할 수 있습니다.');
-    if(!data.captures.some(row=>row.id===input.id)||!['approved','revise'].includes(input.status))throw Error('검수할 캡처를 확인해 주세요.');
+    const capture=data.captures.find(row=>row.id===input.id);
+    if(!capture||!['approved','revise'].includes(input.status))throw Error('검수할 캡처를 확인해 주세요.');
     key='captureReview:'+input.id;
     value={status:input.status,note:String(input.note||'').trim().slice(0,500),at};
+    if(capture.kind==='renewal3'&&input.status==='approved'&&input.renewalLinkException===true)value.renewalLinkException=true;
   }else{
     const task=PTBoard.remainingWork(data,{teacher:scopedTeacher,includeDone:true}).find(row=>!row.riskId&&(!row.record||row.checkOnly)&&row.id===input.id);
     let feedback=false;
@@ -1583,6 +1639,7 @@ async function saveLessonAction(path,input){
   return appendWorkSetting(key,value);
 }
 function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),evidence:parse(r.evidence,null),contracts:parse(r.contracts,[])});const s=settings();const receivables=parse(s.renewalCrmReceivables,{});const riskEvidence=db['사이트설정'].filter(row=>row.key.startsWith('riskReply:')).map(row=>parse(row.value,{})?.record).filter(Boolean);return scopeBoard({
+  ...(isAdmin()?{renewalGrades,renewalGradeSource}:{}),
   renewalCases:savedActions('renewalCase:'),renewalPredictions:savedActions('renewalPrediction:'),
   renewalReceivables:Array.isArray(receivables?.rows)?receivables.rows:[],renewalCrmAt:receivables?.asOf||'',
   feedbackGuidance:savedActions('feedbackGuidance:'),
@@ -1787,6 +1844,8 @@ const captureTimeFormat=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',y
 let adminCaptureId='',adminCaptureGroup=[];
 const adminReviewDrafts=new Map();
 const reviewNames={approved:'검수 완료',revise:'보완 요청'};
+const renewalGradeNames={graded:'채점 완료',waiting_reply:'학생 답변 대기',needs_evidence:'근거 확인 필요',
+  needs_review:'관리자 확인 필요',queued:'채점 대기',regrade:'추가 캡처 · 다시 채점 대기',missing:'캡처 미등록'};
 
 function captureTime(iso){
   const time=Date.parse(iso);
@@ -1800,7 +1859,30 @@ function clearAdminCaptures(){
   $('#admin-capture-nav').hidden=true;
   for(const id of ['#admin-capture-list','#admin-capture-detail'])$(id).replaceChildren();
   $('#admin-full-image').removeAttribute('src');
-  for(const id of ['#admin-capture-date','#admin-capture-teacher','#admin-capture-search'])$(id).value='';
+  for(const id of ['#admin-capture-date','#admin-capture-teacher','#admin-capture-search','#admin-capture-type'])$(id).value='';
+}
+
+function renewalGradeCard(record,kind){
+  const grade=logic.renewalGrade(board,record,kind);
+  const stages=logic.renewalStages.map(stage=>logic.renewalGrade(board,record,stage.kind));
+  const allGraded=stages.every(stage=>stage.status==='graded');
+  const earned=stages.reduce((sum,stage)=>sum+(stage.earned||0),0);
+  const excluded=stages.reduce((sum,stage)=>sum+(stage.excluded||0),0);
+  const unavailable=['unconfigured','unavailable'].includes(board.renewalGradeSource);
+  const title=grade.items?grade.earned+' / '+grade.maximum+'점':'';
+  const total=allGraded?'총점 '+Math.round(earned*100/(100-excluded))+' / 100점':'현재 확인 '+earned+'점 · 총점 집계 중';
+  const labels={met:'충족',missed:'미충족',pending:'보류',excluded:'적용 제외'};
+  return `<section class="lesson-feedback-step renewal-grade-card">
+    <header><h3>자동 채점</h3><strong>${esc(title||renewalGradeNames[grade.status])}</strong></header>
+    <p>${esc(unavailable?'채점 자료를 불러오지 못했습니다.':renewalGradeNames[grade.status])} · ${esc(total)}</p>
+    ${grade.items?`<ul>${logic.renewalGrading[kind].map(([key,label,points])=>{
+      const item=grade.items[key];
+      if(!item)return '';
+      const score=item.state==='met'?points:item.state==='missed'?0:null;
+      return `<li><div><strong>${esc(label)}</strong><span>${score===null?labels[item.state]:score+' / '+points+'점'}</span></div>
+        <p>${esc(item.reason)}</p></li>`;
+    }).join('')}</ul><small class="quiet">채점 ${esc(captureTime(grade.at))} · 반영한 캡처 ${grade.captureIds.length}장</small>`:''}
+  </section>`;
 }
 
 function renderAdminCaptures(){
@@ -1812,9 +1894,10 @@ function renderAdminCaptures(){
   const teacherFilter=$('#admin-capture-teacher'), currentTeacher=teacherFilter.value;
   teacherFilter.innerHTML='<option value="">전체 선생님</option>'+teachers.map(teacher=>`<option value="${esc(teacher)}">${esc(teacher)}</option>`).join('');
   teacherFilter.value=teachers.includes(currentTeacher)?currentTeacher:'';
-  const day=$('#admin-capture-date').value, teacher=teacherFilter.value;
+  const day=$('#admin-capture-date').value, teacher=teacherFilter.value, type=$('#admin-capture-type').value;
   const name=$('#admin-capture-search').value.trim().toLocaleLowerCase('ko');
   const rows=captures.filter(({capture,record})=>(!teacher||teacherOf(record)===teacher)
+    &&(!type||Object.hasOwn(logic.renewalGrading,capture.kind))
     &&(!name||String(record?.student||'').toLocaleLowerCase('ko').includes(name))
     &&(!day||(Number.isFinite(Date.parse(capture.at))&&captureDateFormat.format(new Date(capture.at))===day)));
   const selected=rows.find(({capture})=>capture.id===adminCaptureId)||rows[0];
@@ -1832,7 +1915,7 @@ function renderAdminCaptures(){
   list.innerHTML=[...groups].map(([owner,items])=>`<section class="admin-audit-group"><h4>${esc(owner)} <span>${items.length}장</span></h4>
     ${items.map(({capture,record})=>`<button type="button" class="admin-capture-select" data-admin-capture="${esc(capture.id)}" aria-pressed="${capture.id===adminCaptureId}">
       <span><strong>${esc(record?.student||'학생 기록 미확인')}</strong><time>${esc(captureTime(capture.at))}</time></span>
-      <small>${esc(kindNames[capture.kind]||'피드백')} · ${reviewNames[board.captureReviews?.[capture.id]?.status]||'검수 대기'}</small>
+      <small>${esc(kindNames[capture.kind]||'피드백')} · ${Object.hasOwn(logic.renewalGrading,capture.kind)?renewalGradeNames[logic.renewalGrade(board,capture.record,capture.kind).status]:reviewNames[board.captureReviews?.[capture.id]?.status]||'검수 대기'}</small>
     </button>`).join('')}</section>`).join('')||'<p class="lesson-empty">조건에 맞는 캡처가 없습니다.</p>';
   const detail=$('#admin-capture-detail'),nav=$('#admin-capture-nav');
   nav.hidden=!selected;
@@ -1856,8 +1939,10 @@ function renderAdminCaptures(){
       </div>
       <div class="admin-audit-feedback">
         ${record?.id?.startsWith('renewal:')?renewalAuditMarkup(record,capture.kind):text?lessonFeedbackOverview({record,kind:capture.kind,text}):'<p class="lesson-empty">연결된 원래 피드백을 찾을 수 없습니다.</p>'}
+        ${Object.hasOwn(logic.renewalGrading,capture.kind)?renewalGradeCard(capture.record,capture.kind):''}
         ${record?.responseText||capture.text?`<section class="lesson-feedback-step admin-proof-response"><h3>선생님 대응 기록</h3><p>${esc(record?.responseText||capture.text)}</p></section>`:''}
         <div class="capture-verdict">
+          ${capture.kind==='renewal3'?'<label class="renewal-link-exception"><input id="renewal-link-exception" type="checkbox" '+(review?.renewalLinkException?'checked':'')+'> 결제 완료·미연장 확인으로 링크 발송 예외 승인</label>':''}
           <label for="review-note">보완할 내용 <span class="quiet">(선택)</span></label>
           <input id="review-note" maxlength="500" value="${esc(adminReviewDrafts.get(capture.id)??review?.note??'')}">
           <button type="button" class="button" data-capture-verdict="revise" disabled>보완 요청</button>
@@ -2202,7 +2287,7 @@ $('#admin-tabs').addEventListener('click',event=>{
 $('#admin-date').addEventListener('change',()=>{adminDate=$('#admin-date').value;renderDashboard();});
 $('#admin-teacher').addEventListener('change',event=>{adminTeacher=event.target.value;renderDashboard();});
 $('#admin-student-search').addEventListener('input',renderDashboard);
-for(const id of ['#admin-capture-date','#admin-capture-teacher'])$(id).addEventListener('change',renderAdminCaptures);
+for(const id of ['#admin-capture-date','#admin-capture-teacher','#admin-capture-type'])$(id).addEventListener('change',renderAdminCaptures);
 $('#admin-capture-search').addEventListener('input',renderAdminCaptures);
 $('#admin-capture-list').addEventListener('click',event=>{
   const button=event.target.closest('[data-admin-capture]');
@@ -2253,10 +2338,11 @@ $('#admin-capture-detail').addEventListener('click',async event=>{
   if(verdict){
     const id=adminCaptureId, status=verdict.dataset.captureVerdict;
     const note=status==='revise'?$('#review-note').value:'';
+    const renewalLinkException=status==='approved'&&$('#renewal-link-exception')?.checked===true;
     const buttons=[...$('#admin-capture-detail').querySelectorAll('[data-capture-verdict]')];
     buttons.forEach(button=>button.disabled=true);
     try{
-      const response=await post('/api/capture-review',{id,status,note});
+      const response=await post('/api/capture-review',{id,status,note,renewalLinkException});
       (board.captureReviews??={})[id]=response.value;
       adminReviewDrafts.delete(id);
       if(view==='admin'&&adminSection==='captures'&&adminCaptureId===id)renderAdminCaptures();

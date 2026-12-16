@@ -471,6 +471,12 @@
 .admin-image-panel p { margin:5px 0; color:#526780; }
 .admin-proof-response { margin-top:8px; }
 .admin-audit-feedback .capture-verdict { margin-top:10px; }
+.renewal-grade-card header,.renewal-grade-card li>div { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.renewal-grade-card ul { padding:0; margin:10px 0; list-style:none; }
+.renewal-grade-card li { padding:8px 0; border-top:1px solid #dce3ef; }
+.renewal-grade-card li p { white-space:pre-wrap; overflow-wrap:anywhere; margin:3px 0 0; }
+.renewal-grade-card li span { flex-shrink:0; font-variant-numeric:tabular-nums; }
+.capture-verdict .renewal-link-exception { display:flex; align-items:center; gap:6px; }
 .admin-capture-zoom { width:min(1340px,94vw); }
 .admin-capture-scroll { max-height:76dvh; overflow:auto; padding:10px; background:#eef2f7; }
 .admin-capture-scroll img { display:block; max-width:none; margin:auto; }

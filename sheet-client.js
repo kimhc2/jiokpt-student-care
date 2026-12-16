@@ -5,6 +5,7 @@
 const cfg=globalThis.PT_SITE_CONFIG;if(!cfg)return;
 const originalFetch=globalThis.fetch.bind(globalThis),domain='ihateflyingbugs.com';
 let token='',expires=0,user=null,db=null,adminAccess=null,loginClient,loadingLogin;
+let renewalGrades={},renewalGradeSource='';
 const imageUrls=new Map();
 const emailKey=email=>String(email??'').trim().toLowerCase();
 const isOwner=()=>!!user&&emailKey(user.email)===emailKey(adminAccess?adminAccess.owner:settings().adminEmail);
@@ -69,7 +70,7 @@ function scopeBoard(data,siteSettings){
 const tables=['학생참고','관리진행','이탈위험','계약원본','선생님메모','선제대응','수행캡처','연결설정','사이트설정','LMS원본'];
 const parse=(v,fallback)=>{try{return JSON.parse(v);}catch{return fallback;}};
 const bool=v=>v===true||String(v).toLowerCase()==='true';
-const clear=()=>{token='';expires=0;user=null;db=null;adminAccess=null;scopedTeacher='';for(const url of imageUrls.values())URL.revokeObjectURL(url);imageUrls.clear();};
+const clear=()=>{token='';expires=0;user=null;db=null;adminAccess=null;scopedTeacher='';renewalGrades={};renewalGradeSource='';for(const url of imageUrls.values())URL.revokeObjectURL(url);imageUrls.clear();};
 async function google(path,options={}){if(!token||Date.now()>=expires){clear();PTSheets.onExpired?.();throw Error('로그인이 만료되었습니다. 회사 계정으로 다시 로그인해 주세요.');}const res=await originalFetch(path,{...options,cache:'no-store',headers:{Authorization:'Bearer '+token,...options.headers}});if(res.status===401){clear();PTSheets.onExpired?.();throw Error('로그인이 만료되었습니다. 다시 로그인해 주세요.');}if(!res.ok)throw Error(res.status===403?'시트 접근 권한이 없습니다. 회사 계정과 공유 권한을 확인해 주세요.':res.status===429?'요청이 많습니다. 잠시 후 다시 저장해 주세요.':'Google 자료 요청에 실패했습니다. 다시 시도해 주세요.');return res;}
 const url=path=>'https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(cfg.spreadsheetId)+path;
 const rows=(matrix=[])=>{const headers=matrix[0]||[];return matrix.slice(1).map((row,i)=>({...Object.fromEntries(headers.map((key,c)=>[key,row[c]??''])),_row:i+6})).filter(row=>headers.some(key=>row[key]!==''&&row[key]!=null));};
@@ -81,7 +82,30 @@ async function load(){
   const {valueRanges}=await response.json();
   adminAccess=await verifiedAdminAccess(valueRanges[tables.length]?.values?.[0]?.[0]);
   db=Object.fromEntries(tables.map((name,i)=>[name,rows(valueRanges[i]?.values)]));
+  await readRenewalGrades();
   return board();
+}
+async function readRenewalGrades(){
+  const admin=user;
+  if(!isAdmin())return;
+  const id=settings().renewalGradesSpreadsheetId;
+  if(!/^[\w-]{25,90}$/.test(id||'')){
+    renewalGrades={};renewalGradeSource='unconfigured';return;
+  }
+  try{
+    const range=encodeURIComponent('A1:B');
+    const res=await google('https://sheets.googleapis.com/v4/spreadsheets/'+id+'/values/'+range);
+    const values=(await res.json()).values;
+    if(values?.[0]?.[0]!=='key'||values[0][1]!=='result')throw Error('채점결과 저장 형식을 확인해 주세요.');
+    if(admin!==user)return;
+    renewalGrades=Object.fromEntries(values.slice(1).flatMap(([key,raw])=>{
+      const grade=parse(raw,null);
+      return key&&grade?.v===1?[[key,grade]]:[];
+    }));
+    renewalGradeSource='ready';
+  }catch{
+    if(admin===user)renewalGradeSource='unavailable';
+  }
 }
 async function verifiedAdminAccess(cell){
   if(!cfg.adminAccessDigest)return null;
@@ -148,7 +172,7 @@ function readSettingList(key){
     return Array.isArray(items)?items:[];
   });
 }
-const isWorkSetting=key=>typeof key==='string'&&(key.startsWith('captureReview:')||key.startsWith('lessonTask:')||key.startsWith('writtenFeedback:')||key.startsWith('feedbackGuidance:')||key.startsWith('riskGuidance:')||key.startsWith('riskReply:')||key.startsWith('riskApproval:')||key.startsWith('renewalCase:')||key.startsWith('renewalPrediction:')||key==='renewalCrmReceivables'||key==='consoleLessonTasks'||key.startsWith('consoleLessonTasks:')||key==='codaFirstLessonContacts'||key==='codaFirstLessonStatus');
+const isWorkSetting=key=>typeof key==='string'&&(key.startsWith('captureReview:')||key.startsWith('lessonTask:')||key.startsWith('writtenFeedback:')||key.startsWith('feedbackGuidance:')||key.startsWith('riskGuidance:')||key.startsWith('riskReply:')||key.startsWith('riskApproval:')||key.startsWith('renewalCase:')||key.startsWith('renewalPrediction:')||key==='renewalCrmReceivables'||key==='renewalGradesSpreadsheetId'||key==='consoleLessonTasks'||key.startsWith('consoleLessonTasks:')||key==='codaFirstLessonContacts'||key==='codaFirstLessonStatus');
 let workWrites=0,workVersion=0;
 async function writeWork(action){
   workWrites++;
@@ -173,8 +197,10 @@ async function readWork(){
     ...db['사이트설정'].filter(row=>!isWorkSetting(row.key)),
     ...rows(settings.values).filter(row=>isWorkSetting(row.key)),
   ];
+  await readRenewalGrades();
+  if(previous!==db||version!==workVersion||workWrites)return null;
   const data=board();
-  return {captures:data.captures,captureReviews:data.captureReviews,lessonTasks:data.lessonTasks,taskDone:data.taskDone,firstLessonContacts:data.firstLessonContacts,codaFirstLessonStatus:data.codaFirstLessonStatus,rows:data.rows,feedbackGuidance:data.feedbackGuidance,riskGuidance:data.riskGuidance,riskReplies:data.riskReplies,riskEvidence:data.riskEvidence,riskApprovals:data.riskApprovals,renewalCases:data.renewalCases,renewalPredictions:data.renewalPredictions,renewalReceivables:data.renewalReceivables,renewalCrmAt:data.renewalCrmAt};
+  return {captures:data.captures,captureReviews:data.captureReviews,lessonTasks:data.lessonTasks,taskDone:data.taskDone,firstLessonContacts:data.firstLessonContacts,codaFirstLessonStatus:data.codaFirstLessonStatus,rows:data.rows,feedbackGuidance:data.feedbackGuidance,riskGuidance:data.riskGuidance,riskReplies:data.riskReplies,riskEvidence:data.riskEvidence,riskApprovals:data.riskApprovals,renewalCases:data.renewalCases,renewalPredictions:data.renewalPredictions,renewalReceivables:data.renewalReceivables,renewalCrmAt:data.renewalCrmAt,...(isAdmin()?{renewalGrades,renewalGradeSource}:{})};
 }
 async function appendWorkSetting(key,value){
   const stored=JSON.stringify(value);
@@ -282,9 +308,11 @@ async function saveLessonAction(path,input){
   let key,value;
   if(path==='/api/capture-review'){
     if(!isAdmin())throw Error('검수는 관리자 계정에서 할 수 있습니다.');
-    if(!data.captures.some(row=>row.id===input.id)||!['approved','revise'].includes(input.status))throw Error('검수할 캡처를 확인해 주세요.');
+    const capture=data.captures.find(row=>row.id===input.id);
+    if(!capture||!['approved','revise'].includes(input.status))throw Error('검수할 캡처를 확인해 주세요.');
     key='captureReview:'+input.id;
     value={status:input.status,note:String(input.note||'').trim().slice(0,500),at};
+    if(capture.kind==='renewal3'&&input.status==='approved'&&input.renewalLinkException===true)value.renewalLinkException=true;
   }else{
     const task=PTBoard.remainingWork(data,{teacher:scopedTeacher,includeDone:true}).find(row=>!row.riskId&&(!row.record||row.checkOnly)&&row.id===input.id);
     let feedback=false;
@@ -302,6 +330,7 @@ async function saveLessonAction(path,input){
   return appendWorkSetting(key,value);
 }
 function board(){const decode=r=>({...r,issues:parse(r.issues,[]),signals:parse(r.signals,[]),evidence:parse(r.evidence,null),contracts:parse(r.contracts,[])});const s=settings();const receivables=parse(s.renewalCrmReceivables,{});const riskEvidence=db['사이트설정'].filter(row=>row.key.startsWith('riskReply:')).map(row=>parse(row.value,{})?.record).filter(Boolean);return scopeBoard({
+  ...(isAdmin()?{renewalGrades,renewalGradeSource}:{}),
   renewalCases:savedActions('renewalCase:'),renewalPredictions:savedActions('renewalPrediction:'),
   renewalReceivables:Array.isArray(receivables?.rows)?receivables.rows:[],renewalCrmAt:receivables?.asOf||'',
   feedbackGuidance:savedActions('feedbackGuidance:'),

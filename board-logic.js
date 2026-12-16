@@ -232,10 +232,31 @@ globalThis.PTBoard=(()=>{
    return end&&today?(Date.parse(end)-Date.parse(today))/86400000:null;
  }
  const renewalStages=[
-   {days:15,kind:'renewal15',title:'15일 전 소통',recipient:'학생',tasks:['앞으로의 학습계획을 구체적으로 안내해 주세요.','지난 2주간 수업이 어땠는지 학생에게 물어봐 주세요.']},
+   {days:15,kind:'renewal15',title:'15일 전 소통',recipient:'학생',tasks:['지난 2주간 수업이 어땠는지 학생에게 물어봐 주세요.','학생의 답변을 확인해 주세요.','답변에 나온 내용을 짚어 다음 수업에서 유지·조정할 점을 안내하거나 필요한 내용을 추가로 물어봐 주세요.']},
    {days:7,kind:'renewal7',title:'7일 전 소통',recipient:'학생',tasks:['학생에게 수업을 연장할 의사가 있는지 확인해 주세요.']},
    {days:3,kind:'renewal3',title:'3일 전 소통',recipient:'학부모',tasks:['학부모에게 수업 연장 의사를 확인해 주세요.','해당 학생의 연장 결제 링크를 안내해 주세요.']},
  ];
+ const renewalGrading={
+   renewal15:[['experience','지난 2주 수업 경험 묻기',10],['reply','학생 답변 확인',10],['followup','답변에 맞춘 후속 대응',10]],
+   renewal7:[['intent','학생 연장 의사 질문',15],['next','회신 기한 또는 다음 확인 안내',10],['onTime','기한 내 발송',5]],
+   renewal3:[['intent','학부모 연장 의사 질문',15],['link','연장 결제 링크 발송',15],['purpose','링크 용도 안내',5],['onTime','기한 내 발송',5]],
+ };
+ function renewalCaptureIds(captures,record,kind){
+   return [...new Set((captures||[]).filter(c=>c.record===record&&c.kind===kind).map(c=>c.id))].sort();
+ }
+ function renewalLinkException(board,record){
+   return (board.captures||[]).some(c=>c.record===record&&c.kind==='renewal3'&&
+     board.captureReviews?.[c.id]?.status==='approved'&&board.captureReviews[c.id].renewalLinkException===true);
+ }
+ function renewalGrade(board,record,kind){
+   const ids=renewalCaptureIds(board.captures,record,kind);
+   if(!ids.length)return {status:'missing'};
+   const grade=board.renewalGrades?.[actionKey(record,kind)];
+   const linkException=kind==='renewal3'&&renewalLinkException(board,record);
+   if(!grade||grade.v!==1||grade.linkException!==linkException||
+       JSON.stringify(grade.captureIds)!==JSON.stringify(ids))return {status:grade?'regrade':'queued'};
+   return grade;
+ }
  const renewalPredictions={'likely':'연장 예상','unlikely':'미연장 예상','talking':'소통중'};
  function renewalRecordId(row){
    return 'renewal:'+JSON.stringify([studentIdKey(row.studentId),clean(row.contractId)||dateOnly(row.end)]);
@@ -410,7 +431,7 @@ globalThis.PTBoard=(()=>{
        legacyNote:legacyRecord?board.notes[legacyRecord.id]:'',legacyNoteDate:legacyRecord?.date};
    });
  }
- return {renewalEntries,renewalOwnedRecords,renewalStages,renewalPredictions,renewalTarget,renewalRecordId,
+ return {renewalEntries,renewalOwnedRecords,renewalStages,renewalGrading,renewalCaptureIds,renewalLinkException,renewalGrade,renewalPredictions,renewalTarget,renewalRecordId,
    reviewedCaptures,remainingWork,riskCase,kinds,captureKinds,feedbackText,feedbackAdvice,defaultFeedbackAdvice,lessonRule,
    activeRiskSignals,defaultRiskAdvice,actionKey,missing,risky,riskFor,sorted,metrics,readRosterCsv,rosterEntries,rosterForDate,rosterNoteKey,
    regularTimeParts,scheduleGroups,expiryDays,feedbackReadKey};
